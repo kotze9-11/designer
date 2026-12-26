@@ -1,5 +1,5 @@
 // Keeps a copy of the Pilates app on the phone so it opens without internet.
-const CACHE = 'pilates15-v5';
+const CACHE = 'pilates15-v6';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap';
 

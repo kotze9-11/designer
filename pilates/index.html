@@ -1187,16 +1187,16 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 try{const p=JSON.parse(localStorage.getItem('pilates15')||'{}');if('voice' in p)S.voice=p.voice;if('beep' in p)S.beep=p.beep}catch(e){}
 const save=()=>{try{localStorage.setItem('pilates15',JSON.stringify({voice:S.voice,beep:S.beep}))}catch(e){}};
 ['voice','beep'].forEach(i=>$(i).addEventListener('click',save));
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-function anim(){
+/* the moving figure is the instruction itself, so it keeps moving even when the phone asks for less animation;
+   and one bad frame must never stop it */
+function anim(){try{animFrame()}catch(e){console.error(e)}requestAnimationFrame(anim)}
+function animFrame(){
   const x=X[Math.min(S.i,X.length-1)];let k=x.f,t;
   if(S.phase==='done'){k='child';t=0}
   else if(S.phase==='work')t=S.run?x.t-(endAt-Date.now())/1000:x.t-S.left;
   else t=performance.now()/1000;
-  if(RM)t=0;
   if(!$('vWork').hidden)show($('figBox'),k,t);
-  if(!$('vWeek').hidden)document.querySelectorAll('.task li details[open] .fb').forEach(e=>show(e,e.dataset.f,RM?0:performance.now()/1000));
-  requestAnimationFrame(anim);
+  if(!$('vWeek').hidden)document.querySelectorAll('.task li details[open] .fb').forEach(e=>show(e,e.dataset.f,performance.now()/1000));
 }
 toStart(nextW());renderLog();draw();showTab('vWeek');requestAnimationFrame(anim);
 three.load(e=>{if(e){console.warn('3D is not available here',e);return}makePics([...new Set([...WA,...WB,...GENTLE,REST].map(x=>x.f))])});
