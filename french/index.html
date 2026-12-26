@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Learn French</title>
+<meta name="claude:search" content="A French learning app with flashcards, quizzes, masculine and feminine word practice and verb tables. Pick work phrases, workplace safety, oil and offshore words, greetings, numbers, food or travel, tap to hear the French spoken aloud, practise le or la, and learn how verbs change in the present, past and future. Bold blue, white and red design like the French flag. Similar to Duolingo or a flashcard app.">
+<meta name="theme-color" content="#0055a4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1530);--ink:light-dark(#111a33,#eef2ff);--blue:#0055a4;--red:#ef4135;--soft:light-dark(#eaf1fb,#16244a);--muted:light-dark(#55607a,#a9b4d4);--line:light-dark(#d7e0ee,#2a3a66);--m:light-dark(#0055a4,#6ea8ff);--f:light-dark(#d12f24,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;color:inherit}
+button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--blue);color:#fff;padding:18px 16px 16px;border-bottom:8px solid var(--red)}
+header div{max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:800}
+h1 span{display:block;font-weight:400;font-size:.5em;margin-top:4px}
+#stats{font-size:14px;opacity:.9;margin:0}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:720px;margin:14px auto 0;padding:0 16px}
+#tabs button{background:var(--soft);font-weight:700;font-size:15px}
+#tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
+</style>
+<header><div><h1>Bonjour!<span>French for work and life</span></h1><p id="stats"></p></div></header>
+<nav id="tabs" aria-label="Sections"><button id="t-words">Words</button><button id="t-gender">Le or la?</button><button id="t-verbs">Verbs</button></nav>
+
+<style>
+main{max-width:720px;margin:auto;padding:14px 16px 40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chips button{flex:none;background:var(--soft);padding:0 16px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px;margin:12px 0}
+.seg button{background:var(--soft);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.card{perspective:1000px;height:min(48vh,320px);margin:6px 0 14px}
+.inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.front{background:var(--blue);color:#fff}
+.front.g-f{background:#c8281e}
+.back{background:var(--bg);border:3px solid var(--blue);transform:rotateY(180deg)}
+.fr{font-size:clamp(26px,7.5vw,40px);font-weight:800;line-height:1.15}
+.say{font-size:15px;opacity:.85;margin-top:8px}
+.en{font-size:clamp(22px,6vw,32px);font-weight:600}
+.hint{font-size:13px;opacity:.75;position:absolute;bottom:14px;left:0;right:0}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:#fff;margin-bottom:10px}
+.badge.m{color:#0055a4}.badge.f{color:#c8281e}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1 1 120px;font-weight:600}
+.pri{background:var(--blue);color:#fff}.sec{background:var(--soft)}.ok{background:#1f8a4c;color:#fff}.no{background:var(--red);color:#fff}
+.count{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 10px}
+.q{background:var(--soft);border-radius:24px;padding:22px 18px;text-align:center;margin:6px 0 14px}
+.q small{color:var(--muted);font-size:14px;display:block}
+.opts{display:grid;gap:8px}
+.opts button{background:var(--bg);border:2px solid var(--line);text-align:left;padding:10px 16px;font-size:17px}
+.opts button.right{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.lela{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lela button{min-height:84px;font-size:26px;font-weight:800;color:#fff}
+.lela small{display:block;font-size:13px;font-weight:500}
+.msg{min-height:24px;text-align:center;font-weight:600;margin:12px 0}
+.rule{background:var(--soft);border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+h2{font-size:22px;line-height:1.15;margin:22px 0 8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.box{border-radius:16px;padding:14px 16px;border:3px solid}
+.box.m{border-color:var(--m)}.box.f{border-color:var(--f)}
+.box h3{margin:0 0 6px;font-size:18px}.box.m h3{color:var(--m)}.box.f h3{color:var(--f)}
+.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px}
+td{padding:0;border-bottom:1px solid var(--line)}
+td button{width:100%;background:none;display:flex;justify-content:space-between;gap:10px;text-align:left;padding:8px 6px;border-radius:0;min-height:48px;align-items:center}
+td b{font-size:19px}
+td i{font-style:normal;color:var(--muted);font-size:14px;text-align:right}
+.verbtitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.verbtitle b{font-size:28px;color:var(--blue)}
+.tip{color:var(--muted);font-size:13px;margin-top:22px}
+</style>
+<main><section id="view"></section>
+<p class="tip">Tap 🔊 or any verb line to hear it. No sound? Turn the volume up and make sure the phone isn't on silent. Your progress is saved on this phone only.</p>
+</main>
+
+<script>
+{
+const T={
+"At work":[["Bonjour à tous","bon-ZHOOR ah TOOSS","Hello everyone"],["la réunion","la ray-oo-NYOH","the meeting"],["le collègue","luh ko-LEG","the colleague"],["le responsable","luh ress-pon-SAHBL","the person in charge / supervisor"],["Je travaille en mer","zhuh tra-VYE ahn MEHR","I work offshore"],["la relève","la ruh-LEV","the crew change / handover"],["le quart de nuit","luh kar duh NWEE","the night shift"],["la pause","la POHZ","the break"],["le rapport","luh ra-POR","the report"],["le planning","luh pla-NEENG","the schedule"],["l'équipe","lay-KEEP","the team"],["C'est urgent","say oor-ZHAHN","It's urgent"],["D'accord","da-KOR","OK / Agreed"],["Je ne suis pas sûr","zhuh nuh swee pah SOOR","I'm not sure"],["Pouvez-vous répéter, s'il vous plaît ?","poo-vay VOO ray-pay-TAY seel voo PLEH","Can you repeat that, please?"],["Pouvez-vous parler plus lentement ?","poo-vay VOO par-LAY ploo lahnt-MAHN","Can you speak more slowly?"],["Bon travail","bohn tra-VYE","Good work"]],
+"Work sentences":[["Je commence mon quart à six heures.","","I start my shift at six o'clock."],["La réunion de sécurité est à sept heures.","","The safety meeting is at seven o'clock."],["Il faut porter le casque.","","You must wear the hard hat."],["Nous avons besoin d'un permis de travail.","","We need a work permit."],["La vanne est fermée.","","The valve is closed."],["La pompe ne marche pas.","","The pump isn't working."],["Il y a une fuite sur la conduite.","","There is a leak on the line."],["Je vais vérifier la pression.","","I'm going to check the pressure."],["Le déchargement commence demain.","","The offloading starts tomorrow."],["J'ai terminé le rapport.","","I have finished the report."],["Pouvez-vous m'envoyer le planning ?","","Can you send me the schedule?"],["La relève arrive par hélicoptère.","","The crew change arrives by helicopter."],["Je suis en mer pendant quatre semaines.","","I'm offshore for four weeks."]],
+"Safety (HSE)":[["la sécurité","la say-koo-ree-TAY","safety"],["Attention !","a-tahn-SYOH","Watch out!"],["Danger !","dahn-ZHAY","Danger!"],["Arrêtez !","a-reh-TAY","Stop!"],["le casque","luh KASK","the hard hat"],["les gants","lay GAHN","the gloves"],["les lunettes de protection","lay loo-NET duh pro-tek-SYOH","safety glasses"],["le harnais","luh ar-NEH","the harness"],["le gilet de sauvetage","luh zhee-LAY duh sohv-TAHZH","the life jacket"],["le permis de travail","luh pehr-MEE duh tra-VYE","the work permit"],["la consignation","la kohn-see-nya-SYOH","lockout / isolation (LOTO)"],["le point de rassemblement","luh pwan duh ra-sahm-bluh-MAHN","the muster point"],["l'alarme incendie","la-LARM an-sahn-DEE","the fire alarm"],["l'incendie","lan-sahn-DEE","the fire"],["la fuite","la FWEET","the leak"],["l'évacuation","lay-va-kwa-SYOH","the evacuation"],["le blessé","luh bleh-SAY","the injured person"],["Appelez le médecin","a-play luh mayd-SAN","Call the doctor / medic"]],
+"Oil & offshore":[["le pétrole","luh pay-TROL","oil"],["le brut","luh BROOT","crude oil"],["le gaz","luh GAHZ","gas"],["la plateforme","la plat-FORM","the platform"],["le navire","luh na-VEER","the ship / vessel"],["le pétrolier","luh pay-tro-LYAY","the oil tanker"],["le déchargement","luh day-sharzh-MAHN","offloading"],["la cuve","la KOOV","the tank"],["la pompe","la POMP","the pump"],["la vanne","la VAN","the valve"],["la conduite","la kohn-DWEET","the pipeline / line"],["la pression","la preh-SYOH","pressure"],["la salle de contrôle","la SAL duh kohn-TROHL","the control room"],["la grue","la GROO","the crane"],["l'échafaudage","lay-sha-foh-DAHZH","the scaffolding"],["les travaux sur cordes","lay tra-VOH soor KORD","rope access work"],["la corde","la KORD","the rope"],["le mousqueton","luh moos-kuh-TOH","the karabiner"],["la maintenance","la man-tuh-NAHNSS","maintenance"],["l'hélicoptère","lay-lee-kop-TEHR","the helicopter"]],
+"Greetings":[["Bonjour","bon-ZHOOR","Hello / Good day"],["Bonsoir","bon-SWAHR","Good evening"],["Salut","sa-LOO","Hi / Bye (casual)"],["Au revoir","oh ruh-VWAHR","Goodbye"],["Merci","mehr-SEE","Thank you"],["Merci beaucoup","mehr-SEE boh-KOO","Thank you very much"],["S'il vous plaît","seel voo PLEH","Please"],["Oui","wee","Yes"],["Non","noh","No"],["Excusez-moi","ex-kew-zay MWAH","Excuse me"],["Pardon","par-DOH","Sorry"],["Comment ça va ?","koh-mahn sa VAH","How are you?"],["Ça va bien","sa va bee-AN","I'm fine"],["Je m'appelle…","zhuh ma-PEL","My name is…"],["Enchanté","ahn-shahn-TAY","Nice to meet you"],["Bonne nuit","bun NWEE","Good night"]],
+"Numbers":[["un","uhn","one"],["deux","duh","two"],["trois","twah","three"],["quatre","KAT-ruh","four"],["cinq","sank","five"],["six","sees","six"],["sept","set","seven"],["huit","weet","eight"],["neuf","nuhf","nine"],["dix","dees","ten"],["vingt","van","twenty"],["cinquante","sank-AHNT","fifty"],["cent","sahn","one hundred"],["mille","meel","one thousand"]],
+"Food & drink":[["le pain","luh PAN","bread"],["l'eau","LOH","water"],["le café","luh ka-FAY","coffee"],["le thé","luh TAY","tea"],["la bière","la bee-EHR","beer"],["le vin","luh VAN","wine"],["le poulet","luh poo-LAY","chicken"],["le poisson","luh pwah-SOH","fish"],["le fromage","luh fro-MAHZH","cheese"],["les œufs","layz UH","eggs"],["le riz","luh REE","rice"],["L'addition, s'il vous plaît","la-dee-SYOH seel voo PLEH","The bill, please"],["J'ai faim","zhay FAN","I'm hungry"],["C'est délicieux","say day-lee-SYUH","It's delicious"]],
+"Travel":[["Où est… ?","oo EH","Where is…?"],["l'aéroport","lah-ay-ro-POR","the airport"],["la gare","la GAR","the train station"],["l'hôtel","loh-TEL","the hotel"],["les toilettes","lay twah-LET","the toilets"],["à gauche","ah GOHSH","to the left"],["à droite","ah DRWAHT","to the right"],["tout droit","too DRWAH","straight ahead"],["Combien ça coûte ?","kohm-bee-AN sa KOOT","How much does it cost?"],["Je ne comprends pas","zhuh nuh kohm-prahn PAH","I don't understand"],["Parlez-vous anglais ?","par-lay voo ahn-GLEH","Do you speak English?"],["Aidez-moi !","eh-day MWAH","Help me!"],["le billet","luh bee-YEH","the ticket"],["le passeport","luh pass-POR","the passport"]],
+"Days & time":[["lundi","luhn-DEE","Monday"],["mardi","mar-DEE","Tuesday"],["mercredi","mehr-kruh-DEE","Wednesday"],["jeudi","zhuh-DEE","Thursday"],["vendredi","vahn-druh-DEE","Friday"],["samedi","sam-DEE","Saturday"],["dimanche","dee-MAHNSH","Sunday"],["aujourd'hui","oh-zhoor-DWEE","today"],["demain","duh-MAN","tomorrow"],["hier","ee-EHR","yesterday"],["le matin","luh ma-TAN","the morning"],["le soir","luh SWAHR","the evening"],["Quelle heure est-il ?","kel uhr eh-TEEL","What time is it?"]],
+"Family":[["la famille","la fa-MEE","the family"],["ma femme","ma FAHM","my wife"],["mon mari","mohn ma-REE","my husband"],["la mère","la MEHR","the mother"],["le père","luh PEHR","the father"],["le fils","luh FEESS","the son"],["la fille","la FEE","the daughter"],["le frère","luh FREHR","the brother"],["la sœur","la SUHR","the sister"],["les enfants","layz ahn-FAHN","the children"]]
+};
+// Gender bank: [word with article, m/f, English, tip]
+const G=[["le casque","m","hard hat",""],["le harnais","m","harness","Starts with h but still 'le harnais' (no l')"],["le gant","m","glove",""],["le permis de travail","m","work permit",""],["le point de rassemblement","m","muster point","-ment words are masculine"],["l'incendie","m","fire","Tricky one: ends in -ie but is masculine"],["le pétrole","m","oil",""],["le gaz","m","gas",""],["le navire","m","ship",""],["le pétrolier","m","oil tanker","-ier words are usually masculine"],["le déchargement","m","offloading","-ment words are masculine"],["l'échafaudage","m","scaffolding","-age words are usually masculine"],["l'hélicoptère","m","helicopter",""],["le travail","m","work",""],["le rapport","m","report",""],["le quart","m","shift",""],["le moteur","m","engine",""],["le bureau","m","office","-eau words are usually masculine"],["le bateau","m","boat","-eau words are usually masculine"],["le fromage","m","cheese","-age words are usually masculine"],["le pain","m","bread",""],["le café","m","coffee",""],["le vin","m","wine",""],["le poisson","m","fish",""],["l'aéroport","m","airport",""],["le billet","m","ticket",""],["le passeport","m","passport",""],["l'hôtel","m","hotel",""],["le jour","m","day",""],["le soir","m","evening","-oir words are usually masculine"],["le matin","m","morning",""],["le mousqueton","m","karabiner",""],["l'outil","m","tool",""],["le téléphone","m","phone",""],["le médecin","m","doctor",""],["le blessé","m","injured man","(une blessée = injured woman)"],["la sécurité","f","safety","-té words are usually feminine"],["la vanne","f","valve",""],["la pompe","f","pump",""],["la cuve","f","tank",""],["la conduite","f","pipeline",""],["la pression","f","pressure","-sion / -tion words are feminine"],["la plateforme","f","platform",""],["la grue","f","crane",""],["la maintenance","f","maintenance","-ance / -ence words are usually feminine"],["la salle","f","room",""],["la réunion","f","meeting","-ion words are usually feminine"],["la relève","f","crew change",""],["la pause","f","break",""],["la fuite","f","leak",""],["l'évacuation","f","evacuation","-tion words are feminine"],["la consignation","f","lockout / isolation","-tion words are feminine"],["l'alarme","f","alarm",""],["la corde","f","rope",""],["l'eau","f","water","Tricky one: ends in -eau but is feminine"],["la bière","f","beer",""],["la gare","f","train station",""],["la famille","f","family",""],["l'équipe","f","team",""],["la semaine","f","week",""],["la nuit","f","night",""],["la voiture","f","car","-ure words are usually feminine"],["la température","f","temperature","-ure words are usually feminine"],["la clé","f","key",""],["l'huile","f","oil (engine / lube oil)",""],["la porte","f","door",""],["la radio","f","radio",""],["la plage","f","beach","Tricky one: ends in -age but is feminine"]];
+const strip=w=>w.replace(/^(le |la |l')/,'');
+const GM={};G.forEach(g=>GM[strip(g[0]).split(' ')[0]]=g[1]);
+const genderOf=w=>/^(le |la |l')/.test(w)?GM[strip(w).split(' ')[0]]:null;
+// Verbs: present forms, helper verb (a=avoir, e=être), past participle, future stem
+const V=[["être","to be",["suis","es","est","sommes","êtes","sont"],"a","été","ser"],["avoir","to have",["ai","as","a","avons","avez","ont"],"a","eu","aur"],["aller","to go",["vais","vas","va","allons","allez","vont"],"e","allé","ir"],["faire","to do / make",["fais","fais","fait","faisons","faites","font"],"a","fait","fer"],["pouvoir","can / to be able",["peux","peux","peut","pouvons","pouvez","peuvent"],"a","pu","pourr"],["vouloir","to want",["veux","veux","veut","voulons","voulez","veulent"],"a","voulu","voudr"],["devoir","must / to have to",["dois","dois","doit","devons","devez","doivent"],"a","dû","devr"],["savoir","to know",["sais","sais","sait","savons","savez","savent"],"a","su","saur"],["venir","to come",["viens","viens","vient","venons","venez","viennent"],"e","venu","viendr"],["prendre","to take",["prends","prends","prend","prenons","prenez","prennent"],"a","pris","prendr"],["comprendre","to understand",["comprends","comprends","comprend","comprenons","comprenez","comprennent"],"a","compris","comprendr"],["parler","to speak",["parle","parles","parle","parlons","parlez","parlent"],"a","parlé","parler"],["travailler","to work",["travaille","travailles","travaille","travaillons","travaillez","travaillent"],"a","travaillé","travailler"],["finir","to finish",["finis","finis","finit","finissons","finissez","finissent"],"a","fini","finir"]];
+const P=["je","tu","il / elle","nous","vous","ils / elles"],PE=["I","you (friend)","he / she","we","you (polite or group)","they"];
+const TN={now:"Now",past:"Past",fut:"Future"},TD={now:"I work, I am working",past:"I worked, I have worked",fut:"I will work"};
+const AV=["ai","as","a","avons","avez","ont"],ET=["suis","es","est","sommes","êtes","sont"],FE=["ai","as","a","ons","ez","ont"];
+function form(v,t,i){if(t==='now')return v[2][i];if(t==='fut')return v[5]+FE[i];
+if(v[3]==='a')return AV[i]+' '+v[4];return ET[i]+' '+v[4]+(i<3?'(e)':i===4?'(e)(s)':'(e)s')}
+const withP=(i,f)=>i===0&&/^[aeiouéèêh]/.test(f)?"j'"+f:P[i]+' '+f;
+const K='fr-learn-v1',$=i=>document.getElementById(i);
+let S={tab:'words',topic:'At work',mode:'cards',i:0,flip:false,known:{},q:null,score:0,done:0,gq:null,gs:0,gd:0,verb:0,tense:'now',vmode:'table',vq:null,vs:0,vd:0};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+if(!T[S.topic])S.topic='At work';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({tab:S.tab,topic:S.topic,mode:S.mode,known:S.known,verb:S.verb,tense:S.tense,vmode:S.vmode}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^fr(-|_)FR/i.test(x.lang)&&x.localService)||v.find(x=>/^fr(-|_)FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…|\(e\)|\(s\)/g,'').replace(' / elles','').replace(' / elle',''));u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const badge=g=>g?`<span class="badge ${g}">${g==='m'?'masculine · le':'feminine · la'}</span>`:'';
+function stats(){const all=Object.values(T).flat().length,k=Object.keys(S.known).filter(x=>S.known[x]).length;$('stats').textContent=`${k} of ${all} words and phrases learned`}
+function tabs(){for(const t of['words','gender','verbs'])$('t-'+t).setAttribute('aria-pressed',S.tab===t)}
+// ---------- Words ----------
+function words(){const L=T[S.topic];
+let h=`<div class="chips">${Object.keys(T).map(t=>`<button aria-pressed="${t===S.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+<div class="seg"><button data-a="mode" data-v="cards" aria-pressed="${S.mode==='cards'}">Flashcards</button><button data-a="mode" data-v="quiz" aria-pressed="${S.mode==='quiz'}">Quiz</button></div>`;
+if(S.mode==='cards'){S.i=Math.min(S.i,L.length-1);const [fr,say,en]=L[S.i],g=genderOf(fr);
+h+=`<div class="count">Card ${S.i+1} of ${L.length}${S.known[fr]?' · ✓ you know this one':''}</div>
+<div class="card${S.flip?' flip':''}" data-a="flip"><div class="inner">
+<div class="face front${g==='f'?' g-f':''}">${badge(g)}<div class="fr">${esc(fr)}</div>${say?`<div class="say">say: ${esc(say)}</div>`:''}<div class="hint">Tap the card to see the English</div></div>
+<div class="face back"><div class="en">${esc(en)}</div><div class="say">${esc(fr)}</div><div class="hint">Tap to flip back</div></div></div></div>
+<div class="row" style="margin-bottom:8px"><button class="pri" data-a="say" data-v="${esc(fr)}">🔊 Hear it</button></div>
+<div class="row"><button class="no" data-a="mark" data-v="0">Still learning</button><button class="ok" data-a="mark" data-v="1">I know it ✓</button></div>
+<div class="row" style="margin-top:8px"><button class="sec" data-a="step" data-v="-1">← Back</button><button class="sec" data-a="step" data-v="1">Next →</button></div>`}
+else{if(!S.q||!L.includes(S.q.a)){const a=rnd(L),toEn=Math.random()<.5,o=shuf([a,...shuf(L.filter(x=>x!==a)).slice(0,3)]).map(x=>toEn?x[2]:x[0]);S.q={a,toEn,opts:o,ans:toEn?a[2]:a[0],picked:null}}
+const q=S.q;h+=`<div class="count">Score: ${S.score} out of ${S.done}</div>
+<div class="q"><small>${q.toEn?'What does this mean?':'How do you say this in French?'}</small><div class="fr" style="color:var(--blue);margin-top:6px">${esc(q.toEn?q.a[0]:q.a[2])}</div></div>
+<div class="opts">${q.opts.map((o,n)=>`<button data-a="wq" data-v="${n}" class="${q.picked==null?'':o===q.ans?'right':n===q.picked?'wrong':''}">${esc(o)}</button>`).join('')}</div>
+<div class="msg">${q.picked==null?'':q.opts[q.picked]===q.ans?'Très bien! Correct 🎉':'Not quite — the right answer is in green'}</div>
+<div class="row"><button class="sec" data-a="say" data-v="${esc(q.a[0])}">🔊 Hear it</button><button class="pri" data-a="wnext">Next question →</button></div>`}
+return h}
+// ---------- Gender ----------
+function gender(){if(!S.gq)S.gq={g:rnd(G),picked:null};const q=S.gq,[w,g,en,tip]=q.g,noun=strip(w);
+const res=q.picked==null?'':`<div class="msg">${q.picked===g?'Correct! ':'Not quite. '}It's <span style="color:var(--${g})">${esc(w)}</span> — ${g==='m'?'masculine':'feminine'}</div>${tip?`<p class="rule">💡 ${esc(tip)}</p>`:''}`;
+return `<div class="count">Score: ${S.gs} out of ${S.gd}</div>
+<div class="q"><small>Is this word masculine (le) or feminine (la)?</small><div class="fr" style="margin-top:6px">${esc(noun)}</div><small style="margin-top:6px">${esc(en)}</small></div>
+<div class="lela"><button data-a="gq" data-v="m" style="background:#0055a4">le<small>masculine</small></button><button data-a="gq" data-v="f" style="background:#c8281e">la<small>feminine</small></button></div>
+${res}
+<div class="row"><button class="sec" data-a="say" data-v="${esc(w)}">🔊 Hear it</button><button class="pri" data-a="gnext">Next word →</button></div>
+<h2>How to tell if a word is le or la</h2>
+<p>Every French noun is either masculine or feminine. It isn't about the thing itself — a hard hat isn't "male". You just learn the word together with le or la. These endings help you guess right most of the time:</p>
+<div class="cols"><div class="box m"><h3>Usually masculine (le, un)</h3><ul><li><b>-age</b> le fromage, l'échafaudage</li><li><b>-ment</b> le déchargement</li><li><b>-eau</b> le bateau, le bureau</li><li><b>-oir</b> le soir</li><li><b>-ier / -er</b> le pétrolier</li><li>Many words that <b>don't end in -e</b>: le gaz, le travail, le jour</li></ul></div>
+<div class="box f"><h3>Usually feminine (la, une)</h3><ul><li><b>-tion / -sion</b> la pression, l'évacuation</li><li><b>-té</b> la sécurité</li><li><b>-ure</b> la voiture, la température</li><li><b>-ance / -ence</b> la maintenance</li><li><b>-ette</b> les lunettes</li><li>Many words <b>ending in -e</b>: la pompe, la vanne, la cuve</li></ul></div></div>
+<p class="rule">⚠️ Tricky ones to remember: <b>l'eau</b> (water) is feminine, <b>la plage</b> (beach) is feminine, <b>l'incendie</b> (fire) is masculine.</p>
+<h2>Why it matters</h2>
+<div class="cols"><div class="box m"><h3>Masculine</h3><ul><li>le / un casque — the / a hard hat</li><li>un casque <b>neuf</b> — a new hard hat</li><li>Le casque est <b>prêt</b> — it is ready</li></ul></div>
+<div class="box f"><h3>Feminine</h3><ul><li>la / une vanne — the / a valve</li><li>une vanne <b>neuve</b> — a new valve</li><li>La vanne est <b>prête</b> — it is ready</li></ul></div></div>
+<p>With feminine words, describing words usually get an extra <b>-e</b> on the end (prêt → prête). Before a vowel or a silent h, both le and la become <b>l'</b> (l'eau, l'hôtel). So for those words you have to remember the gender: that's what this quiz trains.</p>`}
+// ---------- Verbs ----------
+function verbs(){const v=V[S.verb];
+let h=`<div class="chips">${V.map((x,n)=>`<button aria-pressed="${n===S.verb}" data-a="verb" data-v="${n}">${esc(x[0])}</button>`).join('')}</div>
+<div class="seg"><button data-a="vmode" data-v="table" aria-pressed="${S.vmode==='table'}">Verb table</button><button data-a="vmode" data-v="quiz" aria-pressed="${S.vmode==='quiz'}">Test me</button></div>`;
+if(S.vmode==='table'){h+=`<div class="seg">${Object.keys(TN).map(t=>`<button data-a="tense" data-v="${t}" aria-pressed="${S.tense===t}">${TN[t]}</button>`).join('')}</div>
+<div class="verbtitle"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>
+<table><tbody>${P.map((p,i)=>{const f=withP(i,form(v,S.tense,i));return `<tr><td><button data-a="say" data-v="${esc(f)}"><b>${esc(f)}</b><i>${PE[i]} 🔊</i></button></td></tr>`}).join('')}</tbody></table>
+<p class="rule">${S.tense==='now'?'<b>Now</b> covers both "I work" and "I am working". French has no separate "-ing" form.':S.tense==='past'?`<b>Past</b> = "I worked" or "I have worked". It's made with ${v[3]==='a'?'<b>avoir</b> (to have)':'<b>être</b> (to be)'} + ${esc(v[4])}.${v[3]==='e'?' With être, add -e for a woman and -s for more than one person.':''}`:'<b>Future</b> = "I will…". The endings are the same for every verb: -ai, -as, -a, -ons, -ez, -ont.'}</p>
+<p class="rule">💡 <b>tu</b> is for a friend or family. Use <b>vous</b> for your boss, people you don't know, or more than one person.</p>`}
+else{if(!S.vq){const vi=Math.floor(Math.random()*V.length),vv=V[vi],t=rnd(['now','now','past','fut']),i=Math.floor(Math.random()*6),ans=withP(i,form(vv,t,i));
+const pool=[...new Set([...P.map((_,j)=>form(vv,t,j)),...['now','past','fut'].map(tt=>form(vv,tt,i))].map(f=>withP(i,f)))].filter(f=>f!==ans);
+S.vq={vi,t,i,ans,opts:shuf([ans,...shuf(pool).slice(0,3)]),picked:null}}
+const q=S.vq,vv=V[q.vi];h+=`<div class="count">Score: ${S.vs} out of ${S.vd}</div>
+<div class="q"><small>${TN[q.t]} · ${esc(vv[0])} (${esc(vv[1])})</small><div class="fr" style="color:var(--blue);margin-top:6px">${esc(P[q.i])} + ${esc(vv[0])}</div><small style="margin-top:6px">${PE[q.i]}</small></div>
+<div class="opts">${q.opts.map((o,n)=>`<button data-a="vq" data-v="${n}" class="${q.picked==null?'':o===q.ans?'right':n===q.picked?'wrong':''}">${esc(o)}</button>`).join('')}</div>
+<div class="msg">${q.picked==null?'':q.opts[q.picked]===q.ans?'Parfait! Correct 🎉':'Not quite — the right answer is in green'}</div>
+<div class="row"><button class="sec" data-a="say" data-v="${esc(q.ans)}">🔊 Hear it</button><button class="pri" data-a="vnext">Next question →</button></div>
+<p class="rule">The test mixes all the verbs. Use "Verb table" to study one verb first.</p>`}
+return h}
+function draw(){tabs();stats();$('view').innerHTML=S.tab==='words'?words():S.tab==='gender'?gender():verbs()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a="flip"]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=T[S.topic];
+if(b.id&&b.id.startsWith('t-')){S.tab=b.id.slice(2)}
+else if(b.dataset.t){S.topic=b.dataset.t;S.i=0;S.flip=false;S.q=null}
+else if(a==='mode')S.mode=v;
+else if(a==='flip')S.flip=!S.flip;
+else if(a==='say'){speak(v);return}
+else if(a==='mark'){S.known[L[S.i][0]]=v==='1';S.i=(S.i+1)%L.length;S.flip=false}
+else if(a==='step'){S.i=(S.i+ +v+L.length)%L.length;S.flip=false}
+else if(a==='wq'&&S.q.picked==null){S.q.picked=+v;S.done++;if(S.q.opts[+v]===S.q.ans){S.score++;S.known[S.q.a[0]]=true}speak(S.q.a[0])}
+else if(a==='wnext')S.q=null;
+else if(a==='gq'&&S.gq.picked==null){S.gq.picked=v;S.gd++;if(v===S.gq.g[1])S.gs++;speak(S.gq.g[0])}
+else if(a==='gnext')S.gq=null;
+else if(a==='verb')S.verb=+v;
+else if(a==='vmode')S.vmode=v;
+else if(a==='tense')S.tense=v;
+else if(a==='vq'&&S.vq.picked==null){S.vq.picked=+v;S.vd++;if(S.vq.opts[+v]===S.vq.ans)S.vs++;speak(S.vq.ans)}
+else if(a==='vnext')S.vq=null;
+else return;save();draw()});
+const start=d=>{if(d&&d.tab)Object.assign(S,d);draw()};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+try{if('serviceWorker'in navigator&&!/claude\.ai|claudeusercontent/.test(location.host)&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
