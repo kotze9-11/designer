@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn French</title>
-<meta name="claude:search" content="A French learning app with flashcards, quizzes, masculine and feminine word practice and verb tables. Pick work phrases, workplace safety, oil and offshore words, greetings, numbers, food or travel, tap to hear the French spoken aloud, practise le or la, and learn how verbs change in the present, past and future. Bold blue, white and red design like the French flag. Similar to Duolingo or a flashcard app.">
+<meta name="claude:search" content="A French learning app with flashcards, quizzes, masculine and feminine word practice and verb tables. Pick work phrases, workplace safety, oil and offshore words, greetings, numbers, food or travel, tap to hear the French spoken aloud, practise le or la, learn how verbs change in the present, past and future, and type English or Afrikaans to translate it into French. Bold blue, white and red design like the French flag. Similar to Duolingo or a flashcard app.">
 <meta name="theme-color" content="#0055a4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -26,12 +26,12 @@ header div{max-width:720px;margin:auto;display:flex;justify-content:space-betwee
 h1{margin:0;font-size:clamp(32px,8vw,44px);line-height:1.05;font-weight:800}
 h1 span{display:block;font-weight:400;font-size:.5em;margin-top:4px}
 #stats{font-size:14px;opacity:.9;margin:0}
-#tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:720px;margin:14px auto 0;padding:0 16px}
-#tabs button{background:var(--soft);font-weight:700;font-size:15px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:720px;margin:14px auto 0;padding:0 16px}
+#tabs button{background:var(--soft);font-weight:700;font-size:14px;padding:0 4px}
 #tabs button[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
 <header><div><h1>Bonjour!<span>French for work and life</span></h1><p id="stats"></p></div></header>
-<nav id="tabs" aria-label="Sections"><button id="t-words">Words</button><button id="t-gender">Le or la?</button><button id="t-verbs">Verbs</button></nav>
+<nav id="tabs" aria-label="Sections"><button id="t-words">Words</button><button id="t-gender">Le or la?</button><button id="t-verbs">Verbs</button><button id="t-trans">Translate</button></nav>
 
 <style>
 main{max-width:720px;margin:auto;padding:14px 16px 40px}
@@ -82,6 +82,13 @@ td b{font-size:19px}
 td i{font-style:normal;color:var(--muted);font-size:14px;text-align:right}
 .verbtitle{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
 .verbtitle b{font-size:28px;color:var(--blue)}
+textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical;margin-bottom:10px}
+textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.result{border:3px solid var(--blue);border-radius:20px;padding:16px;margin:14px 0}
+.result .fr{font-size:clamp(22px,6vw,30px);color:var(--blue);margin:4px 0 12px}
+.gt{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;margin-top:8px}
+.match{display:flex;justify-content:space-between;gap:10px;width:100%;background:var(--soft);text-align:left;padding:8px 14px;margin-bottom:6px}
+.match i{font-style:normal;color:var(--muted)}
 .tip{color:var(--muted);font-size:13px;margin-top:22px}
 </style>
 <main><section id="view"></section>
@@ -116,10 +123,11 @@ function form(v,t,i){if(t==='now')return v[2][i];if(t==='fut')return v[5]+FE[i];
 if(v[3]==='a')return AV[i]+' '+v[4];return ET[i]+' '+v[4]+(i<3?'(e)':i===4?'(e)(s)':'(e)s')}
 const withP=(i,f)=>i===0&&/^[aeiouéèêh]/.test(f)?"j'"+f:P[i]+' '+f;
 const K='fr-learn-v1',$=i=>document.getElementById(i);
-let S={tab:'words',topic:'At work',mode:'cards',i:0,flip:false,known:{},q:null,score:0,done:0,gq:null,gs:0,gd:0,verb:0,tense:'now',vmode:'table',vq:null,vs:0,vd:0};
+let S={tab:'words',topic:'At work',mode:'cards',i:0,flip:false,known:{},q:null,score:0,done:0,gq:null,gs:0,gd:0,verb:0,tense:'now',vmode:'table',vq:null,vs:0,vd:0,mine:[],from:'af',trText:'',trOut:'',trSrc:'',trErr:'',busy:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-if(!T[S.topic])S.topic='At work';
-const save=()=>{try{localStorage.setItem(K,JSON.stringify({tab:S.tab,topic:S.topic,mode:S.mode,known:S.known,verb:S.verb,tense:S.tense,vmode:S.vmode}))}catch(e){}};
+const all=()=>S.mine.length?{"My phrases":S.mine,...T}:T;
+if(!all()[S.topic])S.topic='At work';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({tab:S.tab,topic:S.topic,mode:S.mode,known:S.known,verb:S.verb,tense:S.tense,vmode:S.vmode,mine:S.mine,from:S.from}))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 let voice=null;
@@ -128,10 +136,10 @@ try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…|\(e\)|\(s\)/g,'').replace(' / elles','').replace(' / elle',''));u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 const badge=g=>g?`<span class="badge ${g}">${g==='m'?'masculine · le':'feminine · la'}</span>`:'';
 function stats(){const all=Object.values(T).flat().length,k=Object.keys(S.known).filter(x=>S.known[x]).length;$('stats').textContent=`${k} of ${all} words and phrases learned`}
-function tabs(){for(const t of['words','gender','verbs'])$('t-'+t).setAttribute('aria-pressed',S.tab===t)}
+function tabs(){for(const t of['words','gender','verbs','trans'])$('t-'+t).setAttribute('aria-pressed',S.tab===t)}
 // ---------- Words ----------
-function words(){const L=T[S.topic];
-let h=`<div class="chips">${Object.keys(T).map(t=>`<button aria-pressed="${t===S.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+function words(){if(!all()[S.topic])S.topic='At work';const TT=all(),L=TT[S.topic];
+let h=`<div class="chips">${Object.keys(TT).map(t=>`<button aria-pressed="${t===S.topic}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
 <div class="seg"><button data-a="mode" data-v="cards" aria-pressed="${S.mode==='cards'}">Flashcards</button><button data-a="mode" data-v="quiz" aria-pressed="${S.mode==='quiz'}">Quiz</button></div>`;
 if(S.mode==='cards'){S.i=Math.min(S.i,L.length-1);const [fr,say,en]=L[S.i],g=genderOf(fr);
 h+=`<div class="count">Card ${S.i+1} of ${L.length}${S.known[fr]?' · ✓ you know this one':''}</div>
@@ -184,8 +192,30 @@ const q=S.vq,vv=V[q.vi];h+=`<div class="count">Score: ${S.vs} out of ${S.vd}</di
 <div class="row"><button class="sec" data-a="say" data-v="${esc(q.ans)}">🔊 Hear it</button><button class="pri" data-a="vnext">Next question →</button></div>
 <p class="rule">The test mixes all the verbs. Use "Verb table" to study one verb first.</p>`}
 return h}
-function draw(){tabs();stats();$('view').innerHTML=S.tab==='words'?words():S.tab==='gender'?gender():verbs()}
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a="flip"]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=T[S.topic];
+// ---------- Translate ----------
+function trans(){const lang=S.from==='af'?'Afrikaans':'English';
+const gt=`https://translate.google.com/?sl=${S.from}&tl=fr&text=${encodeURIComponent(S.trText)}&op=translate`;
+const words=S.from==='en'?S.trText.toLowerCase().split(/[^a-z']+/).filter(w=>w.length>3):[];
+const hits=words.length?Object.values(T).flat().filter(x=>words.some(w=>x[2].toLowerCase().includes(w))).slice(0,5):[];
+const saved=S.mine.some(x=>x[0]===S.trOut);
+return `<div class="seg"><button data-a="from" data-v="af" aria-pressed="${S.from==='af'}">From Afrikaans</button><button data-a="from" data-v="en" aria-pressed="${S.from==='en'}">From English</button></div>
+<label for="trtext" style="display:block;font-weight:600;margin-bottom:6px">Type in ${lang}</label>
+<textarea id="trtext" rows="3" placeholder="${S.from==='af'?'Bv. Die pomp werk nie':'E.g. The pump is not working'}">${esc(S.trText)}</textarea>
+<div class="row"><button class="pri" data-a="translate"${S.busy?' disabled':''}>${S.busy?'Translating…':'Translate to French'}</button></div>
+${S.trErr?`<p class="rule">⚠️ ${esc(S.trErr)}</p>`:''}
+${S.trOut?`<div class="result"><small style="color:var(--muted)">${esc(S.trSrc)}</small><div class="fr">${esc(S.trOut)}</div>
+<div class="row"><button class="pri" data-a="say" data-v="${esc(S.trOut)}">🔊 Hear it</button><button class="${saved?'ok':'sec'}" data-a="keep">${saved?'✓ Saved':'⭐ Save to My phrases'}</button></div></div>`:''}
+${S.trText.trim()?`<a class="gt" href="${esc(gt)}" target="_blank" rel="noopener">Check it in Google Translate ↗</a>`:''}
+${hits.length?`<h2>Already in your app</h2>${hits.map(x=>`<button class="match" data-a="say" data-v="${esc(x[0])}"><b>${esc(x[0])}</b><i>${esc(x[2])} 🔊</i></button>`).join('')}`:''}
+<p class="rule">💡 Translating needs internet. Saved phrases show up as a "My phrases" topic under Words, so you can practise them as flashcards, even offline. Machine translation isn't perfect: double-check anything important.</p>`}
+async function doTranslate(){const text=S.trText.trim();if(!text)return;S.busy=true;S.trErr='';draw();
+try{const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0,450))}&langpair=${S.from}|fr`);const j=await r.json();
+if(j.responseStatus!=200&&j.responseStatus!=='200')throw new Error('limit');
+const out=new DOMParser().parseFromString(j.responseData.translatedText,'text/html').documentElement.textContent;
+S.trOut=out;S.trSrc=text}catch(e){S.trErr=e.message==='limit'?"The free translator is busy or has hit today's limit. Try again later, or use the Google Translate button.":"Couldn't translate. Check you have internet (this doesn't work inside the Claude page; use the installed app), or use the Google Translate button."}
+S.busy=false;save();if(S.tab==='trans')draw()}
+function draw(){tabs();stats();$('view').innerHTML=S.tab==='words'?words():S.tab==='gender'?gender():S.tab==='verbs'?verbs():trans()}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a="flip"]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=all()[S.topic]||T['At work'];
 if(b.id&&b.id.startsWith('t-')){S.tab=b.id.slice(2)}
 else if(b.dataset.t){S.topic=b.dataset.t;S.i=0;S.flip=false;S.q=null}
 else if(a==='mode')S.mode=v;
@@ -202,7 +232,11 @@ else if(a==='vmode')S.vmode=v;
 else if(a==='tense')S.tense=v;
 else if(a==='vq'&&S.vq.picked==null){S.vq.picked=+v;S.vd++;if(S.vq.opts[+v]===S.vq.ans)S.vs++;speak(S.vq.ans)}
 else if(a==='vnext')S.vq=null;
+else if(a==='from'){S.from=v;S.trOut='';S.trErr=''}
+else if(a==='translate'){doTranslate();return}
+else if(a==='keep'){if(!S.mine.some(x=>x[0]===S.trOut))S.mine.unshift([S.trOut,'',S.trSrc]);}
 else return;save();draw()});
+document.addEventListener('input',e=>{if(e.target.id==='trtext'){S.trText=e.target.value;S.trOut='';const g=document.querySelector('.gt');if(g)g.href=`https://translate.google.com/?sl=${S.from}&tl=fr&text=${encodeURIComponent(S.trText)}&op=translate`}});
 const start=d=>{if(d&&d.tab)Object.assign(S,d);draw()};
 window.claude?.hot?.snapshot(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
