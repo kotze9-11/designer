@@ -45,6 +45,13 @@ main{max-width:760px;margin:auto;padding:16px}
 #pick button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
 #pick button[aria-pressed=true] small{color:inherit}
 #pickNote{margin:0 0 14px;font-size:14px;color:var(--mute);text-align:center}
+#safe{background:var(--soft);border-radius:18px;padding:12px 14px;margin:0 0 14px}
+#safe h2{font-size:24px}
+#safe p{margin:4px 0 10px;font-size:14px;color:var(--mute)}
+#areas{display:flex;flex-wrap:wrap;gap:8px}
+#areas button{background:var(--bg);border:2px solid transparent;padding:0 14px;font-size:15px}
+#areas button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
+#safe #safeNote{margin:10px 0 0;color:var(--ink)}
 #list{list-style:none;padding:0;margin:20px 0 8px;display:grid;gap:8px}
 #list button{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;text-align:left;background:var(--soft);padding:8px 14px;font-weight:400}
 #list b{font-weight:600}
@@ -88,6 +95,18 @@ footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16
     <button id="wB" data-w="B" aria-pressed="false">Workout B<small>Balance, back and arms</small></button>
   </div>
   <p id="pickNote">The app swaps between A and B for you.</p>
+  <section id="safe">
+    <h2>Sore or injured?</h2>
+    <p>Tap what hurts. The app swaps those moves for gentler ones.</p>
+    <div id="areas" role="group" aria-label="What hurts">
+      <button data-a="back" aria-pressed="false">Back or side</button>
+      <button data-a="neck" aria-pressed="false">Neck</button>
+      <button data-a="arm" aria-pressed="false">Shoulder or wrist</button>
+      <button data-a="hip" aria-pressed="false">Hip</button>
+      <button data-a="knee" aria-pressed="false">Knee</button>
+    </div>
+    <p id="safeNote" hidden></p>
+  </section>
   <section id="stage">
     <p id="phase">Press Start. Turn your volume up</p>
     <h2 id="name">Pelvic tilts</h2>
@@ -154,7 +173,17 @@ clam:{d:3,o:[1],f:[[[16,38],[[21,42],[60,46]],[[60,46],[84,48],[66,52]],[[60,46]
 legp:{d:3,o:[2],f:[[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,30]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,30]],[[27,34],[27,51],[40,51]]]]},
 half:{d:4,f:[[[53,13],[[54,19],[54,35],[56,50]],[[56,50],[78,30],[92,52]],[[54,25],[80,27]]],[[30,26],[[33,31],[43,44],[56,50]],[[56,50],[78,30],[92,52]],[[36,34],[62,32]]]]},
 bend:{d:4,f:[[[60,14],[[60,20],[60,50]],[[36,52],[60,50],[84,52]],[[60,25],[46,38],[40,52]],[[60,25],[74,38],[80,52]]],[[44,21],[[47,26],[60,50]],[[36,52],[60,50],[84,52]],[[48,30],[34,40],[26,52]],[[48,30],[42,12],[24,8]]],[[60,14],[[60,20],[60,50]],[[36,52],[60,50],[84,52]],[[60,25],[46,38],[40,52]],[[60,25],[74,38],[80,52]]],[[76,21],[[73,26],[60,50]],[[36,52],[60,50],[84,52]],[[72,30],[78,12],[96,8]],[[72,30],[86,40],[94,52]]]]},
-hug:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[48,30],[66,30]],[[26,48],[46,33]]],[[14,47],[[19,49],[56,48]],[[56,48],[42,30],[60,27]],[[26,48],[40,33]]]]}
+hug:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[48,30],[66,30]],[[26,48],[46,33]]],[[14,47],[[19,49],[56,48]],[[56,48],[42,30],[60,27]],[[26,48],[40,33]]]]},
+breath:{d:4,f:[[[14,47],[[19,49],[38,49],[56,50]],[[56,50],[74,33],[86,52]],[[24,49],[30,41],[40,46]]],[[14,47],[[19,49],[38,43],[56,50]],[[56,50],[74,33],[86,52]],[[24,49],[30,38],[40,40]]]]},
+slide:{d:3,o:[2],f:[[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[80,46],[106,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[80,46],[106,52]],[[22,51],[46,51]]]]},
+ankle:{d:2,f:[[[14,47],[[19,49],[56,50]],[[56,50],[102,51],[103,43]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[102,51],[111,48]],[[22,51],[46,51]]]]},
+bum:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,47]],[[56,47],[74,32],[86,52]],[[22,51],[46,51]]]]},
+thigh:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[80,45],[104,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[80,51],[104,52]],[[22,51],[46,51]]]]},
+tummy:{d:4,f:[[[14,47],[[19,49],[38,44],[56,50]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[38,50],[56,50]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]]]},
+reach:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[25,49],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[25,49],[26,24]]]]},
+blade:{d:4,f:[[[14,47],[[19,49],[32,49],[56,50]],[[56,50],[74,33],[86,52]],[[24,49],[46,52]]],[[14,47],[[19,49],[32,45],[56,50]],[[56,50],[74,33],[86,52]],[[24,48],[46,52]]]]},
+drop:{d:3,o:[2],f:[[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[78,43],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[78,43],[86,52]],[[22,51],[46,51]]]]},
+pillow:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[70,34],[82,52]],[[56,50],[80,34],[92,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,34],[84,52]],[[56,50],[76,34],[90,52]],[[22,51],[46,51]]]]}
 };
 const G='<line x1="2" y1="54" x2="118" y2="54" stroke-opacity=".3"/>';
 const ease=u=>u<.5?2*u*u:1-2*(1-u)**2;
@@ -195,6 +224,42 @@ const M='Main workout',WB=[
 {s:'Cool-down',n:'Seated side stretch',t:60,f:'bend',h:'Sit with your legs crossed. Reach one arm over your head and lean to the side. Come back up, then stretch the other way.'},
 {s:'Cool-down',n:'Knees to chest',t:60,f:'hug',h:'Lie on your back and hug both knees to your chest. Rock gently and let your lower back relax.'}
 ];
+/* ---- gentler moves for sore areas ---- */
+/* which moves put strain on which area */
+const STRAIN={cat:'back arm knee',hund:'back neck arm hip',roll:'back neck arm hip',sls:'back neck hip knee',cris:'back neck arm hip knee',brid:'knee',side:'back arm hip',swim:'back neck arm hip',plank:'back arm',splk:'back neck arm hip knee',spine:'back neck',child:'back knee arm hip',twist:'back hip',
+fold:'hip',bird:'back arm knee hip',dls:'back neck arm hip knee',push:'back arm knee',scis:'back neck hip',swan:'back neck arm',circ:'back hip',march:'back knee hip',ball:'back neck arm knee hip',clam:'hip',legp:'back arm hip',half:'back neck',bend:'back neck arm knee hip',hug:'back hip knee',
+reach:'arm',blade:'arm',drop:'hip',pillow:'hip'};
+const GENTLE=[
+{n:'Heel slides',f:'slide',h:'Lie on your back with your knees bent. Slowly slide one heel along the mat until your leg is nearly straight, then slide it back. Swap legs. Keep your back still.'},
+{n:'Tummy tighten',f:'tummy',h:'Lie on your back with your knees bent. Gently pull your belly button in, as if you are doing up tight trousers. Hold, keep breathing, then let go.'},
+{n:'Ankle pumps',f:'ankle',h:'Lie on your back with your legs long. Pull your toes toward you, then point them away. Keep it slow and easy.'},
+{n:'Bottom squeezes',f:'bum',h:'Lie on your back with your knees bent. Squeeze your bum muscles together, hold for two seconds, then relax. Your hips stay on the mat.'},
+{n:'Ceiling reaches',f:'reach',h:'Lie on your back with your knees bent. Float both arms up toward the ceiling, no further, then lower them slowly to your sides.'},
+{n:'Thigh squeezes',f:'thigh',h:'Lie on your back with your legs long. Tighten your thighs and gently press the backs of your knees down. Hold, then relax.'},
+{n:'Small knee drops',f:'drop',h:'Lie on your back with your knees bent. Let one knee open a little to the side, then bring it back. Swap legs. Keep your hips and back still.'},
+{n:'Shoulder blade squeeze',f:'blade',h:'Lie on your back with your arms by your sides, palms up. Gently draw your shoulder blades together, hold for two seconds, then relax.'},
+{n:'Cushion squeeze',f:'pillow',h:'Lie on your back with your knees bent and a cushion or folded towel between them. Gently squeeze it, hold for two seconds, then relax.'}
+];
+const REST={n:'Belly breathing',f:'breath',h:'Lie on your back with your knees bent and a hand on your belly. Breathe in so your belly rises, then breathe out slowly. Keep your shoulders relaxed.'};
+let sore=[];
+try{const a=JSON.parse(localStorage.getItem('pilates15sore')||'[]');if(Array.isArray(a))sore=a.filter(x=>['back','neck','arm','hip','knee'].includes(x))}catch(e){}
+const okay=f=>!(STRAIN[f]||'').split(' ').some(a=>sore.includes(a));
+function build(w){
+  const base=w==='B'?WB:WA;if(!sore.length)return base;
+  const used=new Set(base.filter(x=>okay(x.f)).map(x=>x.f));
+  const spare=[...GENTLE,...WA.filter(x=>x.f==='tilt'||x.f==='brid'),...WB.filter(x=>x.f==='fold'||x.f==='clam')].filter(x=>okay(x.f));
+  let bag=spare.filter(x=>!used.has(x.f)),last='';
+  return base.map((x,i)=>{
+    if(okay(x.f)){last=x.f;return x}
+    let g;
+    if(i===base.length-1)g=REST;
+    else{
+      if(!bag.length)bag=[...spare,REST];
+      const next=base[i+1],k=bag.findIndex(b=>b.f!==last&&b.f!==next.f);g=bag.splice(Math.max(0,k),1)[0];
+    }
+    last=g.f;return{s:x.s,t:x.t,n:g.n,f:g.f,h:g.h,sw:g.sw,was:x.n};
+  });
+}
 let X=WA;
 const PREP=12,$=id=>document.getElementById(id);
 const C={
@@ -225,7 +290,17 @@ clam:[3,['Open','Close']],
 legp:[3,['Right leg up','Lower','Left leg up','Lower']],
 half:[4,['Lean back, belly in','Come up tall']],
 bend:[4,['Reach over to one side','Come up','Reach to the other side','Come up']],
-hug:[8,['Breathe deeply','Rock gently','Let your back relax']]
+hug:[8,['Breathe deeply','Rock gently','Let your back relax']],
+breath:[4,['Breathe in, belly up','Breathe out slowly']],
+slide:[3,['Slide the right heel out','Slide it back','Slide the left heel out','Slide it back']],
+ankle:[4,['Toes toward you','Point your toes']],
+bum:[4,['Squeeze and hold','Relax']],
+thigh:[4,['Tighten and hold','Relax']],
+tummy:[4,['Belly in, keep breathing','Let go']],
+reach:[4,['Arms up to the ceiling','Lower slowly']],
+blade:[4,['Shoulder blades together','Relax']],
+drop:[3,['Right knee opens a little','Bring it back','Left knee opens a little','Bring it back']],
+pillow:[4,['Squeeze and hold','Relax']]
 };
 const S={i:0,phase:'idle',left:X[0].t,run:false,voice:true,beep:true,cue:'',w:'A',done:0,n:0,t0:0};
 let endAt=0,lastSec=-1,tm=0,ac=null,lock=null;
@@ -239,12 +314,12 @@ try{L=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){L={}}
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){$('saved').textContent='Your phone would not let the app save this log.'}};
 const sessions=()=>Object.values(L).filter(s=>s&&s.t>0&&!s.del).sort((a,b)=>b.at-a.at);
 function nextW(){const s=sessions()[0];return s&&s.w!=='B'?'B':'A'}
-function setW(w){S.w=w==='B'?'B':'A';X=S.w==='B'?WB:WA}
+function setW(w){S.w=w==='B'?'B':'A';X=build(S.w)}
 function toStart(w){setW(w);S.i=0;S.phase='idle';S.left=X[0].t;S.done=0;S.n=0;S.t0=0;S.cue=''}
 function put(s){s.u=Date.now();L[s.id]=s;keep();renderLog()}
 function logIt(){
   const now=Date.now(),t=Math.round(S.done),n=S.n,at=S.t0||now-t*1000;S.done=0;S.n=0;S.t0=0;if(t<60)return;
-  const id='s'+now+Math.random().toString(36).slice(2,6);opened.add(id);put({id,w:S.w,at,t,n,strava:false});
+  const id='s'+now+Math.random().toString(36).slice(2,6);opened.add(id);put({id,w:S.w,g:sore.length>0,at,t,n,strava:false});
 }
 function cut(){if(S.phase==='work')S.done+=X[S.i].t-S.left}
 function renderLog(){
@@ -254,9 +329,9 @@ function renderLog(){
   $('week').innerHTML=[[wk.length,wk.length===1?'workout this week':'workouts this week'],[Math.round(wk.reduce((a,s)=>a+(+s.t||0),0)/60),'minutes this week'],[all.length,all.length===1?'workout in total':'workouts in total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   $('logMsg').hidden=all.length>0;$('undo').hidden=!undo;
   $('days').innerHTML=all.map(s=>{const i=info(s);
-    return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>Workout ${i.w} · ${i.dur}${s.n>=14?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>Pilates</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
+    return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>${s.g?'Gentle workout':'Workout'} ${i.w} · ${i.dur}${s.n>=14?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>Pilates</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
 }
-function info(s){const d=new Date(s.at),w=s.w==='B'?'B':'A',m=Math.round(s.t/60);return{w,title:'Pilates workout '+w,dur:m+(m===1?' minute':' minutes'),date:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
+function info(s){const d=new Date(s.at),w=s.w==='B'?'B':'A',m=Math.round(s.t/60);return{w,title:(s.g?'Gentle Pilates workout ':'Pilates workout ')+w,dur:m+(m===1?' minute':' minutes'),date:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
 
 /* Prefer a voice that lives on the phone, so it still talks without internet */
 let V=null;
@@ -274,7 +349,7 @@ function renderList(){
   let sec='';
   $('list').innerHTML=X.map((x,k)=>{
     const h=x.s!==sec?`<li class="sec">${x.s}</li>`:'';sec=x.s;
-    return h+`<li><button data-k="${k}" class="${k===S.i?'on':''} ${k<S.i||S.phase==='done'?'done':''}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(x.f)}</svg><span><b>${x.n}</b><small>${x.sw?'Both sides':''}</small></span><span>${fmt(x.t)}</span></button></li>`;
+    return h+`<li><button data-k="${k}" class="${k===S.i?'on':''} ${k<S.i||S.phase==='done'?'done':''}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(x.f)}</svg><span><b>${x.n}</b><small>${[x.was?'Gentle swap for '+x.was:'',x.sw?'Both sides':''].filter(Boolean).join(' · ')}</small></span><span>${fmt(x.t)}</span></button></li>`;
   }).join('');
 }
 function totalLeft(){
@@ -301,6 +376,9 @@ function draw(){
   $('barIn').style.width=(100*(1-tl/all))+'%';
   $('voice').textContent=S.voice?'Voice on':'Voice off';$('voice').setAttribute('aria-pressed',S.voice);
   $('beep').textContent=S.beep?'Beeps on':'Beeps off';$('beep').setAttribute('aria-pressed',S.beep);
+  document.querySelectorAll('#areas button').forEach(b=>b.setAttribute('aria-pressed',sore.includes(b.dataset.a)));
+  const sw=X.filter(x=>x.was).length;$('safeNote').hidden=!sore.length;
+  $('safeNote').textContent=`Gentle mode is on: ${sw} of ${X.length} moves swapped. These are general gentle moves, not a treatment plan, so check them with your doctor or chiro. Stop any move that hurts.`;
   renderList();
 }
 function startPhase(p){
@@ -339,7 +417,7 @@ function play(){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
   try{navigator.storage?.persist?.()}catch(e){}
   S.run=true;clearInterval(tm);tm=setInterval(tick,200);keepAwake();
-  if(S.phase==='idle'||S.phase==='done'){if(S.phase==='done')toStart(nextW());S.done=0;S.n=0;S.t0=Date.now();speak('Fifteen minute Pilates. Workout '+S.w+'. Let\'s begin.',true);startPhase('prep');return}
+  if(S.phase==='idle'||S.phase==='done'){if(S.phase==='done')toStart(nextW());S.done=0;S.n=0;S.t0=Date.now();speak('Fifteen minute Pilates. Workout '+S.w+(sore.length?', gentle version':'')+'. Let\'s begin.',true);startPhase('prep');return}
   endAt=Date.now()+S.left*1000;lastSec=S.left;try{speechSynthesis.resume()}catch(e){}draw();
 }
 function pause(){S.run=false;clearInterval(tm);try{speechSynthesis.cancel()}catch(e){}release();draw()}
@@ -353,6 +431,15 @@ $('prev').addEventListener('click',()=>jump(S.i-1));
 $('next').addEventListener('click',()=>jump(S.i+1));
 $('reset').addEventListener('click',()=>{pause();cut();toStart(S.w);draw()});
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.w===S.w&&S.phase!=='done')return;pause();cut();toStart(b.dataset.w);draw()});
+$('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,old=X[Math.min(S.i,X.length-1)].f;
+  sore=sore.includes(a)?sore.filter(x=>x!==a):[...sore,a];
+  try{localStorage.setItem('pilates15sore',JSON.stringify(sore))}catch(x){}
+  if(S.phase==='work'&&S.run)S.left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
+  const was=S.phase==='work'?X[S.i].t-S.left:0;X=build(S.w);
+  /* mid-workout: keep your place, and restart only if the current move was swapped */
+  if(S.phase==='idle')S.left=X[0].t;
+  else if(S.phase!=='done'&&X[S.i].f!==old){S.done+=was;S.phase='prep';S.left=PREP;if(S.run)startPhase('prep')}
+  draw()});
 $('end').addEventListener('click',()=>{pause();cut();finish()});
 $('days').addEventListener('toggle',e=>{const a=e.target.closest('article');if(a)e.target.open?opened.add(a.dataset.s):opened.delete(a.dataset.s)},true);
 $('days').addEventListener('click',async e=>{const b=e.target.closest('button[data-do]');if(!b)return;const s=L[b.closest('article').dataset.s],k=b.dataset.do;if(!s)return;
