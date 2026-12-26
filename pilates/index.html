@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15-minute Pilates</title>
+<meta name="theme-color" content="#5b2a86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f1,#1a1220);--ink:light-dark(#2a1630,#fbeef2);--soft:light-dark(#f3e2e6,#2a1d33);--mute:light-dark(#6d5872,#c2adc8);--acc:#ff5a3c;--sup:light-dark(#5b2a86,#c79bf0)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:600 16px "Instrument Sans",system-ui,sans-serif;min-height:48px;border-radius:14px;border:0;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--sup);color:light-dark(#fff,#1a1220);padding:18px 16px 14px}
+header .w{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(32px,8vw,48px)}
+header p{margin:0;opacity:.85;font-size:15px}
+#bar{height:8px;background:rgba(255,255,255,.25);margin-top:12px;border-radius:4px;overflow:hidden;max-width:760px;margin-inline:auto}
+#barIn{height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:760px;margin:auto;padding:16px}
+#stage{background:var(--soft);border-radius:24px;padding:18px;display:grid;gap:10px;text-align:center}
+#phase{font-weight:600;color:var(--acc);font-size:15px;margin:0}
+#name{font-size:clamp(32px,9vw,52px)}
+#count{font-size:14px;color:var(--mute);margin:0}
+#fig{width:100%;max-width:420px;margin:auto;color:var(--ink)}
+#ringWrap{position:relative;width:min(62vw,230px);aspect-ratio:1;margin:4px auto}
+#ringWrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+#time{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(52px,16vw,76px)/1 "Sofia Sans Condensed",sans-serif}
+#how{margin:0 auto;max-width:60ch;font-size:17px}
+#cue{margin:0;min-height:1.2em;font:800 clamp(26px,7vw,36px)/1.1 "Sofia Sans Condensed",sans-serif;color:var(--acc)}
+#ctrl{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:6px}
+#ctrl button{background:var(--bg)}
+#go{background:var(--acc)!important;color:#fff;font-size:19px}
+#opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#opts button{background:transparent;border:2px solid var(--mute);padding:0 14px;font-size:15px}
+#opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+#pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+#pick button{background:var(--soft);padding:10px 12px;line-height:1.25}
+#pick small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+#pick button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
+#pick button[aria-pressed=true] small{color:inherit}
+#pickNote{margin:0 0 14px;font-size:14px;color:var(--mute);text-align:center}
+#list{list-style:none;padding:0;margin:20px 0 8px;display:grid;gap:8px}
+#list button{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;text-align:left;background:var(--soft);padding:8px 14px;font-weight:400}
+#list b{font-weight:600}
+#list small{display:block;color:var(--mute);font-size:13px}
+#list .on{outline:3px solid var(--acc)}
+#list .done{opacity:.5}
+#list svg{width:40px;height:20px}
+.sec{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 0}
+footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16px 32px}
+#log{margin-top:28px}
+#log h2{font-size:36px}
+#week{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:var(--sup);color:light-dark(#fff,#1a1220);border-radius:18px;padding:14px 8px;text-align:center;font-size:13px}
+#week b{display:block;font:800 40px/1 "Sofia Sans Condensed",sans-serif}
+#days article{border-bottom:1px solid light-dark(#dcc6ce,#46344f);padding:12px 0 6px}
+#days .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#days .row span{display:block;font-size:14px;color:var(--mute)}
+#days .rm{background:none;min-width:44px;font-size:22px;font-weight:400;color:var(--mute)}
+#days summary{padding:10px 0;cursor:pointer;font-weight:600;color:var(--sup)}
+#days dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 10px;font-size:15px}
+#days dt{color:var(--mute)}#days dd{margin:0}
+#days .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+#days .acts>*{background:var(--soft);min-height:48px;border-radius:14px;display:grid;place-items:center;font-weight:600;color:inherit;text-decoration:none;padding:0 10px}
+#days .acts a{background:#c93a00;color:#fff}
+#days p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+#undo{background:var(--soft);padding:0 16px;margin:8px 0}
+#logMsg,#saved{color:var(--mute);font-size:14px;margin:8px 0}
+#ready{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--sup);text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w"><h1>15-minute Pilates</h1><p id="total">Total time left 15:00</p></div>
+  <div id="bar"><div id="barIn"></div></div>
+</header>
+<main>
+  <p id="ready" hidden>Ready to use without internet ✓</p>
+  <div id="pick" role="group" aria-label="Choose a workout">
+    <button id="wA" data-w="A" aria-pressed="true">Workout A<small>Classic tummy moves</small></button>
+    <button id="wB" data-w="B" aria-pressed="false">Workout B<small>Balance, back and arms</small></button>
+  </div>
+  <p id="pickNote">The app swaps between A and B for you.</p>
+  <section id="stage">
+    <p id="phase">Press Start. Turn your volume up</p>
+    <h2 id="name">Pelvic tilts</h2>
+    <p id="count">Exercise 1 of 14</p>
+    <svg id="fig" viewBox="0 0 120 60" aria-hidden="true"></svg>
+    <div id="ringWrap">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="8"/><circle id="ring" cx="50" cy="50" r="44" fill="none" stroke="var(--acc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg>
+      <div id="time">1:00</div>
+    </div>
+    <p id="cue"></p>
+    <p id="how"></p>
+    <div id="ctrl">
+      <button id="prev" aria-label="Previous exercise">◀ Back</button>
+      <button id="go">Start</button>
+      <button id="next" aria-label="Next exercise">Skip ▶</button>
+    </div>
+    <div id="opts">
+      <button id="voice" aria-pressed="true">Voice on</button>
+      <button id="beep" aria-pressed="true">Beeps on</button>
+      <button id="test">Test voice</button>
+      <button id="reset">Start over</button>
+      <button id="end" hidden>End now and log it</button>
+    </div>
+  </section>
+  <ul id="list"></ul>
+  <section id="log">
+    <h2>Workout log</h2>
+    <div id="week"></div>
+    <button id="undo" hidden>Undo remove</button>
+    <p id="logMsg">Nothing logged yet. Your workout is added here when you finish it.</p>
+    <div id="days"></div>
+    <p id="saved">Your log is saved on this phone only. Clearing Chrome's site data will erase it.</p>
+  </section>
+</main>
+<footer>There's a 12-second get-ready break before each move while the voice explains it. During each move the voice calls out every step, like “lift” and “lower”. If you hear nothing, press Test voice and check that your phone isn't on silent. If a move hurts your back or neck, stop it or make it easier: keep your head down or your knees bent.</footer>
+
+<script>
+{
+const P={
+tilt:{d:5,f:[[[20,45],[[25,47],[42,47],[60,47],[74,32],[86,51]],[[30,49],[52,49]]],[[20,45],[[25,47],[42,42],[60,48],[74,32],[86,51]],[[30,49],[52,49]]]]},
+cat:{d:5,f:[[[20,34],[[26,32],[49,18],[70,30]],[[28,32],[30,52]],[[70,30],[70,52],[95,52]]],[[19,23],[[26,30],[49,38],[70,30]],[[28,30],[30,52]],[[70,30],[70,52],[95,52]]]]},
+hund:{d:.4,f:[[[22,33],[[27,37],[56,50],[92,30]],[[31,40],[62,38]]],[[22,33],[[27,37],[56,50],[92,30]],[[31,40],[62,46]]]]},
+roll:{d:4,f:[[[12,46],[[17,49],[36,51],[56,51]],[[56,51],[104,51]],[[20,49],[2,46]]],[[46,22],[[49,28],[48,40],[56,51]],[[56,51],[104,51]],[[49,30],[70,24]]],[[64,34],[[60,38],[52,44],[56,51]],[[56,51],[104,51]],[[60,40],[96,46]]]]},
+sls:{d:3,o:[2],f:[[[22,35],[[27,39],[56,50]],[[56,50],[40,32],[54,26]],[[56,50],[80,45],[104,40]],[[33,41],[46,30]]],[[22,35],[[27,39],[56,50]],[[56,50],[80,45],[104,40]],[[56,50],[40,32],[54,26]],[[33,41],[46,30]]]]},
+cris:{d:3,o:[2],f:[[[24,31],[[28,37],[56,50]],[[56,50],[42,32],[54,28]],[[56,50],[80,46],[104,42]],[[26,28],[36,22],[46,30]]],[[24,33],[[28,38],[56,50]],[[56,50],[80,46],[104,42]],[[56,50],[42,32],[54,28]],[[26,29],[32,22],[30,34]]]]},
+brid:{d:4,f:[[[14,47],[[19,49],[56,49],[74,32],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,33],[78,29],[86,52]],[[22,51],[46,51]]]]},
+side:{d:3,o:[1],f:[[[16,38],[[21,42],[60,46]],[[60,46],[106,49]],[[60,46],[104,44]],[[18,44],[26,51]]],[[16,38],[[21,42],[60,46]],[[60,46],[106,49]],[[60,46],[100,24]],[[18,44],[26,51]]]]},
+swim:{d:.6,o:[2,4],f:[[[22,39],[[27,42],[66,44]],[[27,42],[8,32]],[[27,43],[8,46]],[[66,44],[106,48]],[[66,45],[106,36]]],[[22,39],[[27,42],[66,44]],[[27,42],[8,46]],[[27,43],[8,32]],[[66,44],[106,36]],[[66,45],[106,48]]]]},
+plank:{d:2.5,f:[[[18,29],[[23,32],[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,30],[[23,33],[64,42],[104,48]],[[27,35],[27,51],[40,51]]]]},
+splk:{d:3,f:[[[24,16],[[28,22],[65,37],[102,52]],[[31,25],[31,52]],[[31,25],[31,3]]],[[24,17],[[28,23],[62,41],[102,52]],[[31,26],[31,52]],[[31,26],[33,4]]]]},
+spine:{d:5,f:[[[28,22],[[24,52],[25,40],[27,28]],[[24,52],[104,52]],[[27,30],[50,34]]],[[58,32],[[24,52],[36,36],[52,32]],[[24,52],[104,52]],[[50,34],[88,42]]]]},
+child:{d:3,f:[[[32,46],[[38,47],[56,42],[74,38]],[[74,38],[82,52],[58,52]],[[37,50],[8,52]]],[[32,46],[[38,47],[56,39],[74,36]],[[74,36],[82,52],[58,52]],[[37,50],[8,52]]]]},
+twist:{d:4,f:[[[14,45],[[19,47],[60,47]],[[60,47],[73,30],[86,52]],[[28,48],[44,50]]],[[14,45],[[19,47],[60,47]],[[60,47],[80,45],[97,53]],[[28,48],[44,50]]],[[14,45],[[19,47],[60,47]],[[60,47],[73,30],[86,52]],[[28,48],[44,50]]],[[14,45],[[19,47],[60,47]],[[60,47],[78,38],[96,44]],[[28,48],[44,50]]]]},
+fold:{d:3,o:[2],f:[[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[60,30],[82,29]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[74,33],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,50]],[[56,50],[74,33],[86,52]],[[56,50],[60,30],[82,29]],[[22,51],[46,51]]]]},
+bird:{d:4,o:[2,4],f:[[[19,31],[[26,32],[70,31]],[[28,32],[29,42],[30,52]],[[28,32],[29,42],[30,52]],[[70,31],[70,52],[95,52]],[[70,31],[70,52],[95,52]]],[[19,31],[[26,32],[70,31]],[[28,32],[18,22],[6,18]],[[28,32],[29,42],[30,52]],[[70,31],[70,52],[95,52]],[[70,31],[90,30],[110,29]]],[[19,31],[[26,32],[70,31]],[[28,32],[29,42],[30,52]],[[28,32],[29,42],[30,52]],[[70,31],[70,52],[95,52]],[[70,31],[70,52],[95,52]]],[[19,31],[[26,32],[70,31]],[[28,32],[29,42],[30,52]],[[28,32],[18,22],[6,18]],[[70,31],[90,30],[110,29]],[[70,31],[70,52],[95,52]]]]},
+dls:{d:4,f:[[[22,33],[[27,38],[56,50]],[[56,50],[44,32],[58,28]],[[32,41],[48,31]]],[[22,33],[[27,38],[56,50]],[[56,50],[80,40],[102,30]],[[32,41],[24,18]]]]},
+push:{d:4,f:[[[18,21],[[23,25],[64,42],[82,52]],[[82,52],[98,44]],[[26,27],[27,40],[27,52]]],[[15,40],[[21,43],[62,48],[82,52]],[[82,52],[98,44]],[[25,44],[38,40],[27,52]]]]},
+scis:{d:3,o:[2],f:[[[22,33],[[27,38],[56,50]],[[56,50],[58,28],[60,6]],[[56,50],[80,47],[104,44]],[[32,41],[50,30]]],[[22,33],[[27,38],[56,50]],[[56,50],[80,47],[104,44]],[[56,50],[58,28],[60,6]],[[32,41],[50,30]]]]},
+swan:{d:5,f:[[[22,46],[[28,49],[48,50],[66,50]],[[66,50],[106,51]],[[30,49],[42,42],[36,52]]],[[26,22],[[30,28],[42,42],[66,50]],[[66,50],[106,51]],[[31,31],[31,42],[36,52]]]]},
+circ:{d:1.5,o:[1],f:[[[14,47],[[19,49],[58,50]],[[58,50],[108,51]],[[58,50],[60,6]],[[22,51],[46,51]]],[[14,47],[[19,49],[58,50]],[[58,50],[108,51]],[[58,50],[76,9]],[[22,51],[46,51]]],[[14,47],[[19,49],[58,50]],[[58,50],[108,51]],[[58,50],[84,18]],[[22,51],[46,51]]],[[14,47],[[19,49],[58,50]],[[58,50],[108,51]],[[58,50],[68,14]],[[22,51],[46,51]]]]},
+march:{d:3,o:[2],f:[[[14,47],[[19,49],[56,33]],[[56,33],[78,29],[86,52]],[[56,33],[78,29],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,33]],[[56,33],[60,12],[80,16]],[[56,33],[78,29],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,33]],[[56,33],[78,29],[86,52]],[[56,33],[78,29],[86,52]],[[22,51],[46,51]]],[[14,47],[[19,49],[56,33]],[[56,33],[78,29],[86,52]],[[56,33],[60,12],[80,16]],[[22,51],[46,51]]]]},
+ball:{d:4,f:[[[62,18],[[60,24],[51,36],[56,50]],[[56,50],[76,32],[74,50]],[[59,29],[76,42]]],[[24,45],[[28,42],[40,51],[56,42]],[[56,42],[46,24],[62,20]],[[32,42],[52,24]]]]},
+clam:{d:3,o:[1],f:[[[16,38],[[21,42],[60,46]],[[60,46],[84,48],[66,52]],[[60,46],[84,46],[66,51]],[[18,44],[26,51]]],[[16,38],[[21,42],[60,46]],[[60,46],[84,48],[66,52]],[[60,46],[76,24],[66,51]],[[18,44],[26,51]]]]},
+legp:{d:3,o:[2],f:[[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,30]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,48]],[[27,34],[27,51],[40,51]]],[[18,29],[[23,32],[64,40]],[[64,40],[104,48]],[[64,40],[104,30]],[[27,34],[27,51],[40,51]]]]},
+half:{d:4,f:[[[53,13],[[54,19],[54,35],[56,50]],[[56,50],[78,30],[92,52]],[[54,25],[80,27]]],[[30,26],[[33,31],[43,44],[56,50]],[[56,50],[78,30],[92,52]],[[36,34],[62,32]]]]},
+bend:{d:4,f:[[[60,14],[[60,20],[60,50]],[[36,52],[60,50],[84,52]],[[60,25],[46,38],[40,52]],[[60,25],[74,38],[80,52]]],[[44,21],[[47,26],[60,50]],[[36,52],[60,50],[84,52]],[[48,30],[34,40],[26,52]],[[48,30],[42,12],[24,8]]],[[60,14],[[60,20],[60,50]],[[36,52],[60,50],[84,52]],[[60,25],[46,38],[40,52]],[[60,25],[74,38],[80,52]]],[[76,21],[[73,26],[60,50]],[[36,52],[60,50],[84,52]],[[72,30],[78,12],[96,8]],[[72,30],[86,40],[94,52]]]]},
+hug:{d:4,f:[[[14,47],[[19,49],[56,50]],[[56,50],[48,30],[66,30]],[[26,48],[46,33]]],[[14,47],[[19,49],[56,48]],[[56,48],[42,30],[60,27]],[[26,48],[40,33]]]]}
+};
+const G='<line x1="2" y1="54" x2="118" y2="54" stroke-opacity=".3"/>';
+const ease=u=>u<.5?2*u*u:1-2*(1-u)**2;
+const mix=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
+function frameAt(k,t){const p=P[k],n=p.f.length,q=Math.max(0,t)/p.d,i=Math.floor(q)%n,u=ease(Math.min(1,(q%1)*1.25)),A=p.f[i],B=p.f[(i+1)%n];return A.map((a,j)=>j===0?mix(a,B[0],u):a.map((pt,m)=>mix(pt,B[j][m],u)))}
+const r1=v=>v.toFixed(1);
+function fig(k,t){const fr=frameAt(k,t),o=P[k].o||[];return `<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${G}<circle cx="${r1(fr[0][0])}" cy="${r1(fr[0][1])}" r="5"/>${fr.slice(1).map((l,j)=>`<polyline points="${l.map(p=>r1(p[0])+','+r1(p[1])).join(' ')}"${o.includes(j)?' stroke-opacity=".45"':''}/>`).join('')}</g>`}
+const svg=k=>fig(k,0);
+const WA=[
+{s:'Warm-up',n:'Pelvic tilts',t:60,f:'tilt',h:'Lie on your back with your knees bent and feet flat. Gently press your lower back into the mat, then let it go. Breathe slowly.'},
+{s:'Warm-up',n:'Cat cow',t:60,f:'cat',h:'Get on your hands and knees. Round your back up like a cat, then let your belly dip down and look up. Move slowly with your breath.'},
+{s:'Main workout',n:'The Hundred',t:60,f:'hund',h:'Lie on your back and lift your head and shoulders. Lift your legs, knees bent is fine. Pump your arms up and down. Breathe in for five pumps, out for five.'},
+{s:'Main workout',n:'Roll ups',t:60,f:'roll',h:'Lie flat with your arms overhead. Slowly curl up to sitting and reach for your toes, then roll back down one bit at a time.'},
+{s:'Main workout',n:'Single leg stretch',t:60,f:'sls',h:'Lift your head and shoulders. Pull one knee to your chest while the other leg stretches out. Swap legs, nice and steady.'},
+{s:'Main workout',n:'Criss cross',t:60,f:'cris',h:'Hands behind your head. Bring one elbow toward the opposite knee while the other leg stretches out. Swap sides like a slow bicycle.'},
+{s:'Main workout',n:'Bridge',t:60,f:'brid',h:'Lie on your back with knees bent. Lift your hips off the mat, squeeze your bum, hold for two seconds, then lower slowly.'},
+{s:'Main workout',n:'Side leg lifts',t:120,f:'side',sw:1,h:'Lie on your side with your head resting on your arm. Lift your top leg up and down slowly. I will tell you when to switch sides.'},
+{s:'Main workout',n:'Swimming',t:60,f:'swim',h:'Lie on your stomach. Lift your opposite arm and leg and flutter them up and down, like you are swimming. Keep your neck long.'},
+{s:'Main workout',n:'Plank',t:60,f:'plank',h:'Hold your body in a straight line on your forearms or hands. Pull your belly in. Drop to your knees if you need to.'},
+{s:'Main workout',n:'Side plank',t:60,f:'splk',sw:1,h:'Lie on your side and lift your hips, resting on your forearm. Your bottom knee can stay on the mat. I will tell you when to switch sides.'},
+{s:'Main workout',n:'Spine stretch forward',t:60,f:'spine',h:'Sit tall with your legs apart. Breathe out and reach forward slowly, rounding your back. Then roll back up tall.'},
+{s:'Cool-down',n:"Child's pose",t:60,f:'child',h:'Kneel and sit back on your heels. Stretch your arms forward on the mat and rest your forehead down. Breathe deeply.'},
+{s:'Cool-down',n:'Lying twist',t:60,f:'twist',h:'Lie on your back with your knees bent. Let both knees drop to one side, then slowly to the other side. Relax your shoulders.'}
+];
+const M='Main workout',WB=[
+{s:'Warm-up',n:'Knee lifts',t:60,f:'fold',h:'Lie on your back with your knees bent and feet flat. Lift one knee up above your hip, then put the foot down. Swap legs. Keep your back still.'},
+{s:'Warm-up',n:'Bird dog',t:60,f:'bird',h:'Get on your hands and knees. Stretch one arm forward and the opposite leg back, then lower. Swap sides. Keep your hips level.'},
+{s:M,n:'Double leg stretch',t:60,f:'dls',h:'Lie on your back and hug your knees, head and shoulders up. Stretch your arms and legs away from you, then pull everything back in.'},
+{s:M,n:'Knee push ups',t:60,f:'push',h:'Rest on your hands and knees with your body in a straight line. Bend your elbows to lower your chest, then push back up.'},
+{s:M,n:'Scissors',t:60,f:'scis',h:'Lie on your back with your head and shoulders up. Point one leg at the ceiling and keep the other low, then swap them like scissors.'},
+{s:M,n:'Swan',t:60,f:'swan',h:'Lie on your stomach with your hands under your shoulders. Slowly lift your chest, then lower. Only go as high as feels good for your back.'},
+{s:M,n:'Leg circles',t:60,f:'circ',sw:1,h:'Lie flat and point one leg at the ceiling. Draw slow circles with that leg while your hips stay still. I will tell you when to switch legs.'},
+{s:M,n:'Bridge march',t:60,f:'march',h:'Lift your hips into a bridge and keep them up. Lift one knee, put the foot down, then lift the other. Rest your hips if you need to.'},
+{s:M,n:'Rolling like a ball',t:60,f:'ball',h:'Sit and hug your knees, with your back rounded. Roll back onto your shoulders, never onto your neck, then roll up again.'},
+{s:M,n:'Clam',t:120,f:'clam',sw:1,h:'Lie on your side with your knees bent and feet together. Open your top knee like a clam shell, then close it. I will tell you when to switch sides.'},
+{s:M,n:'Plank leg lifts',t:60,f:'legp',h:'Hold a plank on your forearms. Lift one leg a little, lower it, then lift the other. Drop to your knees if you need to.'},
+{s:M,n:'Half roll back',t:60,f:'half',h:'Sit tall with your knees bent and your arms forward. Lean halfway back with a rounded back, then come up tall again.'},
+{s:'Cool-down',n:'Seated side stretch',t:60,f:'bend',h:'Sit with your legs crossed. Reach one arm over your head and lean to the side. Come back up, then stretch the other way.'},
+{s:'Cool-down',n:'Knees to chest',t:60,f:'hug',h:'Lie on your back and hug both knees to your chest. Rock gently and let your lower back relax.'}
+];
+let X=WA;
+const PREP=12,$=id=>document.getElementById(id);
+const C={
+tilt:[5,['Breathe out, press your back down','Breathe in, and release']],
+cat:[5,['Round your back up','Dip your belly, look up']],
+hund:[5,['Breathe in, and pump','Breathe out, keep pumping']],
+roll:[4,['Curl up slowly','Reach for your toes','Roll back down']],
+sls:[3,['Right knee in','Left knee in']],
+cris:[3,['Twist to the right','Twist to the left']],
+brid:[4,['Lift your hips, squeeze','Lower slowly']],
+side:[3,['Lift','Lower']],
+swim:[4,['Flutter, breathe in','Keep fluttering, breathe out']],
+plank:[10,['Belly in, body straight','Keep breathing','Shoulders away from your ears']],
+splk:[8,['Hips up','Keep breathing','Hold strong']],
+spine:[5,['Breathe out, reach forward','Breathe in, roll up tall']],
+child:[10,['Breathe deeply','Let your back relax']],
+twist:[8,['Knees to the right','Knees to the left']],
+fold:[3,['Right knee up','Lower','Left knee up','Lower']],
+bird:[4,['Right arm, left leg, stretch','Lower','Left arm, right leg, stretch','Lower']],
+dls:[4,['Breathe in, stretch out','Breathe out, pull in']],
+push:[4,['Lower down','Push up']],
+scis:[3,['Swap','And swap']],
+swan:[5,['Breathe in, lift your chest','Breathe out, lower']],
+circ:[6,['Slow, smooth circles','Keep your hips still']],
+march:[3,['Right knee up','Lower','Left knee up','Lower']],
+ball:[4,['Roll back','Roll up and balance']],
+clam:[3,['Open','Close']],
+legp:[3,['Right leg up','Lower','Left leg up','Lower']],
+half:[4,['Lean back, belly in','Come up tall']],
+bend:[4,['Reach over to one side','Come up','Reach to the other side','Come up']],
+hug:[8,['Breathe deeply','Rock gently','Let your back relax']]
+};
+const S={i:0,phase:'idle',left:X[0].t,run:false,voice:true,beep:true,cue:'',w:'A',done:0,n:0,t0:0};
+let endAt=0,lastSec=-1,tm=0,ac=null,lock=null;
+
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* ---- workout choice and log, kept on this phone ---- */
+const LK='pilates15log',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let L={},undo=null;
+const opened=new Set();
+try{L=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){L={}}
+const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){$('saved').textContent='Your phone would not let the app save this log.'}};
+const sessions=()=>Object.values(L).filter(s=>s&&s.t>0&&!s.del).sort((a,b)=>b.at-a.at);
+function nextW(){const s=sessions()[0];return s&&s.w!=='B'?'B':'A'}
+function setW(w){S.w=w==='B'?'B':'A';X=S.w==='B'?WB:WA}
+function toStart(w){setW(w);S.i=0;S.phase='idle';S.left=X[0].t;S.done=0;S.n=0;S.t0=0;S.cue=''}
+function put(s){s.u=Date.now();L[s.id]=s;keep();renderLog()}
+function logIt(){
+  const now=Date.now(),t=Math.round(S.done),n=S.n,at=S.t0||now-t*1000;S.done=0;S.n=0;S.t0=0;if(t<60)return;
+  const id='s'+now+Math.random().toString(36).slice(2,6);opened.add(id);put({id,w:S.w,at,t,n,strava:false});
+}
+function cut(){if(S.phase==='work')S.done+=X[S.i].t-S.left}
+function renderLog(){
+  const all=sessions();
+  const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+  const wk=all.filter(s=>s.at>=mon.getTime());
+  $('week').innerHTML=[[wk.length,wk.length===1?'workout this week':'workouts this week'],[Math.round(wk.reduce((a,s)=>a+(+s.t||0),0)/60),'minutes this week'],[all.length,all.length===1?'workout in total':'workouts in total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+  $('logMsg').hidden=all.length>0;$('undo').hidden=!undo;
+  $('days').innerHTML=all.map(s=>{const i=info(s);
+    return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>Workout ${i.w} · ${i.dur}${s.n>=14?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>Pilates</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
+}
+function info(s){const d=new Date(s.at),w=s.w==='B'?'B':'A',m=Math.round(s.t/60);return{w,title:'Pilates workout '+w,dur:m+(m===1?' minute':' minutes'),date:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
+
+/* Prefer a voice that lives on the phone, so it still talks without internet */
+let V=null;
+const pickV=()=>{try{const vs=speechSynthesis.getVoices(),gb=v=>/en[-_]GB/i.test(v.lang),en=v=>/^en/i.test(v.lang);V=vs.find(v=>v.localService&&gb(v))||vs.find(v=>v.localService&&en(v))||vs.find(gb)||vs.find(en)||null}catch(e){}};
+try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
+function speak(txt,cut){
+  if(!S.voice||!('speechSynthesis' in window))return;
+  try{if(cut&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);if(V)u.voice=V;u.lang=V?V.lang:'en-GB';u.rate=.95;speechSynthesis.speak(u)}catch(e){}
+}
+function beep(f,d){
+  if(!S.beep)return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.start();o.stop(ac.currentTime+d)}catch(e){}
+}
+function renderList(){
+  let sec='';
+  $('list').innerHTML=X.map((x,k)=>{
+    const h=x.s!==sec?`<li class="sec">${x.s}</li>`:'';sec=x.s;
+    return h+`<li><button data-k="${k}" class="${k===S.i?'on':''} ${k<S.i||S.phase==='done'?'done':''}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(x.f)}</svg><span><b>${x.n}</b><small>${x.sw?'Both sides':''}</small></span><span>${fmt(x.t)}</span></button></li>`;
+  }).join('');
+}
+function totalLeft(){
+  if(S.phase==='done')return 0;
+  let t=S.phase==='work'?S.left:X[S.i].t;
+  for(let k=S.i+1;k<X.length;k++)t+=X[k].t;return t;
+}
+function draw(){
+  const x=X[Math.min(S.i,X.length-1)];
+  $('name').textContent=S.phase==='done'?'All done!':x.n;
+  $('count').textContent=S.phase==='done'?'Great work, your workout is in the log below':`Exercise ${S.i+1} of ${X.length} · ${x.s}`;
+  $('how').textContent=S.phase==='done'?`Have some water and stretch gently. Next time you get workout ${nextW()}.`:x.h;
+  $('end').hidden=S.phase==='done'||S.done+(S.phase==='work'?x.t-S.left:0)<60;
+  $('wA').setAttribute('aria-pressed',S.w==='A');$('wB').setAttribute('aria-pressed',S.w==='B');
+  $('cue').textContent=S.phase==='work'?S.cue:(S.phase==='prep'?'Listen to the explanation':'');
+  $('phase').textContent={idle:'Press Start. Turn your volume up',prep:'Get ready',work:'Go!',done:'Finished'}[S.phase]+(S.run||S.phase==='idle'||S.phase==='done'?'':' · paused');
+  $('time').textContent=fmt(Math.max(0,S.left));
+  const full=S.phase==='prep'?PREP:x.t;
+  $('ring').style.strokeDashoffset=S.phase==='done'?276.5:276.5*(1-Math.max(0,S.left)/full);
+  $('ring').style.stroke=S.phase==='prep'?'var(--sup)':'var(--acc)';
+  $('go').textContent=S.run?'Pause':(S.phase==='idle'?'Start':S.phase==='done'?'Again':'Resume');
+  const tl=totalLeft(),all=X.reduce((a,b)=>a+b.t,0);
+  $('total').textContent='Total time left '+fmt(tl);
+  $('barIn').style.width=(100*(1-tl/all))+'%';
+  $('voice').textContent=S.voice?'Voice on':'Voice off';$('voice').setAttribute('aria-pressed',S.voice);
+  $('beep').textContent=S.beep?'Beeps on':'Beeps off';$('beep').setAttribute('aria-pressed',S.beep);
+  renderList();
+}
+function startPhase(p){
+  S.phase=p;const x=X[S.i];
+  S.left=p==='prep'?PREP:x.t;lastSec=S.left;endAt=Date.now()+S.left*1000;
+  if(p==='prep'){S.cue='';speak(`${S.i===X.length-1?'Last one. ':'Next. '}${x.n}. ${x.h}`,true)}
+  if(p==='work'){beep(880,.35);S.cue=C[x.f][1][0];speak('Go. '+S.cue,false)}
+  draw();
+}
+function tick(){
+  if(!S.run)return;
+  const left=Math.ceil((endAt-Date.now())/1000);
+  if(left===lastSec)return;lastSec=left;S.left=left;
+  const x=X[S.i];
+  if(S.phase==='work'){
+    const el=x.t-left,c=C[x.f],half=Math.floor(x.t/2);
+    if(x.sw&&left===half){beep(660,.3);S.cue='Switch sides';speak('Switch sides. Same movement on the other side.',true)}
+    else if(left===10&&x.t>20)speak('Ten seconds left.',true);
+    else if(!x.sw&&x.t>=60&&left===30)speak('Halfway. '+(S.cue=c[1][(el/c[0]|0)%c[1].length]),true);
+    else if(left>3&&el>0&&el%c[0]===0&&(left>11||left<8)&&!(x.sw&&Math.abs(left-half)<4)){S.cue=c[1][(el/c[0])%c[1].length];speak(S.cue,true)}
+  }
+  if(left>0&&left<=3)beep(520,.15);
+  if(left<=0){
+    if(S.phase==='work'){S.done+=x.t;S.n++}
+    if(S.phase==='prep')startPhase('work');
+    else if(S.i<X.length-1){S.i++;startPhase('prep')}
+    else finish();
+    return;
+  }
+  draw();
+}
+function finish(){logIt();S.phase='done';S.run=false;S.left=0;clearInterval(tm);beep(990,.6);speak('Well done. Workout complete. Have some water.',true);release();draw()}
+async function keepAwake(){try{lock=await navigator.wakeLock?.request('screen')}catch(e){}}
+function release(){try{lock?.release();lock=null}catch(e){}}
+function play(){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  try{navigator.storage?.persist?.()}catch(e){}
+  S.run=true;clearInterval(tm);tm=setInterval(tick,200);keepAwake();
+  if(S.phase==='idle'||S.phase==='done'){if(S.phase==='done')toStart(nextW());S.done=0;S.n=0;S.t0=Date.now();speak('Fifteen minute Pilates. Workout '+S.w+'. Let\'s begin.',true);startPhase('prep');return}
+  endAt=Date.now()+S.left*1000;lastSec=S.left;try{speechSynthesis.resume()}catch(e){}draw();
+}
+function pause(){S.run=false;clearInterval(tm);try{speechSynthesis.cancel()}catch(e){}release();draw()}
+function jump(k){
+  cut();
+  S.i=Math.max(0,Math.min(X.length-1,k));
+  if(S.run)startPhase('prep');else{S.phase='prep';S.left=PREP;try{speechSynthesis.cancel()}catch(e){}draw()}
+}
+$('go').addEventListener('click',()=>S.run?pause():play());
+$('prev').addEventListener('click',()=>jump(S.i-1));
+$('next').addEventListener('click',()=>jump(S.i+1));
+$('reset').addEventListener('click',()=>{pause();cut();toStart(S.w);draw()});
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.w===S.w&&S.phase!=='done')return;pause();cut();toStart(b.dataset.w);draw()});
+$('end').addEventListener('click',()=>{pause();cut();finish()});
+$('days').addEventListener('toggle',e=>{const a=e.target.closest('article');if(a)e.target.open?opened.add(a.dataset.s):opened.delete(a.dataset.s)},true);
+$('days').addEventListener('click',async e=>{const b=e.target.closest('button[data-do]');if(!b)return;const s=L[b.closest('article').dataset.s],k=b.dataset.do;if(!s)return;
+  if(k==='rm'){undo=s.id;put({...s,del:true})}
+  else if(k==='mark'){if(!s.strava)opened.delete(s.id);put({...s,strava:!s.strava})}
+  else{try{await navigator.clipboard.writeText(info(s).title);b.textContent='Copied'}catch(x){b.textContent='Could not copy'}}});
+$('undo').addEventListener('click',()=>{const s=L[undo];undo=null;if(s)put({...s,del:false})});
+$('voice').addEventListener('click',()=>{S.voice=!S.voice;if(!S.voice)try{speechSynthesis.cancel()}catch(e){};draw()});
+$('beep').addEventListener('click',()=>{S.beep=!S.beep;draw()});
+$('test').addEventListener('click',()=>{const was=S.voice;S.voice=true;speak('This is your Pilates voice. If you can hear me, you are ready to start.',true);S.voice=was});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)jump(+b.dataset.k)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.run)keepAwake()});
+try{const p=JSON.parse(localStorage.getItem('pilates15')||'{}');if('voice' in p)S.voice=p.voice;if('beep' in p)S.beep=p.beep}catch(e){}
+const save=()=>{try{localStorage.setItem('pilates15',JSON.stringify({voice:S.voice,beep:S.beep}))}catch(e){}};
+['voice','beep'].forEach(i=>$(i).addEventListener('click',save));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function anim(){
+  const x=X[Math.min(S.i,X.length-1)];let k=x.f,t;
+  if(S.phase==='done'){k='child';t=0}
+  else if(S.phase==='work')t=S.run?x.t-(endAt-Date.now())/1000:x.t-S.left;
+  else t=performance.now()/1000;
+  if(RM)t=0;
+  $('fig').innerHTML=fig(k,t);requestAnimationFrame(anim);
+}
+toStart(nextW());renderLog();draw();requestAnimationFrame(anim);
+
+/* Keep a copy of the app on the phone so it opens without internet */
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.ready.then(()=>{$('ready').hidden=false});
+}
+}
+</script>
+</body>
+</html>

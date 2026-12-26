@@ -1,0 +1,16 @@
+{
+  "name": "15-minute Pilates",
+  "short_name": "Pilates",
+  "description": "A 15-minute mat Pilates workout with a voice guide and a workout log.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#5b2a86",
+  "theme_color": "#5b2a86",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
