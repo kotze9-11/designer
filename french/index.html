@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Learn French</title>
-<meta name="claude:search" content="A French learning app with flashcards, quizzes, masculine and feminine word practice and verb tables. Pick work phrases, workplace safety, oil and offshore words, greetings, numbers, food or travel, tap to hear the French spoken aloud, practise le or la, learn how verbs change in the present, past and future, and type English or Afrikaans to translate it into French. Bold blue, white and red design like the French flag. Similar to Duolingo or a flashcard app.">
+<meta name="claude:search" content="A French learning app with flashcards, quizzes, masculine and feminine word practice and verb tables. Pick work phrases, workplace safety, oil and offshore words, greetings, numbers, food or travel, tap to hear the French spoken aloud, practise le or la, learn how verbs change in the present, past and future, type English or Afrikaans to translate it into French, and record yourself to check your pronunciation. Bold blue, white and red design like the French flag. Similar to Duolingo or a flashcard app.">
 <meta name="theme-color" content="#0055a4">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -89,9 +89,24 @@ textarea:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 .gt{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;margin-top:8px}
 .match{display:flex;justify-content:space-between;gap:10px;width:100%;background:var(--soft);text-align:left;padding:8px 14px;margin-bottom:6px}
 .match i{font-style:normal;color:var(--muted)}
+.vr{display:flex;align-items:center;gap:6px}.vr button:first-child{flex:1}
+.mic{flex:none;width:52px;background:var(--soft);border-radius:12px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;z-index:10}
+#sheet[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:720px;margin:0 auto;border-radius:24px 24px 0 0;padding:20px 16px 28px;max-height:92vh;overflow:auto;position:relative}
+.sh small{color:var(--muted)}.sh .fr{color:var(--blue);margin:4px 48px 14px 0}
+.sh h3{margin:18px 0 8px;font-size:17px}
+.x{position:absolute;top:12px;right:12px;width:44px;background:var(--soft)}
+.big{width:100%;min-height:72px;margin-top:10px;background:var(--red);color:#fff;font-size:19px;font-weight:700}
+.big.live{background:#1f8a4c;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.7}}
+.score{font-size:48px;font-weight:800;line-height:1;margin:16px 0 6px}.sg{color:#1f8a4c}.sm{color:#d98a00}.sb{color:var(--red)}
+.words{font-size:21px;font-weight:700;line-height:1.6;margin:6px 0}.okw{color:#1f8a4c}.badw{color:var(--red);text-decoration:underline wavy}
+.heard{color:var(--muted);font-size:14px}
 .tip{color:var(--muted);font-size:13px;margin-top:22px}
 </style>
 <main><section id="view"></section>
+<div id="sheet" hidden></div>
 <p class="tip">Tap 🔊 or any verb line to hear it. No sound? Turn the volume up and make sure the phone isn't on silent. Your progress is saved on this phone only.</p>
 </main>
 
@@ -133,7 +148,8 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random
 let voice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/^fr(-|_)FR/i.test(x.lang)&&x.localService)||v.find(x=>/^fr(-|_)FR/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/…|\(e\)|\(s\)/g,'').replace(' / elles','').replace(' / elle',''));u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const cleanT=t=>t.replace(/…|\(e\)|\(s\)/g,'').replace(' / elles','').replace(' / elle','').trim();
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(cleanT(t));u.lang='fr-FR';if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 const badge=g=>g?`<span class="badge ${g}">${g==='m'?'masculine · le':'feminine · la'}</span>`:'';
 function stats(){const all=Object.values(T).flat().length,k=Object.keys(S.known).filter(x=>S.known[x]).length;$('stats').textContent=`${k} of ${all} words and phrases learned`}
 function tabs(){for(const t of['words','gender','verbs','trans'])$('t-'+t).setAttribute('aria-pressed',S.tab===t)}
@@ -146,7 +162,7 @@ h+=`<div class="count">Card ${S.i+1} of ${L.length}${S.known[fr]?' · ✓ you kn
 <div class="card${S.flip?' flip':''}" data-a="flip"><div class="inner">
 <div class="face front${g==='f'?' g-f':''}">${badge(g)}<div class="fr">${esc(fr)}</div>${say?`<div class="say">say: ${esc(say)}</div>`:''}<div class="hint">Tap the card to see the English</div></div>
 <div class="face back"><div class="en">${esc(en)}</div><div class="say">${esc(fr)}</div><div class="hint">Tap to flip back</div></div></div></div>
-<div class="row" style="margin-bottom:8px"><button class="pri" data-a="say" data-v="${esc(fr)}">🔊 Hear it</button></div>
+<div class="row" style="margin-bottom:8px"><button class="pri" data-a="say" data-v="${esc(fr)}">🔊 Hear it</button><button class="sec" data-a="practice" data-v="${esc(fr)}">🎤 Say it</button></div>
 <div class="row"><button class="no" data-a="mark" data-v="0">Still learning</button><button class="ok" data-a="mark" data-v="1">I know it ✓</button></div>
 <div class="row" style="margin-top:8px"><button class="sec" data-a="step" data-v="-1">← Back</button><button class="sec" data-a="step" data-v="1">Next →</button></div>`}
 else{if(!S.q||!L.includes(S.q.a)){const a=rnd(L),toEn=Math.random()<.5,o=shuf([a,...shuf(L.filter(x=>x!==a)).slice(0,3)]).map(x=>toEn?x[2]:x[0]);S.q={a,toEn,opts:o,ans:toEn?a[2]:a[0],picked:null}}
@@ -154,7 +170,7 @@ const q=S.q;h+=`<div class="count">Score: ${S.score} out of ${S.done}</div>
 <div class="q"><small>${q.toEn?'What does this mean?':'How do you say this in French?'}</small><div class="fr" style="color:var(--blue);margin-top:6px">${esc(q.toEn?q.a[0]:q.a[2])}</div></div>
 <div class="opts">${q.opts.map((o,n)=>`<button data-a="wq" data-v="${n}" class="${q.picked==null?'':o===q.ans?'right':n===q.picked?'wrong':''}">${esc(o)}</button>`).join('')}</div>
 <div class="msg">${q.picked==null?'':q.opts[q.picked]===q.ans?'Très bien! Correct 🎉':'Not quite — the right answer is in green'}</div>
-<div class="row"><button class="sec" data-a="say" data-v="${esc(q.a[0])}">🔊 Hear it</button><button class="pri" data-a="wnext">Next question →</button></div>`}
+<div class="row"><button class="sec" data-a="say" data-v="${esc(q.a[0])}">🔊 Hear it</button><button class="sec" data-a="practice" data-v="${esc(q.a[0])}">🎤 Say it</button><button class="pri" data-a="wnext">Next question →</button></div>`}
 return h}
 // ---------- Gender ----------
 function gender(){if(!S.gq)S.gq={g:rnd(G),picked:null};const q=S.gq,[w,g,en,tip]=q.g,noun=strip(w);
@@ -163,7 +179,7 @@ return `<div class="count">Score: ${S.gs} out of ${S.gd}</div>
 <div class="q"><small>Is this word masculine (le) or feminine (la)?</small><div class="fr" style="margin-top:6px">${esc(noun)}</div><small style="margin-top:6px">${esc(en)}</small></div>
 <div class="lela"><button data-a="gq" data-v="m" style="background:#0055a4">le<small>masculine</small></button><button data-a="gq" data-v="f" style="background:#c8281e">la<small>feminine</small></button></div>
 ${res}
-<div class="row"><button class="sec" data-a="say" data-v="${esc(w)}">🔊 Hear it</button><button class="pri" data-a="gnext">Next word →</button></div>
+<div class="row"><button class="sec" data-a="say" data-v="${esc(w)}">🔊 Hear it</button><button class="sec" data-a="practice" data-v="${esc(w)}">🎤 Say it</button><button class="pri" data-a="gnext">Next word →</button></div>
 <h2>How to tell if a word is le or la</h2>
 <p>Every French noun is either masculine or feminine. It isn't about the thing itself — a hard hat isn't "male". You just learn the word together with le or la. These endings help you guess right most of the time:</p>
 <div class="cols"><div class="box m"><h3>Usually masculine (le, un)</h3><ul><li><b>-age</b> le fromage, l'échafaudage</li><li><b>-ment</b> le déchargement</li><li><b>-eau</b> le bateau, le bureau</li><li><b>-oir</b> le soir</li><li><b>-ier / -er</b> le pétrolier</li><li>Many words that <b>don't end in -e</b>: le gaz, le travail, le jour</li></ul></div>
@@ -179,7 +195,7 @@ let h=`<div class="chips">${V.map((x,n)=>`<button aria-pressed="${n===S.verb}" d
 <div class="seg"><button data-a="vmode" data-v="table" aria-pressed="${S.vmode==='table'}">Verb table</button><button data-a="vmode" data-v="quiz" aria-pressed="${S.vmode==='quiz'}">Test me</button></div>`;
 if(S.vmode==='table'){h+=`<div class="seg">${Object.keys(TN).map(t=>`<button data-a="tense" data-v="${t}" aria-pressed="${S.tense===t}">${TN[t]}</button>`).join('')}</div>
 <div class="verbtitle"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>
-<table><tbody>${P.map((p,i)=>{const f=withP(i,form(v,S.tense,i));return `<tr><td><button data-a="say" data-v="${esc(f)}"><b>${esc(f)}</b><i>${PE[i]} 🔊</i></button></td></tr>`}).join('')}</tbody></table>
+<table><tbody>${P.map((p,i)=>{const f=withP(i,form(v,S.tense,i));return `<tr><td><div class="vr"><button data-a="say" data-v="${esc(f)}"><b>${esc(f)}</b><i>${PE[i]} 🔊</i></button><button class="mic" data-a="practice" data-v="${esc(f)}" aria-label="Say ${esc(f)}">🎤</button></div></td></tr>`}).join('')}</tbody></table>
 <p class="rule">${S.tense==='now'?'<b>Now</b> covers both "I work" and "I am working". French has no separate "-ing" form.':S.tense==='past'?`<b>Past</b> = "I worked" or "I have worked". It's made with ${v[3]==='a'?'<b>avoir</b> (to have)':'<b>être</b> (to be)'} + ${esc(v[4])}.${v[3]==='e'?' With être, add -e for a woman and -s for more than one person.':''}`:'<b>Future</b> = "I will…". The endings are the same for every verb: -ai, -as, -a, -ons, -ez, -ont.'}</p>
 <p class="rule">💡 <b>tu</b> is for a friend or family. Use <b>vous</b> for your boss, people you don't know, or more than one person.</p>`}
 else{if(!S.vq){const vi=Math.floor(Math.random()*V.length),vv=V[vi],t=rnd(['now','now','past','fut']),i=Math.floor(Math.random()*6),ans=withP(i,form(vv,t,i));
@@ -204,7 +220,7 @@ return `<div class="seg"><button data-a="from" data-v="af" aria-pressed="${S.fro
 <div class="row"><button class="pri" data-a="translate"${S.busy?' disabled':''}>${S.busy?'Translating…':'Translate to French'}</button></div>
 ${S.trErr?`<p class="rule">⚠️ ${esc(S.trErr)}</p>`:''}
 ${S.trOut?`<div class="result"><small style="color:var(--muted)">${esc(S.trSrc)}</small><div class="fr">${esc(S.trOut)}</div>
-<div class="row"><button class="pri" data-a="say" data-v="${esc(S.trOut)}">🔊 Hear it</button><button class="${saved?'ok':'sec'}" data-a="keep">${saved?'✓ Saved':'⭐ Save to My phrases'}</button></div></div>`:''}
+<div class="row"><button class="pri" data-a="say" data-v="${esc(S.trOut)}">🔊 Hear it</button><button class="sec" data-a="practice" data-v="${esc(S.trOut)}">🎤 Say it</button><button class="${saved?'ok':'sec'}" data-a="keep">${saved?'✓ Saved':'⭐ Save to My phrases'}</button></div></div>`:''}
 ${S.trText.trim()?`<a class="gt" href="${esc(gt)}" target="_blank" rel="noopener">Check it in Google Translate ↗</a>`:''}
 ${hits.length?`<h2>Already in your app</h2>${hits.map(x=>`<button class="match" data-a="say" data-v="${esc(x[0])}"><b>${esc(x[0])}</b><i>${esc(x[2])} 🔊</i></button>`).join('')}`:''}
 <p class="rule">💡 Translating needs internet. Saved phrases show up as a "My phrases" topic under Words, so you can practise them as flashcards, even offline. Machine translation isn't perfect: double-check anything important.</p>`}
@@ -214,8 +230,46 @@ if(j.responseStatus!=200&&j.responseStatus!=='200')throw new Error('limit');
 const out=new DOMParser().parseFromString(j.responseData.translatedText,'text/html').documentElement.textContent;
 S.trOut=out;S.trSrc=text}catch(e){S.trErr=e.message==='limit'?"The free translator is busy or has hit today's limit. Try again later, or use the Google Translate button.":"Couldn't translate. Check you have internet (this doesn't work inside the Claude page; use the installed app), or use the Google Translate button."}
 S.busy=false;save();if(S.tab==='trans')draw()}
+// ---------- Say it (pronunciation check) ----------
+const NUM={0:'zero',1:'un',2:'deux',3:'trois',4:'quatre',5:'cinq',6:'six',7:'sept',8:'huit',9:'neuf',10:'dix',20:'vingt',50:'cinquante',100:'cent',1000:'mille'};
+const norm=t=>t.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/(\d+)\s*h\b/g,'$1 heures').replace(/['’\-]/g,' ').replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).map(w=>NUM[w]||w);
+function score(target,heard){const cnt={};norm(heard).forEach(w=>cnt[w]=(cnt[w]||0)+1);let tot=0,ok=0;
+const tokens=cleanT(target).split(/\s+/).filter(w=>norm(w).length).map(w=>{const sub=norm(w);let good=true;sub.forEach(x=>{tot++;if(cnt[x]>0){cnt[x]--;ok++}else good=false});return{w,ok:good}});
+return{tokens,pct:tot?Math.round(100*ok/tot):0}}
+const PR={on:false,text:'',listening:false,heard:'',res:null,msg:'',recording:false,audio:null};
+const MICMSG="The microphone is blocked. It only works in the installed app opened in Chrome, not inside the Claude page. Tap Allow when your phone asks.";
+function rs(){const el=$('sheet');if(!PR.on){el.hidden=true;el.innerHTML='';return}el.hidden=false;const r=PR.res;
+el.innerHTML=`<div class="sh" role="dialog" aria-modal="true" aria-label="Practise saying it"><button class="x" data-a="shclose" aria-label="Close">✕</button>
+<small>Say this in French</small><div class="fr">${esc(cleanT(PR.text))}</div>
+<div class="row"><button class="sec" data-a="say" data-v="${esc(PR.text)}">🔊 Hear it first</button></div>
+<button class="big${PR.listening?' live':''}" data-a="shcheck">${PR.listening?'Listening… speak now':'🎤 Tap, then say it'}</button>
+${r?`<div class="score ${r.pct>=85?'sg':r.pct>=50?'sm':'sb'}">${r.pct}%</div><p class="words">${r.tokens.map(t=>`<span class="${t.ok?'okw':'badw'}">${esc(t.w)}</span>`).join(' ')}</p>
+<p><b>${r.pct>=85?'Très bien! That sounded right.':r.pct>=50?'Close! Listen again and practise the red words.':'Not quite. Listen first, then say it slowly and clearly.'}</b></p><p class="heard">I heard: “${esc(PR.heard)}”</p>`:''}
+${PR.msg?`<p class="rule">⚠️ ${esc(PR.msg)}</p>`:''}
+<h3>Compare your voice with the app</h3><div class="row"><button class="sec" data-a="shrec">${PR.recording?'⏹ Stop recording':'🎙 Record myself'}</button>${PR.audio&&!PR.recording?'<button class="sec" data-a="shplay">▶ Play me back</button>':''}</div>
+<p class="tip">Green words were understood, red words need more practice. This checks whether a French speech system understands you. It's a good guide, but it doesn't mark your accent in detail. It needs internet.</p></div>`}
+function check(){if(PR.listening){try{PR.r.stop()}catch(e){}return}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){PR.msg="This browser can't check speech. Open the installed app in Chrome.";rs();return}
+try{speechSynthesis.cancel()}catch(e){}
+const r=new SR();PR.r=r;r.lang='fr-FR';r.interimResults=false;r.maxAlternatives=5;
+r.onresult=e=>{let best=null;for(const a of e.results[0]){const s=score(PR.text,a.transcript);if(!best||s.pct>best.pct)best={...s,h:a.transcript}}if(best){PR.res=best;PR.heard=best.h}};
+r.onerror=e=>{PR.msg=/not-allowed/.test(e.error)?MICMSG:e.error==='no-speech'?"I didn't hear anything. Tap the button, then speak clearly.":e.error==='network'?"Checking your pronunciation needs internet.":e.error==='aborted'?'':"Something went wrong ("+e.error+"). Try again."};
+r.onend=()=>{PR.listening=false;rs()};
+PR.msg='';PR.res=null;PR.listening=true;rs();try{r.start()}catch(e){PR.listening=false;PR.msg="Couldn't start the microphone. Try again.";rs()}}
+async function rec(){if(PR.recording){try{PR.mr.stop()}catch(e){}return}
+try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),mr=new MediaRecorder(st),ch=[];PR.mr=mr;
+mr.ondataavailable=e=>ch.push(e.data);
+mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(PR.audio)URL.revokeObjectURL(PR.audio);PR.audio=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));PR.recording=false;rs()};
+mr.start();PR.recording=true;PR.msg='';rs();setTimeout(()=>{if(mr.state==='recording')mr.stop()},8000)}
+catch(e){PR.recording=false;PR.msg=MICMSG;rs()}}
+function closeSheet(){if(PR.recording)try{PR.mr.stop()}catch(e){}if(PR.listening)try{PR.r.abort()}catch(e){}PR.on=false;rs()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PR.on)closeSheet()});
 function draw(){tabs();stats();$('view').innerHTML=S.tab==='words'?words():S.tab==='gender'?gender():S.tab==='verbs'?verbs():trans()}
-document.addEventListener('click',e=>{const b=e.target.closest('button,[data-a="flip"]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=all()[S.topic]||T['At work'];
+document.addEventListener('click',e=>{if(e.target.id==='sheet'){closeSheet();return}const b=e.target.closest('button,[data-a="flip"]');if(!b)return;const a=b.dataset.a,v=b.dataset.v,L=all()[S.topic]||T['At work'];
+if(a==='practice'){Object.assign(PR,{on:true,text:v,res:null,heard:'',msg:''});rs();return}
+if(a==='shclose'){closeSheet();return}if(a==='shcheck'){check();return}if(a==='shrec'){rec();return}
+if(a==='shplay'){try{new Audio(PR.audio).play().catch(()=>{})}catch(e){}return}
 if(b.id&&b.id.startsWith('t-')){S.tab=b.id.slice(2)}
 else if(b.dataset.t){S.topic=b.dataset.t;S.i=0;S.flip=false;S.q=null}
 else if(a==='mode')S.mode=v;
