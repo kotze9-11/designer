@@ -1,7 +1,7 @@
 {
-  "name": "15-minute Pilates",
-  "short_name": "Pilates",
-  "description": "A 15-minute mat Pilates workout with a voice guide and a workout log.",
+  "name": "DM workouts",
+  "short_name": "DM workouts",
+  "description": "Gym, cardio and Pilates workouts for the week, with a voice guide, rest timer and workout log.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
