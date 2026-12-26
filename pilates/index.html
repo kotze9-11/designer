@@ -39,8 +39,8 @@ main{max-width:760px;margin:auto;padding:16px}
 #opts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #opts button{background:transparent;border:2px solid var(--mute);padding:0 14px;font-size:15px}
 #opts button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
-#pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
-#pick button{background:var(--soft);padding:10px 12px;line-height:1.25}
+#pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+#pick button{background:var(--soft);padding:10px 6px;line-height:1.25}
 #pick small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 #pick button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
 #pick button[aria-pressed=true] small{color:inherit}
@@ -60,9 +60,7 @@ main{max-width:760px;margin:auto;padding:16px}
 #list .done{opacity:.5}
 #list svg{width:40px;height:20px}
 .sec{font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 0}
-footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16px 32px}
-#log{margin-top:28px}
-#log h2{font-size:36px}
+#tips{color:var(--mute);font-size:14px}
 #week{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;background:var(--sup);color:light-dark(#fff,#1a1220);border-radius:18px;padding:14px 8px;text-align:center;font-size:13px}
 #week b{display:block;font:800 40px/1 "Sofia Sans Condensed",sans-serif}
 #days article{border-bottom:1px solid light-dark(#dcc6ce,#46344f);padding:12px 0 6px}
@@ -78,6 +76,35 @@ footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16
 #days p{margin:0 0 10px;font-size:14px;color:var(--mute)}
 #undo{background:var(--soft);padding:0 16px;margin:8px 0}
 #logMsg,#saved{color:var(--mute);font-size:14px;margin:8px 0}
+main{padding-bottom:96px}
+#tabs{position:fixed;inset:auto 0 0 0;z-index:5;background:var(--bg);border-top:1px solid light-dark(#dcc6ce,#46344f);display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#tabs button{background:transparent;color:var(--mute)}
+#tabs button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
+#weekSum{font-size:17px;font-weight:600;margin:0 0 4px}
+#weekNote,#gentleLine{margin:0 0 12px;font-size:14px;color:var(--mute)}
+#gentleLine button{background:none;min-height:44px;padding:0 4px;font-size:14px;color:var(--sup);text-decoration:underline}
+#plan{display:grid;gap:10px}
+#plan>details{background:var(--soft);border-radius:18px;padding:0 14px}
+#plan>details.today{outline:3px solid var(--acc)}
+#plan>details>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:64px;padding:8px 0;cursor:pointer;list-style:none}
+#plan summary::-webkit-details-marker{display:none}
+#plan summary b{display:block;font:800 23px/1.1 "Sofia Sans Condensed",system-ui,sans-serif}
+#plan summary span{font-size:14px;color:var(--mute)}
+#plan summary .st{white-space:nowrap;font-weight:600;color:var(--sup)}
+.task{border-top:1px solid light-dark(#dcc6ce,#46344f);padding:12px 0}
+.task h3{margin:0;font-size:17px}
+.task p{margin:4px 0 10px;font-size:15px}
+.task ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.task li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:15px}
+.task li small{display:block;color:var(--mute);font-size:13px}
+.task label{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.task input{width:64px;min-height:44px;font:600 16px "Instrument Sans",system-ui,sans-serif;text-align:center;border:1px solid var(--mute);border-radius:10px;background:var(--bg);color:var(--ink)}
+.task .acts{display:flex;flex-wrap:wrap;gap:8px}
+.task .acts button{background:var(--bg);padding:0 16px}
+.task .acts .start{background:#c93a00;color:#fff}
+.task .acts button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#1a1220)}
+.chg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid light-dark(#dcc6ce,#46344f);padding:12px 0;font-size:14px;color:var(--mute)}
+.chg select{min-height:44px;font:600 15px "Instrument Sans",system-ui,sans-serif;border:1px solid var(--mute);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink);max-width:100%}
 #ready{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--sup);text-align:center}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -85,14 +112,22 @@ footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16
 </head>
 <body>
 <header>
-  <div class="w"><h1>15-minute Pilates</h1><p id="total">Total time left 15:00</p></div>
+  <div class="w"><h1 id="ttl">My week</h1><p id="total">Total time left 15:00</p></div>
   <div id="bar"><div id="barIn"></div></div>
 </header>
 <main>
   <p id="ready" hidden>Ready to use without internet ✓</p>
+  <section id="vWeek">
+    <p id="weekSum"></p>
+    <p id="weekNote"></p>
+    <p id="gentleLine"></p>
+    <div id="plan"></div>
+  </section>
+  <section id="vWork" hidden>
   <div id="pick" role="group" aria-label="Choose a workout">
-    <button id="wA" data-w="A" aria-pressed="true">Workout A<small>Classic tummy moves</small></button>
-    <button id="wB" data-w="B" aria-pressed="false">Workout B<small>Balance, back and arms</small></button>
+    <button id="wA" data-w="A" aria-pressed="true">Workout A<small>Tummy moves</small></button>
+    <button id="wB" data-w="B" aria-pressed="false">Workout B<small>Back and arms</small></button>
+    <button id="wS" data-w="S" aria-pressed="false">Stretch<small>5 minutes</small></button>
   </div>
   <p id="pickNote">The app swaps between A and B for you.</p>
   <section id="safe">
@@ -132,16 +167,22 @@ footer{color:var(--mute);font-size:14px;max-width:760px;margin:auto;padding:0 16
     </div>
   </section>
   <ul id="list"></ul>
-  <section id="log">
-    <h2>Workout log</h2>
+  <p id="tips">There's a 12-second get-ready break before each move while the voice explains it. During each move the voice calls out every step, like “lift” and “lower”. If you hear nothing, press Test voice and check that your phone isn't on silent. If a move hurts your back or neck, stop it or make it easier: keep your head down or your knees bent.</p>
+  </section>
+  <section id="log" hidden>
     <div id="week"></div>
     <button id="undo" hidden>Undo remove</button>
-    <p id="logMsg">Nothing logged yet. Your workout is added here when you finish it.</p>
+    <p id="logMsg">Nothing logged yet. Your Pilates and stretching are added here when you finish them.</p>
     <div id="days"></div>
     <p id="saved">Your log is saved on this phone only. Clearing Chrome's site data will erase it.</p>
   </section>
 </main>
-<footer>There's a 12-second get-ready break before each move while the voice explains it. During each move the voice calls out every step, like “lift” and “lower”. If you hear nothing, press Test voice and check that your phone isn't on silent. If a move hurts your back or neck, stop it or make it easier: keep your head down or your knees bent.</footer>
+<nav id="tabs" aria-label="Sections">
+  <button data-t="vWeek" aria-pressed="true">Week</button>
+  <button data-t="vWork" aria-pressed="false">Workout</button>
+  <button data-t="log" aria-pressed="false">Log</button>
+</nav>
+
 
 <script>
 {
@@ -224,6 +265,9 @@ const M='Main workout',WB=[
 {s:'Cool-down',n:'Seated side stretch',t:60,f:'bend',h:'Sit with your legs crossed. Reach one arm over your head and lean to the side. Come back up, then stretch the other way.'},
 {s:'Cool-down',n:'Knees to chest',t:60,f:'hug',h:'Lie on your back and hug both knees to your chest. Rock gently and let your lower back relax.'}
 ];
+const pickM=f=>({...[...WA,...WB].find(x=>x.f===f),s:'Stretch'});
+const ST=['cat','bend','child','twist','hug'].map(pickM);
+const baseOf=w=>w==='B'?WB:w==='S'?ST:WA;
 /* ---- gentler moves for sore areas ---- */
 /* which moves put strain on which area */
 const STRAIN={cat:'back arm knee',hund:'back neck arm hip',roll:'back neck arm hip',sls:'back neck hip knee',cris:'back neck arm hip knee',brid:'knee',side:'back arm hip',swim:'back neck arm hip',plank:'back arm',splk:'back neck arm hip knee',spine:'back neck',child:'back knee arm hip',twist:'back hip',
@@ -245,7 +289,7 @@ let sore=[];
 try{const a=JSON.parse(localStorage.getItem('pilates15sore')||'[]');if(Array.isArray(a))sore=a.filter(x=>['back','neck','arm','hip','knee'].includes(x))}catch(e){}
 const okay=f=>!(STRAIN[f]||'').split(' ').some(a=>sore.includes(a));
 function build(w){
-  const base=w==='B'?WB:WA;if(!sore.length)return base;
+  const base=baseOf(w);if(!sore.length)return base;
   const used=new Set(base.filter(x=>okay(x.f)).map(x=>x.f));
   const spare=[...GENTLE,...WA.filter(x=>x.f==='tilt'||x.f==='brid'),...WB.filter(x=>x.f==='fold'||x.f==='clam')].filter(x=>okay(x.f));
   let bag=spare.filter(x=>!used.has(x.f)),last='';
@@ -313,8 +357,8 @@ const opened=new Set();
 try{L=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){L={}}
 const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){$('saved').textContent='Your phone would not let the app save this log.'}};
 const sessions=()=>Object.values(L).filter(s=>s&&s.t>0&&!s.del).sort((a,b)=>b.at-a.at);
-function nextW(){const s=sessions()[0];return s&&s.w!=='B'?'B':'A'}
-function setW(w){S.w=w==='B'?'B':'A';X=build(S.w)}
+function nextW(){const s=sessions().find(x=>x.w!=='S');return s&&s.w!=='B'?'B':'A'}
+function setW(w){S.w=w==='B'||w==='S'?w:'A';X=build(S.w)}
 function toStart(w){setW(w);S.i=0;S.phase='idle';S.left=X[0].t;S.done=0;S.n=0;S.t0=0;S.cue=''}
 function put(s){s.u=Date.now();L[s.id]=s;keep();renderLog()}
 function logIt(){
@@ -328,12 +372,78 @@ function renderLog(){
   const wk=all.filter(s=>s.at>=mon.getTime());
   $('week').innerHTML=[[wk.length,wk.length===1?'workout this week':'workouts this week'],[Math.round(wk.reduce((a,s)=>a+(+s.t||0),0)/60),'minutes this week'],[all.length,all.length===1?'workout in total':'workouts in total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   $('logMsg').hidden=all.length>0;$('undo').hidden=!undo;
+  renderWeek();
   $('days').innerHTML=all.map(s=>{const i=info(s);
-    return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>${s.g?'Gentle workout':'Workout'} ${i.w} · ${i.dur}${s.n>=14?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>Pilates</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
+    return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>${s.w==='S'?(s.g?'Gentle stretch':'Stretch'):(s.g?'Gentle workout ':'Workout ')+i.w} · ${i.dur}${s.n>=baseOf(s.w).length?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>${s.w==='S'?'Workout':'Pilates'}</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
 }
-function info(s){const d=new Date(s.at),w=s.w==='B'?'B':'A',m=Math.round(s.t/60);return{w,title:(s.g?'Gentle Pilates workout ':'Pilates workout ')+w,dur:m+(m===1?' minute':' minutes'),date:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
+function info(s){const d=new Date(s.at),w=s.w==='B'?'B':'A',m=Math.round(s.t/60);return{w,title:s.w==='S'?'Stretching':(s.g?'Gentle Pilates workout ':'Pilates workout ')+w,dur:m+(m===1?' minute':' minutes'),date:d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}),time:d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}}
 
 /* Prefer a voice that lives on the phone, so it still talks without internet */
+/* ---- the week plan ---- */
+const DAYS=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const TYPES={WS:['Weights and stretch',['weights','stretch']],RP:['Run and Pilates',['run','pilates']],W:['Weights',['weights']],R:['Run',['run']],P:['Pilates',['pilates']],K:['Walk',['walk']],O:['Rest day',[]]};
+const FIRST=['WS','RP','WS','O','RP','WS','O'];
+/* a = areas the lift puts strain on; those lifts are left out in gentle mode */
+const LIFT={
+chest:['Chest press, lying down','arm'],legp:['Seated leg press','knee hip'],squat:['Squat holding one dumbbell','back knee hip'],tri:['Triceps push-down','arm'],calf:['Calf raises',''],
+row:['Row with chest on a bench','arm'],lat:['Lat pull-down','back arm neck'],row1:['One-arm row','back arm'],bi:['Seated biceps curl','arm'],bridge:['Bridge, no weight','knee'],
+curl:['Leg curl','knee'],dead:['Light deadlift','back hip'],press:['Overhead press','back arm neck']};
+const LIFTDAYS=[['Chest and legs',['chest','legp','squat','tri','calf']],['Back and arms',['row','lat','row1','bi','bridge']],['Full body',['chest','row','curl','dead','press','calf']]];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let plan=get('pilates15plan',FIRST),ticks=get('pilates15ticks',{}),kg=get('pilates15kg',{});
+if(!Array.isArray(plan)||plan.length!==7||plan.some(x=>!TYPES[x]))plan=[...FIRST];
+const two=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const openDay=new Set([keyOf(new Date())]);let shownDay=keyOf(new Date());
+function weekDates(){const m=new Date();m.setHours(12,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return DAYS.map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})}
+function isDone(k,t){
+  const v=ticks[k]&&ticks[k][t];if(v!==undefined)return v;
+  /* a finished Pilates or stretch session ticks itself */
+  return sessions().some(s=>keyOf(new Date(s.at))===k&&(t==='pilates'?s.w!=='S'&&s.t>=600:t==='stretch'&&s.w==='S'&&s.t>=240));
+}
+const hurts=a=>a.split(' ').some(x=>sore.includes(x));
+function taskHtml(t,i,k,future){
+  const on=isDone(k,t),legs=['back','hip','knee'].some(x=>sore.includes(x));let h='',txt='',go='',list='';
+  if(t==='weights'){
+    const n=plan.slice(0,i).filter(x=>TYPES[x][1].includes('weights')).length%3,[nm,ids]=LIFTDAYS[n],ok=ids.filter(x=>!hurts(LIFT[x][1])),out=ids.filter(x=>hurts(LIFT[x][1]));
+    h='Weights: '+nm.toLowerCase();
+    txt=!ok.length?'These lifts all work a sore area. Do an easy walk instead.':sore.length?'2 sets of 12 each, with about half your usual weight. Breathe out as you lift. Rest 1 minute between sets.':'Warm up for 5 minutes, then 3 sets of 10 each. Breathe out as you lift. Rest 1 to 2 minutes between sets.';
+    if(ok.length)list='<ul>'+ok.map(x=>`<li><span>${LIFT[x][0]}</span><label><input type="number" inputmode="decimal" min="0" step="0.5" data-kg="${x}" value="${esc(kg[x]??'')}" aria-label="Weight for ${LIFT[x][0]} in kilograms">kg</label></li>`).join('')+'</ul>';
+    if(out.length&&ok.length)txt+=' Left out for now: '+out.map(x=>LIFT[x][0].toLowerCase()).join(', ')+'.';
+  }else if(t==='run'){h='Run: about 30 minutes';txt=legs?'Walk 5 minutes. Then jog 1 minute and walk 2 minutes, 7 times. Walk 4 minutes to finish. If it hurts, just walk.':'Walk 5 minutes, run 20 minutes slowly enough to talk, then walk 5 minutes.'}
+  else if(t==='walk'){h='Walk: 30 minutes';txt='Brisk but comfortable.'}
+  else if(t==='pilates'){h='Pilates: 15 minutes';txt=sore.length?'Gentle version, with the voice guiding you.':'The voice guides you through 14 moves.';go=`<button class="start" data-go="${nextW()}">Start workout ${nextW()}</button>`}
+  else{h='Stretch: 5 minutes';txt=sore.length?'Five gentle, easy moves to loosen up.':'Five easy stretches to finish off.';go='<button class="start" data-go="S">Start stretch</button>'}
+  return `<div class="task"><h3>${h}</h3><p>${txt}</p>${list}<div class="acts">${future?'':go+`<button data-tick="${t}" aria-pressed="${on}">${on?'Done ✓':'Mark as done'}</button>`}</div></div>`;
+}
+function renderWeek(){
+  const now=keyOf(new Date()),ds=weekDates();let all=0,did=0;
+  $('plan').innerHTML=ds.map((d,i)=>{
+    const k=keyOf(d),[nm,ts]=TYPES[plan[i]],n=ts.filter(t=>isDone(k,t)).length,future=k>now;all+=ts.length;did+=n;
+    const st=!ts.length?'Rest':n===ts.length?'Done ✓':n?n+' of '+ts.length:k===now?'To do':'';
+    return `<details data-k="${k}" data-i="${i}" class="${k===now?'today':''}"${openDay.has(k)?' open':''}><summary><div><b>${DAYS[i]}${k===now?' · today':''}</b><span>${nm}</span></div><span class="st">${st}</span></summary>${ts.length?ts.map(t=>taskHtml(t,i,k,future)).join(''):'<div class="task"><p>Take it easy, or go for a relaxed walk. Rest is when your muscles get stronger.</p></div>'}<label class="chg">Change ${DAYS[i]} to <select data-day="${i}">${Object.entries(TYPES).map(([a,b])=>`<option value="${a}"${a===plan[i]?' selected':''}>${b[0]}</option>`).join('')}</select></label></details>`}).join('');
+  $('weekSum').textContent=`${did} of ${all} done this week`;
+  const rest=plan.filter(x=>x==='O').length;
+  $('weekNote').textContent=rest?'Tap a day to see what to do. If you want rewards, start each session on your watch too.':'You have no rest day in this plan. Change at least one day to Rest day, so your muscles can recover.';
+  const nms=[...document.querySelectorAll('#areas button')].filter(b=>sore.includes(b.dataset.a)).map(b=>b.textContent.toLowerCase());
+  $('gentleLine').innerHTML=(nms.length?'Gentle mode is on for: '+nms.join(', ')+'. General advice only, so check it with your doctor or chiro.':'Sore or injured? The plan can be made gentler.')+' <button data-sore>Change</button>';
+}
+function showTab(t){
+  ['vWeek','vWork','log'].forEach(x=>$(x).hidden=x!==t);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+  $('ttl').textContent={vWeek:'My week',vWork:'Workout',log:'Workout log'}[t];
+  $('total').hidden=$('bar').hidden=t!=='vWork';if(t==='vWeek')renderWeek();scrollTo(0,0);
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
+$('gentleLine').addEventListener('click',e=>{if(e.target.closest('[data-sore]'))showTab('vWork')});
+$('plan').addEventListener('toggle',e=>{const d=e.target;if(d.dataset.k)d.open?openDay.add(d.dataset.k):openDay.delete(d.dataset.k)},true);
+$('plan').addEventListener('change',e=>{const x=e.target;
+  if(x.dataset.kg){if(x.value==='')delete kg[x.dataset.kg];else kg[x.dataset.kg]=x.value;set('pilates15kg',kg)}
+  else if(x.dataset.day){plan[+x.dataset.day]=x.value;set('pilates15plan',plan);renderWeek()}});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tick){const k=b.closest('details').dataset.k,t=b.dataset.tick;ticks[k]={...ticks[k],[t]:!isDone(k,t)};set('pilates15ticks',ticks);renderWeek()}
+  else if(b.dataset.go){if(S.phase==='idle'||S.phase==='done'){toStart(b.dataset.go);draw()}showTab('vWork');$('stage').scrollIntoView()}});
+document.addEventListener('visibilitychange',()=>{const k=keyOf(new Date());if(document.visibilityState==='visible'&&k!==shownDay){shownDay=k;openDay.add(k);renderWeek()}});
+
 let V=null;
 const pickV=()=>{try{const vs=speechSynthesis.getVoices(),gb=v=>/en[-_]GB/i.test(v.lang),en=v=>/^en/i.test(v.lang);V=vs.find(v=>v.localService&&gb(v))||vs.find(v=>v.localService&&en(v))||vs.find(gb)||vs.find(en)||null}catch(e){}};
 try{pickV();speechSynthesis.onvoiceschanged=pickV}catch(e){}
@@ -363,7 +473,7 @@ function draw(){
   $('count').textContent=S.phase==='done'?'Great work, your workout is in the log below':`Exercise ${S.i+1} of ${X.length} · ${x.s}`;
   $('how').textContent=S.phase==='done'?`Have some water and stretch gently. Next time you get workout ${nextW()}.`:x.h;
   $('end').hidden=S.phase==='done'||S.done+(S.phase==='work'?x.t-S.left:0)<60;
-  $('wA').setAttribute('aria-pressed',S.w==='A');$('wB').setAttribute('aria-pressed',S.w==='B');
+  $('wA').setAttribute('aria-pressed',S.w==='A');$('wB').setAttribute('aria-pressed',S.w==='B');$('wS').setAttribute('aria-pressed',S.w==='S');
   $('cue').textContent=S.phase==='work'?S.cue:(S.phase==='prep'?'Listen to the explanation':'');
   $('phase').textContent={idle:'Press Start. Turn your volume up',prep:'Get ready',work:'Go!',done:'Finished'}[S.phase]+(S.run||S.phase==='idle'||S.phase==='done'?'':' · paused');
   $('time').textContent=fmt(Math.max(0,S.left));
@@ -417,7 +527,7 @@ function play(){
   try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
   try{navigator.storage?.persist?.()}catch(e){}
   S.run=true;clearInterval(tm);tm=setInterval(tick,200);keepAwake();
-  if(S.phase==='idle'||S.phase==='done'){if(S.phase==='done')toStart(nextW());S.done=0;S.n=0;S.t0=Date.now();speak('Fifteen minute Pilates. Workout '+S.w+(sore.length?', gentle version':'')+'. Let\'s begin.',true);startPhase('prep');return}
+  if(S.phase==='idle'||S.phase==='done'){if(S.phase==='done')toStart(nextW());S.done=0;S.n=0;S.t0=Date.now();speak((S.w==='S'?'Five minute stretch':'Fifteen minute Pilates. Workout '+S.w)+(sore.length?', gentle version':'')+'. Let\'s begin.',true);startPhase('prep');return}
   endAt=Date.now()+S.left*1000;lastSec=S.left;try{speechSynthesis.resume()}catch(e){}draw();
 }
 function pause(){S.run=false;clearInterval(tm);try{speechSynthesis.cancel()}catch(e){}release();draw()}
@@ -464,7 +574,7 @@ function anim(){
   if(RM)t=0;
   $('fig').innerHTML=fig(k,t);requestAnimationFrame(anim);
 }
-toStart(nextW());renderLog();draw();requestAnimationFrame(anim);
+toStart(nextW());renderLog();draw();showTab('vWeek');requestAnimationFrame(anim);
 
 /* Keep a copy of the app on the phone so it opens without internet */
 if('serviceWorker' in navigator){
