@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order from DM Energy</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#7a0a14">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{--red:#7a0a14;--sun:#f2d146;--ink:#1d1416;--soft:#62565a;--line:#e4dcd3}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#faf6ee;color:var(--ink);font:500 16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+header{background:linear-gradient(100deg,var(--red),#160204);color:#fff;border-bottom:6px solid var(--sun);padding:20px max(16px,calc((100vw - 760px)/2));display:flex;gap:16px;align-items:center}
+header img{width:92px;border-radius:14px;background:#fff;padding:4px;flex:none}h1{margin:0;font-size:clamp(24px,6.5vw,36px);line-height:1.1;font-weight:800;color:var(--sun)}p{margin:0}
+main{max-width:792px;margin:auto;padding:20px 16px 150px;display:grid;gap:14px}
+.it{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;align-items:start}
+.it.on{border:2px solid var(--red);padding:13px;background:#fffbea}.it h2{margin:0;font-size:18px;line-height:1.25;overflow-wrap:anywhere}.it p{color:var(--soft);font-size:14px;white-space:pre-line;overflow-wrap:anywhere}.it b{font-size:18px;white-space:nowrap}
+.q{grid-column:1/-1;display:flex;align-items:center;gap:6px;justify-self:end}
+button,input,textarea{font:inherit;color:inherit}.q button{width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:800;cursor:pointer}.q input{width:58px;height:46px;text-align:center;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:18px;font-weight:700}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}input,textarea{width:100%;padding:11px 12px;border:1px solid #cfc4b8;border-radius:12px;font-size:16px;background:#fff}
+.bar{position:fixed;inset:auto 0 0;background:#fff;border-top:4px solid var(--sun);padding:12px max(16px,calc((100vw - 760px)/2));display:flex;gap:14px;align-items:center;justify-content:space-between}.bar strong{display:block;font-size:24px;line-height:1.15;font-weight:800}
+.go{border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;padding:14px 22px;min-height:52px;cursor:pointer}.go:disabled{opacity:.45;cursor:default}
+.err{color:#a3121f;font-weight:700}.box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:12px}.box h2{margin:0;font-size:26px;line-height:1.15}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><img src="logo.jpg" alt="DM Energy, light up nature"><div><h1>Place an order</h1><p id="who"></p></div></header>
+<main id="main"><p id="msg" role="status">Opening your price list…</p><div id="list" style="display:grid;gap:12px"></div>
+<div id="extra" hidden style="display:grid;gap:12px"><label>Your own order number (if you use one)<input id="po" maxlength="60"></label><label>Anything we should know?<textarea id="note" rows="3" maxlength="1000"></textarea></label><p style="color:var(--soft);font-size:14px">You don't pay now. We check your order first, then email your invoice.</p></div></main>
+<div class="bar" id="bar" hidden><div><span id="count"></span><strong id="total"></strong></div><button class="go" id="go" disabled>Send order</button></div>
+<script src="../db-board/config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),C=window.DBB_CONFIG||{};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=c=>'R\u00a0'+String(Math.floor(c/100)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'.'+String(c%100).padStart(2,'0');
+const uuid=()=>{if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5')};
+let S=null,cart={},orderId=uuid(),busy=false;
+const call=async b=>{const r=await fetch(C.SUPABASE_URL+'/functions/v1/orders',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.SUPABASE_ANON_KEY},body:JSON.stringify({key:location.hash.slice(1),...b})});const j=await r.json().catch(()=>({}));if(!r.ok||j.error)throw Error(j.error||'Something went wrong. Please try again.');return j};
+const sayErr=e=>/fetch|network|load failed/i.test(e.message)?'No internet connection. Please try again.':e.message;
+function sums(){const on=S.items.filter(i=>cart[i.id]),n=on.reduce((a,i)=>a+cart[i.id],0),open=on.some(i=>i.c==null);$('#count').textContent=n?n+(n===1?' item':' items'):'Choose your items';$('#total').textContent=n?(open?'Price to follow':R(on.reduce((a,i)=>a+i.c*cart[i.id],0))):'';$('#go').disabled=!n||busy}
+function setQ(id,q){q=Math.max(0,Math.min(999,Math.floor(+q)||0));q?cart[id]=q:delete cart[id];const e=document.querySelector(`[data-i="${CSS.escape(id)}"]`);e.classList.toggle('on',!!q);e.querySelector('input').value=q;sums()}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const id=b.closest('.it').dataset.i;setQ(id,(cart[id]||0)+ +b.dataset.s)});
+$('#list').addEventListener('change',e=>setQ(e.target.closest('.it').dataset.i,e.target.value));
+$('#list').addEventListener('focusin',e=>e.target.select?.());
+$('#go').addEventListener('click',async()=>{busy=true;sums();$('#go').textContent='Sending…';$('#msg').textContent='';
+ try{const r=await call({do:'place',id:orderId,lines:Object.entries(cart).map(([id,q])=>({id,q})),note:$('#note').value,po:$('#po').value});
+  $('#bar').hidden=true;$('#main').innerHTML=`<section class="box"><h2>Thank you, we have your order${r.no?' '+esc(r.no):''}</h2>${S.items.filter(i=>cart[i.id]).map(i=>`<p>${cart[i.id]} x ${esc(i.d)}</p>`).join('')}<p>${r.mailed?'We sent you an email to confirm it. ':''}We will check it, and then you get your invoice by email.</p><p>Need to change something? Phone ${esc(S.business.phone)}.</p><div><button class="go" onclick="location.reload()">Order something else</button></div></section>`;scrollTo(0,0)}
+ catch(e){busy=false;$('#go').textContent='Send order';sums();$('#msg').className='err';$('#msg').textContent=sayErr(e);$('#msg').scrollIntoView({block:'center'})}});
+(async()=>{try{if(location.hash.length<20)throw Error('This page needs your private order link. Please open the link we sent you.');S=await call({do:'shop'});$('#who').textContent='For '+S.customer;
+ if(!S.items.length){$('#msg').textContent='There is nothing to order here yet. Please phone us on '+S.business.phone+'.';return}
+ $('#msg').textContent='';$('#list').innerHTML=S.items.map(i=>`<article class="it" data-i="${esc(i.id)}"><div><h2>${esc(i.d)}</h2>${i.n?`<p>${esc(i.n)}</p>`:''}</div><b>${i.c==null?'Ask us':R(i.c)}</b><div class="q"><button data-s="-1" aria-label="One less ${esc(i.d)}">−</button><input inputmode="numeric" value="0" aria-label="How many ${esc(i.d)}"><button data-s="1" aria-label="One more ${esc(i.d)}">+</button></div></article>`).join('');$('#extra').hidden=false;$('#bar').hidden=false;sums()}
+ catch(e){$('#msg').className='err';$('#msg').textContent=sayErr(e)}})();
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>

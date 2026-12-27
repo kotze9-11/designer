@@ -37,12 +37,22 @@
     keep();
   }
   const sorted = o => o && typeof o === 'object' && !Array.isArray(o) ? Object.fromEntries(Object.keys(o).sort().map(k => [k, sorted(o[k])])) : Array.isArray(o) ? o.map(sorted) : o;
+  // Customer orders and their private links. Quietly off until orders.sql has been run.
+  const shop = { on: false, orders: [], links: {} };
+  async function shopData() {
+    const [o, l] = await Promise.all([sb.from('orders').select('*').order('created_at', { ascending: false }).limit(200), sb.from('order_links').select('key,client_id,active')]);
+    if (o.error || l.error) { console.warn(o.error || l.error); return }
+    const was = JSON.stringify(shop);
+    shop.on = true; shop.orders = o.data; shop.links = Object.fromEntries(l.data.map(x => [x.client_id, x]));
+    if (JSON.stringify(shop) !== was) window.INV_CLOUD.changed?.();
+  }
+  const must = ({ error }) => { if (error) throw error };
   let again = false;
   async function sync() {
     if (!uid) return;
     if (busy) { again = true; return }
     busy = true;
-    try { await flush(); await pull(); say('Saved online'); banner('') }
+    try { await flush(); await pull(); say('Saved online'); banner(''); await shopData() }
     catch (e) {
       console.warn(e);
       if (offline(e)) say(queue.length ? queue.length + ' changes waiting for internet' : 'No internet, showing the saved copy');
@@ -103,7 +113,19 @@
     navigator.storage?.persist?.();
   }
   window.INV_CLOUD = {
-    info: () => ({ email, state }), sync,
+    info: () => ({ email, state }), sync, shop,
+    async setOrder(id, patch) { must(await sb.from('orders').update(patch).eq('id', id)); await shopData() },
+    async setLink(client_id, on) {
+      const key = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24)))).replace(/\+/g, '-').replace(/\//g, '_');
+      must(await (on ? sb.from('order_links').upsert({ key, client_id, active: true, user_id: uid }, { onConflict: 'user_id,client_id' }) : sb.from('order_links').delete().match({ user_id: uid, client_id })));
+      await shopData();
+    },
+    async call(body) {
+      const { data, error } = await sb.functions.invoke('orders', { body });
+      if (!error) return data;
+      let j = null; try { j = await error.context.json() } catch {}
+      throw Error(j?.error || (error.name === 'FunctionsFetchError' ? 'No internet, or the "orders" function is not set up in Supabase yet.' : 'The "orders" function in Supabase is not working yet.'));
+    },
     async signOut() {
       await sync();
       if (queue.length) return queue.length + ' changes have not been saved online yet. Get internet first, then sign out.';
