@@ -74,6 +74,11 @@ main{max-width:760px;margin:auto;padding:16px}
 #days .acts>*{background:var(--soft);min-height:48px;border-radius:14px;display:grid;place-items:center;font-weight:600;color:inherit;text-decoration:none;padding:0 10px}
 #days .acts a{background:#c8102e;color:#fff}
 #days p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+#bk{margin-top:24px;background:var(--soft);border-radius:18px;padding:16px}
+#bk h2{font-size:26px}#bk p{margin:6px 0;font-size:15px}#bk>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 6px}
+#bk h3{margin:18px 0 0;font-size:16px}#bk form{display:grid;gap:10px}#bk form>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}#bk label{font-size:15px}#bk input[type=email],#bk input[type=password]{display:block;width:100%;min-height:48px;margin-top:4px;padding:0 12px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);color:var(--ink);font:16px 'Instrument Sans',system-ui,sans-serif}#clMsg:empty{display:none}#clMsg{font-weight:600}
+#bk button{background:var(--bg);padding:0 12px}#bk #clOn,#bk #clIn{background:#c8102e;color:#fff}#bkMsg:empty{display:none}#bkMsg{font-weight:600}
+#nudge{width:100%;background:var(--soft);padding:10px 14px;margin:0 0 14px;text-align:left}
 #undo{background:var(--soft);padding:0 16px;margin:8px 0}
 #logMsg,#saved{color:var(--mute);font-size:14px;margin:8px 0}
 main{padding-bottom:96px}
@@ -129,6 +134,7 @@ main{padding-bottom:96px}
 <main>
   <p id="ready" hidden>Ready to use without internet ✓</p>
   <section id="vWeek">
+    <button id="nudge" hidden></button>
     <p id="weekSum"></p>
     <p id="weekNote"></p>
     <p id="gentleLine"></p>
@@ -185,7 +191,22 @@ main{padding-bottom:96px}
     <button id="undo" hidden>Undo remove</button>
     <p id="logMsg">Nothing logged yet. Your Pilates, stretching and weights are added here when you finish them.</p>
     <div id="days"></div>
-    <p id="saved">Your log is saved on this phone only. Clearing Chrome's site data will erase it.</p>
+    <section id="bk">
+      <h2>Keep your data safe</h2>
+      <p id="saved">Your log is saved only in this browser on this device.</p>
+      <div><button id="clOn">Save online automatically</button><button id="clOther" hidden>Use another account</button><button id="clOff" hidden>Turn off online saving</button></div>
+      <form id="clForm" hidden>
+        <label>Email<input id="clMail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="clPass" type="password" autocomplete="current-password" minlength="6" required></label>
+        <div><button id="clIn">Sign in</button><button id="clNew">Create account</button></div>
+      </form>
+      <p id="clMsg" role="status"></p>
+      <h3>Backup file</h3>
+      <p id="bkWhen"></p>
+      <div><button id="bkSave">Back up my log</button><button id="bkLoad">Restore a backup</button></div>
+      <input type="file" id="bkFile" accept=".txt,.json,text/plain,application/json" hidden aria-label="Choose a backup file">
+      <p id="bkMsg" role="status"></p>
+    </section>
   </section>
 </main>
 <div id="rest" hidden><span>Rest<b id="restT">1:30</b></span><button id="restX">Skip rest</button></div>
@@ -258,7 +279,6 @@ pillow:{d:4,cush:1,f:[li({kn:[50.8,40.6],kn2:[52.8,39.6],po:.3,cw:3.9}),li({kn:[
 chest:{d:2.5,z:[1.25,-21,-13.5],kit:[[[36,44.4],[73,44.4]],[[42,44.4],[42,54]],[[68,44.4],[68,54]]],hold:'end',f:[{hip:[67,39.6],to:-90,head:-90,an:[84,51],eb:[56.6,42.6],ha:[56.2,34.4]},{hip:[67,39.6],to:-90,head:-90,an:[84,51],eb:[53.6,31.6],ha:[53.2,23.7]}],mus:[PEC,TRI]},
 squat:{d:2.5,z:STD,kit:[[[27,46],[49,46]],[[30,46],[30,54]],[[46,46],[46,54]]],hold:'up',f:[st({eb:[59.6,21],ha:[64,15.6]}),{hip:[52.1,40.2],to:21,head:6,an:[58,51],eb:[60.4,33.8],ha:[65,28.3]}],mus:[QUAD,BUM]},
 sit:{d:2.5,z:STD,kit:[[[27,46],[51,46]],[[30,46],[30,54]],[[48,46],[48,54]]],f:[st({aa:98}),{hip:[51,41],to:22,head:8,an:[58,51],aa:84}],mus:[QUAD,BUM]},
-fly:{front:1,d:2.5,z:[1,0,1],lev:[[45,3],[75,3]],kit:[[[45,3],[75,3]],[[60,3],[60,54]],[[51,46.2],[69,46.2]],[[51,54],[69,54]]],pad:[54,13,12,31],f:[{hip:[60,42],to:0,head:0,kn:[52.6,45],an:[52.4,52],kn2:[67.4,45],an2:[67.6,52],ft:0,eb:[48.4,28.6],ha:[47.4,20.4],eb2:[71.6,28.6],ha2:[72.6,20.4]},{hip:[60,42],to:0,head:0,kn:[52.6,45],an:[52.4,52],kn2:[67.4,45],an2:[67.6,52],ft:0,eb:[54.6,32],ha:[57.6,24.6],eb2:[65.4,32],ha2:[62.4,24.6]}],mus:[['to',.68,.8,-2,1.7],['to',.68,.8,2,1.7]]},
 tri:{d:2,z:STD,cable:[66,-1],kit:[[[66,-1],[86,-1],[86,54]]],hold:'bar',f:[st({eb:[57,20.8],ha:[64.4,17.4]}),st({eb:[57,20.8],ha:[62.6,26.8]})],mus:[TRI]},
 calf:{d:2,z:[.92,5,5],kit:bars(72.5),f:[st({ha:[71,17]}),st({hip:[58.8,24.6],an:[59.6,48],ft:38,ha:[71,17]})],mus:[['sh',.08,.5,1,1.3]]},
 row:{d:2.5,z:[1.12,2,-6.5],kit:[[[48.4,38.2],[60,28.5]],[[54.6,34],[54.6,54]],[[47,54],[63,54]]],hold:'end',f:[{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[56.8,33],ha:[57,41]},{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[48.9,27.6],ha:[50.6,35.4]}],mus:[MID]},
@@ -269,6 +289,13 @@ incl:{d:2.5,z:[1,3,1],kit:[[[50,43.6],[40,27.5]],[[55.5,0],[55.5,54]],[[50,45.4]
 dead:{d:3,z:STD,kit:[],hold:'end',f:[st({ha:[62,28.2]}),{hip:[50.8,30.2],to:70,head:56,an:[58,51],ha:[64,41.2]}],mus:[HAM,BUM]},
 press:{d:2.5,z:[1,4,1],kit:[[[46.3,23],[47.3,43]],[[46,45.5],[60,45.5]],[[52,46],[52,54]]],hold:'end',f:[{hip:[52,41],to:-4,head:0,an:[64,51],eb:[56,32],ha:[56.4,24]},{hip:[52,41],to:-4,head:0,an:[64,51],eb:[54.4,18.8],ha:[53.8,10.8]}],mus:[['ua',0,.4,0,1.8]]},
 split:{d:2.5,z:STD,kit:bars(71.5),f:[{hip:[56,29.4],to:2,head:0,an:[64,51],an2:[46,48.6],ft2:38,ha:[69.8,22]},{hip:[55,40],to:4,head:2,an:[64,51],an2:[45,48.6],ft2:52,ha:[69.8,22]}],mus:[QUAD,BUM]},
+dips:{d:2.5,z:[.93,5,4],kit:[[[46,28],[64,28]],[[48,28],[48,54]],[[62,28],[62,54]]],f:[{hip:[56.4,27],to:5,head:0,an:[47,43],eb:[57.2,19.8],ha:[58,27]},{hip:[53.5,34.5],to:16,head:6,an:[44,50],eb:[50.6,22.5],ha:[58,27]}],mus:[TRI]},
+pullup:{d:2.5,z:[.8,12,9.5],kit:[[[50,-1],[66,-1]],[[50,-1],[50,54]]],hold:'bar',f:[{hip:[57,30.5],to:0,head:0,an:[50,48],ha:[58,0]},{hip:[56,20.5],to:0,head:-4,an:[49,38],eb:[56.5,13.4],ha:[59,0]}],mus:[['to',.4,.85,-1.5,1.8]]},
+lunge:{d:1.8,z:STD,kit:[],hold:'end',f:[st({ha:[58.6,28.6]}),{hip:[49,39.6],to:4,head:2,an:[58,51],an2:[36.5,48.4],ft2:42,ha:[50.4,40.6]},st({ha:[58.6,28.6]}),{hip:[49,39.6],to:4,head:2,an:[36.5,48.4],ft:42,an2:[58,51],ha:[50.4,40.6]}],mus:[QUAD,BUM]},
+dfly:{d:2.5,z:[1.25,-21,-13.5],kit:[[[36,44.4],[73,44.4]],[[42,44.4],[42,54]],[[68,44.4],[68,54]]],hold:'end',f:[{hip:[67,39.6],to:-90,head:-90,an:[84,51],eb:[53.4,31.4],ha:[53,24]},{hip:[67,39.6],to:-90,head:-90,an:[84,51],eb:[53.4,37.6],ha:[53.6,36]}],mus:[PEC]},
+rfly:{d:2.5,z:[1.12,2,-6.5],kit:[[[48.4,38.2],[60,28.5]],[[54.6,34],[54.6,54]],[[47,54],[63,54]]],hold:'end',f:[{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[56.8,33],ha:[57,41]},{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[56.2,26.6],ha:[56,25]}],mus:[MID]},
+ezcurl:{d:2.5,z:STD,kit:[],hold:'big',f:[st({eb:[57.6,20.9],ha:[60.6,28.2]}),st({eb:[58.6,20.8],ha:[62.8,14]})],mus:[['ua',.15,.85,-.7,1.1]]},
+sider:{d:2.5,z:STD,kit:[],hold:'end',f:[st({eb:[58,20.8],ha:[58.8,28.4]}),st({eb:[58.4,15],ha:[59.4,14]})],mus:[['ua',0,.4,0,1.8]]},
 kneer:{d:2.5,z:[.93,5,4],kit:[[[49.6,-3],[49.6,54]],[[43,54],[66,54]],[[50,19.9],[64.5,19.9]]],f:[{hip:[55,24],to:0,head:4,an:[55.8,47.2],ft:35,eb:[55.4,17],ha:[63.3,17]},{hip:[55,24],to:0,head:6,an:[66.3,34.2],ft:12,eb:[55.4,17],ha:[63.3,17]}],mus:[TUM]}
 };
 const N=v=>v.toFixed(2),add=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k],lerp=(a,b,u)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*u):a+(b-a)*u,RAD=Math.PI/180;
@@ -533,8 +560,14 @@ incl:{mus:['pec','tri'],fist:1,cam:{yaw:-42},o:{},kit:'smith',bar:[.78,.0135],fi
 dead:{mus:['ham','glute'],fist:1,cam:{yaw:-52},o:{fx:.11,hd:down,hp:outw,hx:.17,ex:.4},bell:1,fix:f=>{f[1].p=80;f[1].sp=72;f[1].ch=66}},
 press:{mus:['delt','tri'],fist:1,cam:{yaw:-38},o:{},kit:'upright',bell:1,fix:f=>f.forEach((g,i)=>{Object.assign(g,seat(.5,-.05,{p:-4,sp:-4,ch:-5,he:0}));g.arm=SG.map(s=>({w:i?[s*.2,1.5,-.03]:[s*.36,1.08,.02],ep:[s*.9,-1,.25],hd:[0,1,0],hp:[s,0,0]}))})},
 split:{mus:['quad','glute'],fist:1,cam:{yaw:-125},o:{hp:outw,hd:fwd,hx:.22},kit:'bars2',fix:f=>f.forEach(g=>{g.arm.forEach((a,j)=>{delete a.dir;a.w=[SG[j]*.22,1.156,.4]})})},
+dips:{mus:['tri','pec'],fist:1,cam:{yaw:-48,pitch:10},kit:'dip',d:2.5,f:[0,1].map(i=>({hip:[0,i?.9:1.195,i?-.11:-.02],p:i?19:4,sp:i?19:4,ch:i?17:4,he:i?8:2,leg:SG.map(s=>({a:[s*.08,i?.36:.66,i?-.5:-.42],kp:[0,-.6,1],pf:28,fy:0})),arm:SG.map(s=>({w:[s*.27,1.166,.01],ep:[s*.3,.1,-1],hd:[0,-1,0],hp:[0,0,-1]}))}))},
+pullup:{mus:['lat','mid'],fist:1,cam:{yaw:-138,pitch:6},kit:'pull',d:2.5,f:[0,1].map(i=>({hip:[0,i?1.415:.965,i?-.12:-.03],p:i?-7:0,sp:i?-9:0,ch:i?-12:-1,he:i?-14:-6,leg:SG.map(s=>({a:[s*.08,i?.82:.375,i?-.52:-.44],kp:[0,-.6,1],pf:28,fy:0})),arm:SG.map(s=>({w:[s*.33,2.015,0],ep:i?[s*.5,-1,-.3]:[s*.7,0,-.5],hd:[0,1,0],hp:[s,0,0]}))}))},
+lunge:{mus:['quad','glute'],fist:1,cam:{yaw:-52},bell:1,d:1.8,f:[-1,1,-1,0].map(b=>{const o={fy:4},up=b<0;return{hip:up?[0,.912,0]:[0,.525,-.31],p:up?1:5,sp:up?1:5,ch:up?0:4,he:0,br:up?0:1,leg:SG.map((s,j)=>up?{a:[s*.11,.085,-.02],kp:[s*.12,0,1],ft:0,...o}:j===b?{a:[s*.1,.175,-.745],kp:[0,-1,.6],ft:44,...o}:{a:[s*.11,.085,-.02],kp:[s*.12,.3,1],ft:0,...o}),arm:SG.map(s=>({dir:[s*.075,-.525,.02],ep:[s*.5,0,-1],hd:[0,-1,0],hp:[0,0,-1]}))}})},
+dfly:{mus:['pec'],fist:1,cam:{yaw:-38,pitch:24},kit:'bench2',bell:1,d:2.5,f:[0,1].map(i=>({hip:[0,.54,.27],p:-90,sp:-91,ch:i?-94:-90,he:-88,leg:SG.map(s=>({a:[s*.22,.085,.66],kp:[s*.3,1,.3],ft:0,fy:12})),arm:SG.map(s=>({w:i?[s*.63,.63,-.2]:[s*.135,1.03,-.23],ep:i?[s*.3,-1,.1]:[s,-.2,0],hd:i?[s*.8,.6,0]:[0,1,0],hp:[0,0,1]}))}))},
+rfly:{mus:['mid','delt'],fist:1,cam:{yaw:-130,pitch:18},kit:'slope',bell:1,d:2.5,f:[0,1].map(i=>({hip:[0,.71,-.482],p:50,sp:50,ch:i?48:50,he:62,leg:SG.map(s=>({a:[s*.13,.128,-1.064],kp:[0,-.6,1],ft:22,fy:6})),arm:SG.map(s=>({w:i?[s*.62,1.0,-.12]:[s*.15,.525,-.05],ep:i?[s*.1,.5,-1]:[s,0,-.5],hd:i?[s,0,0]:[0,-1,0],hp:[0,0,-1]}))}))},
+ezcurl:{mus:['bi'],fist:1,cam:{yaw:-42},bar:[.52,.0135],ez:1,d:2.5,f:[0,1].map(i=>({hip:[0,.912,0],p:1,sp:1,ch:i?-1:1,he:0,leg:SG.map(s=>({a:[s*.13,.085,-.02],kp:[s*.14,0,1],ft:0,fy:10})),arm:SG.map(s=>({w:i?[s*.2,1.325,.2]:[s*.2,.905,.13],ep:i?[s*.05,-1,.1]:[s*.05,0,-1],hd:i?[0,.9,-.35]:[0,-.75,.65],hp:[-s,0,0]}))}))},
+sider:{mus:['delt'],fist:1,cam:{yaw:-22},bell:1,d:2.5,f:[0,1].map(i=>({hip:[0,.912,0],p:1,sp:1,ch:1,he:0,leg:SG.map(s=>({a:[s*.12,.085,-.02],kp:[s*.14,0,1],ft:0,fy:10})),arm:SG.map(s=>({w:i?[s*.69,1.41,.09]:[s*.235,.9,.03],ep:i?[s*.1,-.2,-1]:[s*.4,0,-1],hd:i?[s,-.05,.1]:[0,-1,0],hp:[0,0,-1]}))}))},
 kneer:{mus:['tummy','hipf'],fist:1,cam:{yaw:-45},o:{hp:down,hd:fwd,hx:.27,ex:.2},kit:'tower',fix:f=>f.forEach((g,i)=>{g.hip=[0,1.12,-.1];g.arm=SG.map(s=>({w:[s*.27,1.375,.17],ep:[s*.2,-1,-.6],hd:[0,.15,1],hp:[0,-1,0]}));g.leg=SG.map(s=>i?{a:[s*.09,.74,.27],kp:[0,1,.6],ft:15,fy:0}:{a:[s*.08,.3,-.06],kp:[0,0,1],ft:35,fy:0})})},
-fly:{mus:['pec'],fist:1,cam:{yaw:-25,pitch:12},kit:'flym',d:2.5,f:[0,1].map(i=>seat(.5,0,{p:-3,sp:-3,ch:-4,he:0,arm:SG.map(s=>({w:i?[s*.17,1.2,.36]:[s*.5,1.23,.06],ep:i?[s*.9,-1,.2]:[s*.7,-1,-.1],hd:[0,1,0],hp:[0,.0,-1]}))}))},
 /* mat */
 tilt:{mus:['tummy'],o:SUP,fix:f=>{f[0].p=-84;f[0].sp=-94;f[1].p=-103;f[1].sp=-88;f[1].hip[1]=.155}},
 cat:{mus:['back'],d:5,f:[QF({p:108,sp:82,ch:60,he:42}),QF({hip:[0,.485,0],p:44,sp:72,ch:101,he:138})]},
@@ -651,8 +684,9 @@ const KITS={
   preach:()=>[slab([.66,.77,.02],.13,.21,.72,0,'dark'),...[-.2,.24].map(z=>tube([.66,0,z],[.66,1.5,z],.03)),tube([.66,1.5,-.2],[.66,1.5,.24],.034),tube([.27,.66,.05],[.54,.66,.05],.05),tube([0,.022,.02],[.66,.022,.02],.024),slab([0,.36,-.27],.17,.17,.032),tube([0,0,-.27],[0,.34,-.27],.03),slab([0,.665,.055],.25,.155,.03,44),tube([0,0,.2],[0,.63,.07],.028),tube([0,.022,-.42],[0,.022,.4],.024),tube([-.25,.022,-.42],[.25,.022,-.42],.022),tube([-.28,.022,.4],[.28,.022,.4],.022)],
   upright:()=>[slab([0,.36,-.03],.16,.2,.032),slab([0,.76,-.235],.14,.31,.032,-94),...stand(-.2,.1,.34)],
   smith:m=>{const g=m.f[0],b=back(g),d=V.n(V.a(b.pos.che,b.pos.pel,-1)),n=ap(Q3(g.ch),[0,0,-1]),c=V.a(V.a(b.pos.che,d,.03),n,.15);return[slab(c,.14,.37,.032,g.ch-90),slab([0,.36,.17],.15,.17,.032),tube([0,0,.12],[0,.34,.12],.026),tube([-.2,.022,.12],[.2,.022,.12],.022),tube([0,.022,-.32],[0,.022,.12],.022),tube([0,0,-.32],[0,c[1]-.05,c[2]],.024),...pair(s=>[tube([s*.6,0,.03],[s*.6,2,.03],.016,'chrome'),tube([s*.6,0,-.4],[s*.6,2,-.4],.028),tube([s*.6,2,-.4],[s*.6,2,.1],.026),tube([s*.6,.022,-.45],[s*.6,.022,.35],.026)]),tube([-.6,2,-.4],[.6,2,-.4],.026)]},
-  tower:()=>[...pair(s=>[tube([s*.33,0,-.32],[s*.33,2.1,-.32],.03),tube([s*.33,1.3,-.32],[s*.3,1.3,.26],.024),slab([s*.28,1.325,.02],.05,.15,.022),tube([s*.27,1.3,.236],[s*.27,1.47,.236],.015,'dark'),tube([s*.33,.022,-.5],[s*.33,.022,.35],.03)]),tube([-.33,1.62-.7,-.32],[.33,1.62-.7,-.32],.024),tube([-.33,2.08,-.32],[.33,2.08,-.32],.02),tube([-.33,.022,-.5],[.33,.022,-.5],.028),slab([0,1.36,-.27],.13,.26,.03,-90)],
-  flym:()=>[slab([0,.36,.02],.19,.2,.032),slab([0,.78,-.18],.15,.34,.032,-93),tube([0,0,-.27],[0,1.9,-.27],.035),tube([0,0,.02],[0,.34,.02],.03),tube([-.3,.022,-.27],[.3,.022,-.27],.025),tube([0,.022,-.27],[0,.022,.35],.025),tube([-.2,1.86,-.05],[.2,1.86,-.05],.028),tube([0,1.86,-.27],[0,1.86,-.05],.03)]
+  dip:()=>[...pair(s=>[tube([s*.27,1.11,-.36],[s*.27,1.11,.14],.018,'dark'),tube([s*.33,0,-.36],[s*.33,2.1,-.36],.03),tube([s*.33,1.11,-.36],[s*.27,1.11,-.36],.022),tube([s*.33,.022,-.6],[s*.33,.022,.35],.03)]),tube([-.33,2.08,-.36],[.33,2.08,-.36],.024),tube([-.33,.022,-.6],[.33,.022,-.6],.028)],
+  pull:()=>[tube([-.62,2.071,0],[.62,2.071,0],.018,'dark'),...pair(s=>[tube([s*.4,2.071,0],[s*.33,2.12,.5],.026),tube([s*.33,0,.5],[s*.33,2.12,.5],.03),tube([s*.33,.022,-.3],[s*.33,.022,.65],.03)]),tube([-.33,2.12,.5],[.33,2.12,.5],.026),tube([-.33,.022,.65],[.33,.022,.65],.028)],
+  tower:()=>[...pair(s=>[tube([s*.33,0,-.32],[s*.33,2.1,-.32],.03),tube([s*.33,1.3,-.32],[s*.3,1.3,.26],.024),slab([s*.28,1.325,.02],.05,.15,.022),tube([s*.27,1.3,.236],[s*.27,1.47,.236],.015,'dark'),tube([s*.33,.022,-.5],[s*.33,.022,.35],.03)]),tube([-.33,1.62-.7,-.32],[.33,1.62-.7,-.32],.024),tube([-.33,2.08,-.32],[.33,2.08,-.32],.02),tube([-.33,.022,-.5],[.33,.022,-.5],.028),slab([0,1.36,-.27],.13,.26,.03,-90)]
 };
 const Q3=a=>pitch(a);
 /* parts that move with the hands */
@@ -661,9 +695,9 @@ function moving(k,x,s){
   if(x.bell)h.forEach((p,j)=>{if(x.bell===2&&!j)return;o.push(place('bell','bell',basis(s.axis[j],[0,0,1]),p))});
   if(x.bar){const c=mix(h[0],h[1],.5),b=x.bar[0];if(x.kit!=='preach')o.push(tube([-b,c[1],c[2]],[b,c[1],c[2]],x.bar[1],'chrome'));
     if(x.kit==='cable')o.push(tube(c,[0,1.96,.27],.005,'dark'));if(x.kit==='latm')o.push(tube(c,[0,2,.04],.005,'dark'));
+    if(x.ez)for(const q of[1,-1]){const B=basis([q,0,0]);o.push(place('plate','bell',B.map(v=>V.s(v,.62)),[q*.4,c[1],c[2]]))}
     if(x.kit==='smith')for(const q of[1,-1])o.push(place('plate','bell',basis([q,0,0]),[q*.67,c[1],c[2]]));
     if(x.kit==='preach'){const inn=[];h.forEach((p,j)=>{const ax=s.axis[j],a=V.a(p,ax,.075),e=V.a(p,ax,-.085),q=SG[j];inn.push(a);o.push(tube(a,e,.0135,'chrome'),tube(e,[q*.3,.66,.05],.017))});o.push(tube(inn[0],inn[1],.0135,'chrome'))}}
-  if(x.kit==='flym')h.forEach((p,j)=>{const q=SG[j],out=V.n([p[0],0,p[2]+.05]),e=V.a([q*.2,1.86,-.05],out,.2);o.push(tube([q*.2,1.86,-.05],e,.022),tube(e,[p[0]+out[0]*.05,1.36,p[2]+out[2]*.05],.02),tube([p[0]+out[0]*.055,.98,p[2]+out[2]*.055],[p[0]+out[0]*.055,1.38,p[2]+out[2]*.055],.042,'pad'))});
   if(x.cush){const c=mix(s.knees[0],s.knees[1],.5),w=Math.max(.05,Math.abs(s.knees[0][0]-s.knees[1][0])/2-.03);o.push(place('ball','cush',[[w,0,0],[0,.085,0],[0,0,.11]],V.a(c,[0,-.02,-.03])))}
   return o;
 }
@@ -910,13 +944,16 @@ const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const LK='pilates15log',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let L={},undo=null;
 const opened=new Set();
+let later=()=>{}; /* online saving hooks in here */
 try{L=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){L={}}
-const keep=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){$('saved').textContent='Your phone would not let the app save this log.'}};
+const keep=()=>{later();try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){$('saved').textContent='Your phone would not let the app save this log.'}};
 const sessions=()=>Object.values(L).filter(s=>s&&s.t>0&&!s.del).sort((a,b)=>b.at-a.at);
 function nextW(){const s=sessions().find(x=>x.w==='A'||x.w==='B');return s&&s.w!=='B'?'B':'A'}
 function setW(w){S.w=w==='B'||w==='S'?w:'A';X=build(S.w)}
 function toStart(w){setW(w);S.i=0;S.phase='idle';S.left=X[0].t;S.done=0;S.n=0;S.t0=0;S.cue=''}
-function put(s){s.u=Date.now();L[s.id]=s;keep();renderLog()}
+function put(s){s.u=Date.now();L[s.id]=s;keep();renderLog();protect()}
+/* ask the browser not to clear this app's data by itself when the phone runs low on space */
+function protect(){try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}}
 function logIt(){
   const now=Date.now(),t=Math.round(S.done),n=S.n,at=S.t0||now-t*1000;S.done=0;S.n=0;S.t0=0;if(t<60)return;
   const id='s'+now+Math.random().toString(36).slice(2,6);opened.add(id);put({id,w:S.w,g:sore.length>0,at,t,n,strava:false});
@@ -927,7 +964,7 @@ function renderLog(){
   const mon=new Date();mon.setHours(0,0,0,0);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
   const wk=all.filter(s=>s.at>=mon.getTime());
   $('week').innerHTML=[[wk.length,wk.length===1?'workout this week':'workouts this week'],[Math.round(wk.reduce((a,s)=>a+(+s.t||0),0)/60),'minutes this week'],[all.length,all.length===1?'workout in total':'workouts in total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
-  $('logMsg').hidden=all.length>0;$('undo').hidden=!undo;
+  $('logMsg').hidden=all.length>0;$('undo').hidden=!undo;renderBk();
   renderWeek();
   $('days').innerHTML=all.map(s=>{const i=info(s);
     return `<article data-s="${esc(s.id)}"><div class="row"><div><b>${esc(i.date)}, ${esc(i.time)}</b><span>${s.w==='G'?i.title:s.w==='S'?(s.g?'Gentle stretch':'Stretch'):(s.g?'Gentle workout ':'Workout ')+i.w} · ${i.dur}${s.w==='G'?(s.n<s.of?' · part of the workout':''):s.n>=baseOf(s.w).length?'':' · part of the workout'}</span></div><button class="rm" data-do="rm" aria-label="Remove this workout">×</button></div><details${opened.has(s.id)?' open':''}><summary>${s.strava?'On Strava ✓':'Add to Strava'}</summary><dl><dt>Title</dt><dd>${i.title}</dd><dt>Sport</dt><dd>${s.w==='G'?'Weight Training':s.w==='S'?'Workout':'Pilates'}</dd><dt>Date</dt><dd>${esc(i.date)}, ${esc(i.time)}</dd><dt>Duration</dt><dd>${i.dur}</dd></dl><div class="acts"><a href="https://www.strava.com/upload/manual" target="_blank" rel="noopener">Open Strava</a><button data-do="copy">Copy the title</button><button data-do="mark">${s.strava?'Not added yet':'Mark as added'}</button></div><p>Fill in these details as a manual activity on Strava when you have internet, then mark it as added here.</p></details></article>`}).join('');
@@ -944,24 +981,33 @@ const EACH='kg each',STACK='kg';
 const LIFT={
 chest:{n:'Dumbbell chest press',w:'Flat bench and 2 dumbbells',a:'arm',u:EACH,h:'Lie on the bench with your feet flat on the floor. Hold the dumbbells beside your chest. Push them up until your arms are nearly straight, then lower slowly.'},
 squat:{n:'Squat holding a dumbbell',w:'1 dumbbell, with a bench behind you',a:'back knee hip',alt:['sit'],u:'kg',h:'Hold one dumbbell upright against your chest. Sit back until you lightly touch the bench, then stand up. Keep your chest up and your heels down.'},
-fly:{n:'Chest fly machine',w:'Seat with the two swinging arms, by the Smith machine',a:'arm',u:STACK,h:'Sit with your back flat on the pad and your forearms on the arms of the machine. Bring them together in front of you, then open slowly. Stop before your shoulders feel stretched.'},
 tri:{n:'Triceps push-down',w:'Pull-down cable, standing up',a:'arm',u:STACK,h:'Stand facing the cable bar and tuck your elbows into your sides. Push the bar down until your arms are straight, then let it rise slowly. Only your forearms move.'},
 calf:{n:'Calf raises',w:'Hold the wall bars',a:'',u:'kg',h:'Stand tall and hold the wall bars for balance. Rise onto your toes, pause for a second, then lower slowly. Hold a dumbbell in one hand when it gets easy.'},
 row:{n:'Dumbbell row, chest on bench',w:'Sloped bench and 2 dumbbells',a:'arm',u:EACH,h:'Set the bench to a slope and lie on it face down, arms hanging. Pull the dumbbells up to your ribs, squeeze your shoulder blades, then lower. The bench holds your back up.'},
 lat:{n:'Lat pull-down',w:'Long bar on the Smith machine cable',a:'back arm neck',alt:['blade'],u:STACK,h:'Sit facing the machine and hold the bar a bit wider than your shoulders. Pull it down to the top of your chest, never behind your neck. Let it up slowly. Do not swing your back.'},
-row1:{n:'One-arm dumbbell row',w:'Bench and 1 dumbbell',a:'back arm',alt:['tummy'],u:'kg',h:'Put one hand and one knee on the bench, with your back flat. Pull the dumbbell up to your hip, then lower it. Do not twist. Do both sides to finish a set.'},
+row1:{n:'One-arm dumbbell row',w:'Bench and 1 dumbbell',a:'back arm',alt:['bum'],u:'kg',h:'Put one hand and one knee on the bench, with your back flat. Pull the dumbbell up to your hip, then lower it. Do not twist. Do both sides to finish a set.'},
 curlm:{n:'Biceps curl machine',w:'Hi Power L130 machine',a:'arm',u:STACK,h:'Set the seat so your upper arms lie flat on the pad. Curl the handles up, then lower slowly. Stop just before your arms are fully straight.'},
 bridge:{n:'Bridge',w:'Mat on the floor',f:'brid',a:'knee',alt:['bum'],h:'Lie on your back with your knees bent. Lift your hips, squeeze your bum for two seconds, then lower slowly.'},
 incl:{n:'Smith machine sloped press',w:'Smith machine with a sloped bench',a:'arm',u:'kg of plates',h:'Set the safety stops just above your chest first. Sit back on the sloped bench and turn the bar to unhook it. Lower it to your upper chest, then push up. Hook it back when you are done.'},
 dead:{n:'Light dumbbell deadlift',w:'2 light dumbbells',a:'back hip',alt:['bridge'],u:EACH,h:'Stand with soft knees and the dumbbells at your thighs. Push your bum back and slide them down to just below your knees, back flat. Stand up again. Keep this one light.'},
-press:{n:'Seated shoulder press',w:'Bench with its back up, and 2 dumbbells',a:'back arm neck',alt:['fly'],u:EACH,h:'Sit with your back against the bench. Start with the dumbbells at your shoulders, push them up, then lower slowly. Do not arch your back.'},
+press:{n:'Seated shoulder press',w:'Bench with its back up, and 2 dumbbells',a:'back arm neck',alt:['row'],u:EACH,h:'Sit with your back against the bench. Start with the dumbbells at your shoulders, push them up, then lower slowly. Do not arch your back.'},
 split:{n:'Split squat',w:'Hold the wall bars',a:'knee hip',alt:['bridge'],u:'kg',h:'Stand with one foot in front and one behind, holding the wall bars. Drop your back knee toward the floor, then push up. Do both legs to finish a set. No weight at first.'},
+dips:{n:'Dips on the tower',w:'Dip handles on the tall frame',a:'arm neck',h:'Hold the handles with straight arms and lean slightly forward. Lower until your elbows are bent about 90 degrees, then push up. Do not drop lower than that. Too hard? Do push ups instead.'},
+pullup:{n:'Pull-ups',w:'Bar on top of the tall frame',a:'back arm neck',alt:['blade'],h:'Hang from the bar with your hands a bit wider than your shoulders. Pull your chest up toward the bar, then lower slowly. Do as many as you can with good form, even if it is only 3.'},
+lunge:{n:'Reverse lunge',w:'2 dumbbells',a:'knee hip',alt:['bridge'],u:EACH,h:'Hold the dumbbells at your sides. Step one foot back and drop that knee toward the floor, then push back up to standing. Swap legs. Do 10 on each leg for one set. If the sea is rough, hold the wall bars and leave the weights.'},
+dfly:{n:'Dumbbell chest fly',w:'Flat bench and 2 light dumbbells',a:'arm',u:EACH,h:'Lie on the bench with the dumbbells above your chest, palms facing each other. Open your arms wide with your elbows slightly bent, until you feel a light stretch, then bring them together. Go lighter than for the chest press.'},
+rfly:{n:'Rear shoulder raise',w:'Sloped bench and 2 light dumbbells',a:'arm neck',u:EACH,h:'Lie face down on the sloped bench with your arms hanging. Lift the dumbbells out to the sides, like wings, squeeze your shoulder blades, then lower slowly. Use light weights.'},
+ezcurl:{n:'Curved bar curl',w:'Curved (EZ) bar',a:'arm',u:'kg of plates',h:'Stand tall and hold the curved bar with your palms up. Keep your elbows at your sides and curl the bar to your chest, then lower slowly. Do not lean back or swing.'},
+sider:{n:'Side raises',w:'2 light dumbbells',a:'arm neck',u:EACH,h:'Stand tall with the dumbbells at your sides. Lift your arms out to the sides up to shoulder height, then lower slowly. Do not swing or shrug.'},
+hold:{n:'Plank',w:'Mat on the floor',f:'plank',a:'back arm',alt:['tummy'],h:'Rest on your forearms and toes with your body in a straight line. Pull your belly in and keep breathing. Hold for 45 to 60 seconds. That is one set.'},
 kneer:{n:'Knee raises on the tower',w:'Tall frame with the arm pads',a:'back arm hip',alt:['tummy'],h:'Rest your forearms on the pads with your back against the backrest. Lift your knees to hip height, then lower slowly without swinging.'},
 /* only used as gentler swaps */
 sit:{n:'Sit and stand',w:'Bench, no weight',a:'knee hip',h:'Stand in front of the bench with your arms forward. Sit down slowly, then stand up without using your hands.'},
 tummy:{n:'Tummy tighten',w:'Mat on the floor',a:''},bum:{n:'Bottom squeezes',w:'Mat on the floor',a:''},blade:{n:'Shoulder blade squeeze',w:'Mat on the floor',a:'arm'},thigh:{n:'Thigh squeezes',w:'Mat on the floor',a:''},ankle:{n:'Ankle pumps',w:'Mat on the floor',a:''}};
 for(const g of GENTLE)if(LIFT[g.f])LIFT[g.f].h=g.h;
-const LIFTDAYS=[['Chest and legs',['chest','squat','fly','tri','calf']],['Back and arms',['row','lat','row1','curlm','bridge']],['Full body',['incl','lat','dead','split','press','kneer']]];
+const LIFTDAYS=[['Chest and legs',['chest','squat','dips','lunge','dfly','tri','calf']],['Back and arms',['pullup','row','lat','row1','rfly','curlm','ezcurl','bridge']],['Full body',['incl','dead','lat','split','press','sider','kneer','hold']]];
+/* the big lifts get 4 sets, the others 3; a gentle swap gets 2 */
+const BIG=['chest','squat','row','lat','incl','dead'];
 const SPARE=['bridge','tummy','bum','sit','calf','thigh','ankle'];
 /* swap the lifts that strain a sore area for gentler ones; leave a lift out only if nothing is left */
 function gymList(ids){
@@ -974,7 +1020,7 @@ tread:{n:'Treadmill',a:''},
 cross:{n:'Cross-trainer',a:'arm',t:'Go easy for 5 minutes. Then 2 minutes steady and 1 minute harder, 7 times. Finish with 4 easy minutes.',g:'25 minutes at an easy pace, standing tall. Stop if it hurts.'},
 bike:{n:'Spin bike',a:'hip',t:'Set the saddle level with your hip. Go easy for 5 minutes, then 2 minutes steady and 1 minute harder, 7 times. Finish with 4 easy minutes.',g:'Set the saddle level with your hip and sit up tall. 20 to 25 minutes at an easy pace. Stop if it hurts.'},
 rower:{n:'Rowing machine',a:'back arm knee hip',t:'Row gently for 5 minutes. Then 4 minutes steady and 1 minute rest, 4 times. Finish with 5 gentle minutes. Push with your legs first, then pull, and keep your back straight.'}};
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set=(k,v)=>{later();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let plan=get('pilates15plan',FIRST),ticks=get('pilates15ticks',{}),kg=get('pilates15kg',{}),gym=get('pilates15gym',{}),cardio=get('pilates15cardio','tread');
 if(!Array.isArray(plan)||plan.length!==7||plan.some(x=>!TYPES[x]))plan=[...FIRST];
 const two=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
@@ -990,10 +1036,11 @@ const hurts=a=>a.split(' ').some(x=>sore.includes(x));
 function taskHtml(t,i,k,future){
   const on=isDone(k,t),legs=['back','hip','knee'].some(x=>sore.includes(x));let h='',txt='',go='',list='';
   if(t==='weights'){
-    const {nm,list:ls,sets}=gymDay(i),n=(gym[k]||{}).n||{};
+    const {nm,list:ls}=gymDay(i),n=(gym[k]||{}).n||{};
     h='Weights: '+nm.toLowerCase();
-    txt=(sore.length?`Easy version: ${sets} sets of 12, with about half your usual weight. Rest 1 minute between sets.`:`Warm up on the bike for 5 minutes. Then do ${sets} sets of 10 to 12 of each. Pick a weight where the last 2 are hard but still tidy. When 12 feels easy on every set, go up one size.`)+' Breathe out as you lift, and never hold your breath. Check that your bench stands firm first; one has a taped-up leg.';
-    list='<ul>'+ls.map(({x,was})=>{const l=LIFT[x],id=k+x;
+    const swaps=ls.filter(l=>l.was).length,mins=Math.round((8+ls.reduce((s,l)=>s+l.sets*(BIG.includes(l.x)?2.1:1.7),0))/5)*5;
+    txt=`About ${mins} minutes. Warm up on the bike for 5 minutes. Do 8 to 12 of each exercise per set. Pick a weight where the last 2 are hard but still tidy. When 12 feels easy on every set, go up one size.`+(swaps?` ${swaps===1?'One lift is':swaps+' lifts are'} swapped for a gentle move because of your sore area. Go light on those. Do the others as normal, but stop any that hurt.`:'')+(ls.length>5?' Short on time? Do the first 5.':'')+' Breathe out as you lift, and never hold your breath. Check that your bench stands firm first; one has a taped-up leg.';
+    list='<ul>'+ls.map(({x,was,sets})=>{const l=LIFT[x],id=k+x;
       return `<li><details data-l="${id}"${openLift.has(id)?' open':''}><summary>${l.n}<small>${l.w}${was?' · gentle swap for '+LIFT[was].n.toLowerCase():''} · <i>How to</i></small></summary><div class="fb" data-f="${l.f||x}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(l.f||x)}</svg><canvas class="p3" hidden role="img" aria-label="3D figure doing the move. Slide sideways to turn him."></canvas></div><p>${l.h}</p></details><div class="setrow">${future?`<span>${sets} sets</span>`:Array.from({length:sets},(_,j)=>`<button data-set="${j+1}" data-x="${x}" aria-pressed="${(n[x]||0)>j}" aria-label="${l.n}, set ${j+1}">${j+1}</button>`).join('')}${l.u?`<label><input type="number" inputmode="decimal" min="0" step="0.5" data-kg="${x}" value="${esc(kg[x]??'')}" aria-label="Weight for ${l.n}, ${l.u}">${l.u}</label>`:''}</div></li>`}).join('')+'</ul>';
     if(!future)list+='<p>Tap a number after each set. The rest timer starts by itself.</p>';
   }else if(t==='run'){
@@ -1006,21 +1053,21 @@ function taskHtml(t,i,k,future){
   else{h='Stretch: 5 minutes';txt=sore.length?'Five gentle, easy moves to loosen up.':'Five easy stretches to finish off.';go='<button class="start" data-go="S">Start stretch</button>'}
   return `<div class="task"><h3>${h}</h3><p>${txt}</p>${list}<div class="acts">${future?'':go+`<button data-tick="${t}" aria-pressed="${on}">${on?'Done ✓':'Mark as done'}</button>`}</div></div>`;
 }
-function gymDay(i){const n=plan.slice(0,i).filter(x=>TYPES[x][1].includes('weights')).length%3,[nm,ids]=LIFTDAYS[n];return{nm,list:gymList(ids),sets:sore.length?2:3}}
+function gymDay(i){const n=plan.slice(0,i).filter(x=>TYPES[x][1].includes('weights')).length%3,[nm,ids]=LIFTDAYS[n];return{nm,list:gymList(ids).map(l=>({...l,sets:l.was?2:BIG.includes(l.x)?4:3}))}}
 /* a weights session goes in the log as one entry, timed from the first set you tap */
 function logGym(k,i){
   const g=gym[k];if(!g||!g.at||g.id||k!==keyOf(new Date()))return;
   const now=Date.now(),t=Math.min(7200,Math.round((now-g.at)/1000)),d=gymDay(i);if(t<60)return;
-  const n=d.list.reduce((a,l)=>a+Math.min(d.sets,g.n[l.x]||0),0);
+  const n=d.list.reduce((a,l)=>a+Math.min(l.sets,g.n[l.x]||0),0);
   g.id='g'+now+Math.random().toString(36).slice(2,6);set('pilates15gym',gym);opened.add(g.id);
-  put({id:g.id,w:'G',nm:d.nm.toLowerCase(),g:sore.length>0,at:g.at,t,n,of:d.list.length*d.sets,strava:false});
+  put({id:g.id,w:'G',nm:d.nm.toLowerCase(),g:sore.length>0,at:g.at,t,n,of:d.list.reduce((s,l)=>s+l.sets,0),strava:false});
 }
 function tapSet(k,i,x,j){
   const g=gym[k]=gym[k]||{n:{}},up=(g.n[x]||0)<j;g.n[x]=up?j:j-1;if(up&&!g.at)g.at=Date.now();
   set('pilates15gym',gym);
-  const d=gymDay(i),full=d.list.every(l=>(g.n[l.x]||0)>=d.sets);
+  const d=gymDay(i),full=d.list.every(l=>(g.n[l.x]||0)>=l.sets);
   if(up&&full){stopRest();ticks[k]={...ticks[k],weights:true};set('pilates15ticks',ticks);logGym(k,i);beep(990,.6);speak('Well done. Weights finished.',true)}
-  else if(up)startRest(sore.length?60:90);else stopRest();
+  else if(up)startRest(BIG.includes(x)?90:60);else stopRest();
   renderWeek();
 }
 let restEnd=0,restTm=0;
@@ -1165,7 +1212,7 @@ $('reset').addEventListener('click',()=>{pause();cut();toStart(S.w);draw()});
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.w===S.w&&S.phase!=='done')return;pause();cut();toStart(b.dataset.w);draw()});
 $('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a,old=X[Math.min(S.i,X.length-1)].f;
   sore=sore.includes(a)?sore.filter(x=>x!==a):[...sore,a];
-  try{localStorage.setItem('pilates15sore',JSON.stringify(sore))}catch(x){}
+  set('pilates15sore',sore);
   if(S.phase==='work'&&S.run)S.left=Math.max(0,Math.ceil((endAt-Date.now())/1000));
   const was=S.phase==='work'?X[S.i].t-S.left:0;X=build(S.w);
   /* mid-workout: keep your place, and restart only if the current move was swapped */
@@ -1198,7 +1245,156 @@ function animFrame(){
   if(!$('vWork').hidden)show($('figBox'),k,t);
   if(!$('vWeek').hidden)document.querySelectorAll('.task li details[open] .fb').forEach(e=>show(e,e.dataset.f,performance.now()/1000));
 }
-toStart(nextW());renderLog();draw();showTab('vWeek');requestAnimationFrame(anim);
+/* ---- backup and restore: one small file with the log, weights, ticks and week plan ---- */
+const BK='pilates15bk',PRE='pilates15',bkAt=()=>+get(BK,{}).at||0;
+const notSaved=()=>Object.values(L).filter(s=>s&&s.t>0&&!s.del&&s.u>bkAt()).length;
+function renderBk(){
+  const n=notSaved(),at=bkAt(),days=at?Math.floor((Date.now()-at)/864e5):0,d=at?new Date(at).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}):'';
+  const w=n+(n===1?' workout is':' workouts are');
+  $('bkWhen').textContent=cloud.on?'An extra copy, if you want one. '+(at?'Last backup: '+d+'.':''):(at?'Last backup: '+d+'. ':'No backup made yet. ')+(n?w+' not backed up.':at?'Everything in your log is backed up.':'');
+  $('nudge').hidden=!!cloud.on||!(n>=3||n&&at&&days>=7);$('nudge').textContent=w+' not backed up yet. Tap to back up.';
+}
+function backupText(){
+  const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(PRE)&&k!==BK&&!k.startsWith('pilates15c-'))try{data[k]=JSON.parse(localStorage.getItem(k))}catch(e){}}
+  return JSON.stringify({app:'DM workouts',version:1,made:new Date().toISOString(),data});
+}
+async function backUp(){
+  const t0=Date.now(),name='DM workouts backup '+keyOf(new Date())+'.txt',f=new File([backupText()],name,{type:'text/plain'});let how='';
+  const done=m=>{set(BK,{at:t0});renderBk();$('bkMsg').textContent=m};
+  if(navigator.canShare?.({files:[f]})){
+    try{await navigator.share({files:[f],title:name});done('Backup sent to the app you chose. If you picked Drive, check that the file is there.');return}
+    catch(e){if(e.name==='AbortError'){$('bkMsg').textContent='Backup cancelled. Nothing was saved.';return}}
+  }
+  const u=URL.createObjectURL(f),l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);
+  done('Backup saved in your Downloads. Copy it to Google Drive to keep it safe if you lose this phone.');
+}
+const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{},num=x=>Number.isFinite(+x)?+x:0,isDay=k=>/^\d{4}-\d\d-\d\d$/.test(k);
+/* accept only a well-formed log entry, from a file or from online */
+function cleanLog(id,s){
+  if(!s||s.id!==id||!/^[\w-]{1,40}$/.test(id)||!['A','B','S','G'].includes(s.w)||!(num(s.t)>0)||!(num(s.at)>0))return null;
+  const c={id,w:s.w,g:!!s.g,at:num(s.at),t:num(s.t),n:num(s.n),strava:!!s.strava,u:num(s.u)};if(s.w==='G'){c.nm=String(s.nm||'gym').slice(0,40);c.of=num(s.of)}if(s.del)c.del=true;return c;
+}
+/* restoring adds to what is here and never removes a workout; the newest copy of each one wins */
+function restore(text){
+  let b;try{b=JSON.parse(text)}catch(e){}
+  const D=b&&b.app==='DM workouts'&&b.data;if(!D||typeof D!=='object')throw Error('That file is not a DM workouts backup.');
+  let n=0;
+  for(const[id,s]of Object.entries(obj(D[LK]))){
+    const c=cleanLog(id,s);if(!c)continue;
+    if(!L[id]||c.u>num(L[id].u)){if(!c.del&&!(L[id]&&!L[id].del))n++;L[id]=c}
+  }
+  keep();
+  const T=obj(D.pilates15ticks);for(const k in T)if(isDay(k))ticks[k]={...obj(T[k]),...ticks[k]};set('pilates15ticks',ticks);
+  const Y=obj(D.pilates15gym);for(const k in Y)if(isDay(k)&&!gym[k]&&obj(Y[k]).n)gym[k]=Y[k];set('pilates15gym',gym);
+  const W=obj(D.pilates15kg);for(const k in W)if(LIFT[k]&&(kg[k]==null||kg[k]==='')&&Number.isFinite(parseFloat(W[k])))kg[k]=W[k];set('pilates15kg',kg);
+  for(const k of[PRE,'pilates15plan','pilates15sore','pilates15cardio'])if(localStorage.getItem(k)===null&&D[k]!=null)set(k,D[k]);
+  return n;
+}
+/* ---- online saving: the same Supabase sign-in as My invoices and the DB Board Designer ----
+   Each device keeps its own full copy and works without internet. When online, three copies are compared (this device, online,
+   and what both agreed on last time), so whatever changed on either side is kept. */
+const CK='pilates15c-';
+const mineNow=()=>({log:L,ticks,kg,gym,plan:localStorage.getItem('pilates15plan')===null?undefined:plan,sore:localStorage.getItem('pilates15sore')===null?undefined:sore,cardio:localStorage.getItem('pilates15cardio')===null?undefined:cardio});
+const J=x=>JSON.stringify(x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
+const pickOne=(me,base,net)=>J(me)===J(base)?net:me; /* changed here since last time? then this device wins */
+function merge3(me,base,net){
+  me=obj(me);base=obj(base);net=obj(net);const out={log:{}};
+  for(const id of new Set([...Object.keys(obj(me.log)),...Object.keys(obj(net.log))])){const x=obj(me.log)[id],y=cleanLog(id,obj(net.log)[id]);out.log[id]=!x||y&&y.u>num(x.u)?y:x;if(!out.log[id])delete out.log[id]}
+  const flat=(k,f)=>{const m=obj(me[k]),b=obj(base[k]),n=obj(net[k]),o=out[k]={};for(const x of new Set([...Object.keys(m),...Object.keys(n)])){const v=f(m[x],b[x],n[x],x);if(v!==undefined)o[x]=v}};
+  flat('ticks',(m,b,n,x)=>{if(!isDay(x))return;const o={};for(const t of new Set([...Object.keys(obj(m)),...Object.keys(obj(n))])){const v=pickOne(obj(m)[t],obj(b)[t],obj(n)[t]);if(v!==undefined)o[t]=!!v}return o});
+  flat('kg',(m,b,n,x)=>{const v=pickOne(m,b,n);return LIFT[x]&&(v===''||Number.isFinite(parseFloat(v)))?v:undefined});
+  flat('gym',(m,b,n,x)=>{const v=pickOne(m,b,n);return isDay(x)&&v&&typeof v==='object'&&obj(v.n)===v.n?v:undefined});
+  const pl=pickOne(me.plan,base.plan,net.plan),so=pickOne(me.sore,base.sore,net.sore),ca=pickOne(me.cardio,base.cardio,net.cardio);
+  if(Array.isArray(pl)&&pl.length===7&&pl.every(x=>typeof x==='string'&&Object.hasOwn(TYPES,x)))out.plan=pl;
+  if(Array.isArray(so))out.sore=so.filter(x=>['back','neck','arm','hip','knee'].includes(x));if(typeof ca==='string'&&Object.hasOwn(CARDIO,ca))out.cardio=ca;return out;
+}
+const cloud={on:get(CK+'on',null),sb:null,mail:'',busy:false,again:false,tm:0,state:'',quiet:false};
+later=()=>{if(cloud.on&&!cloud.quiet){clearTimeout(cloud.tm);cloud.tm=setTimeout(syncUp,1500)}};
+const addScript=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no(Error('offline'))};document.head.append(s)});
+async function getSb(){
+  if(cloud.sb)return cloud.sb;
+  if(!window.DBB_CONFIG)await addScript('../db-board/config.js');
+  if(!window.supabase)await addScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
+  const c=window.DBB_CONFIG;return cloud.sb=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+}
+const who=async()=>(await (await getSb()).auth.getSession()).data?.session?.user||null;
+const noNet=e=>!navigator.onLine||/fetch|network|load failed|timeout|offline/i.test(e?.message||'');
+function apply(m){
+  cloud.quiet=true;const auto=S.w===nextW();
+  try{
+    L=m.log;ticks=m.ticks;kg=m.kg;gym=m.gym;keep();set('pilates15ticks',ticks);set('pilates15kg',kg);set('pilates15gym',gym);
+    if(m.plan){plan=[...m.plan];set('pilates15plan',plan)}if(m.cardio){cardio=m.cardio;set('pilates15cardio',cardio)}
+    if(m.sore&&J(m.sore)!==J(sore)){sore=m.sore;set('pilates15sore',sore)}
+    if(S.phase==='idle'){toStart(auto?nextW():S.w);draw()}renderLog();if(!$('vWeek').hidden)renderWeek();
+  }finally{cloud.quiet=false}
+}
+async function syncUp(){
+  if(!cloud.on)return;if(cloud.busy){cloud.again=true;return}
+  /* never redraw under someone's fingers */
+  if(document.activeElement?.matches?.('#plan input,#plan select')){later();return}
+  cloud.busy=true;say('Saving online…');
+  try{
+    const u=await who();if(!u||u.id!==cloud.on){say(u?'A different account is signed in, so online saving is paused. Turn it off, then on again.':'Please sign in again to keep saving online.');$('clForm').hidden=!!u;return}
+    cloud.mail=u.email||'';const t=(await getSb()).from('workout_data'),{data,error}=await t.select('data').eq('user_id',u.id).maybeSingle();if(error)throw error;
+    const me=JSON.parse(JSON.stringify(mineNow())),net=data?.data,m=merge3(me,get(CK+'base',{}),net);
+    if(J2(m)!==J2(net)){const{error:e}=await (await getSb()).from('workout_data').upsert({user_id:u.id,data:m,updated_at:new Date().toISOString()});if(e)throw e}
+    if(J2(JSON.parse(JSON.stringify(mineNow())))!==J2(me)){cloud.again=true;return} /* something was tapped meanwhile: go round again */
+    if(J2(m)!==J2(me))apply(m);
+    localStorage.setItem(CK+'base',JSON.stringify({...m,log:{}}));cloud.ok=Date.now();say('Saved online'+(cloud.mail?' as '+cloud.mail:'')+' at '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'. Turn it on with the same account on your other devices.');
+  }catch(e){console.warn(e);say(/workout_data|PGRST205|42P01/.test((e.code||'')+(e.message||''))?'One setup step is left: run workouts.sql in Supabase. Until then your data is only on this device.':noNet(e)?'No internet right now. Your data is safe on this device and will be sent when you are back online.':'Online saving did not work just now. Your data is safe on this device, and it will try again.')}
+  finally{cloud.busy=false;if(cloud.again){cloud.again=false;later()}}
+}
+const J2=x=>{const s=o=>o&&typeof o==='object'?Array.isArray(o)?o.map(s):Object.keys(o).sort().reduce((r,k)=>(r[k]=s(o[k]),r),{}):o;return JSON.stringify(s(x))};
+function say(t){cloud.state=t;renderCloud()}
+function renderCloud(){
+  $('saved').textContent=cloud.on?cloud.state||'Online saving is on.':'Your log is saved only in this browser on this device. Turn on online saving to keep it safe and use it on your other devices.';
+  $('clOn').hidden=!!cloud.on||!!cloud.asking;$('clOff').hidden=!cloud.on;$('clOther').hidden=!cloud.asking;renderBk();
+}
+function turnOn(u){
+  /* another person's account on this device: put the first person's data aside, so the two never mix */
+  const old=get(CK+'owner',null);
+  if(old&&old!==u.id){
+    try{const pack={};for(const k of Object.keys(localStorage))if(k.startsWith(PRE)&&!k.startsWith(CK)&&k!==PRE)pack[k]=localStorage.getItem(k);localStorage.setItem(CK+'aside-'+old,JSON.stringify(pack));
+      const back=get(CK+'aside-'+u.id,{});Object.keys(pack).forEach(k=>localStorage.removeItem(k));for(const k in back)localStorage.setItem(k,back[k]);localStorage.removeItem(CK+'aside-'+u.id);localStorage.removeItem(CK+'base')}
+    catch(e){$('clMsg').textContent='This device is full, so the account could not be changed.';return}
+    localStorage.setItem(CK+'owner',JSON.stringify(u.id));localStorage.setItem(CK+'on',JSON.stringify(u.id));location.reload();return;
+  }
+  localStorage.setItem(CK+'owner',JSON.stringify(u.id));localStorage.setItem(CK+'on',JSON.stringify(u.id));cloud.on=u.id;cloud.asking=null;$('clForm').hidden=true;$('clMsg').textContent='';protect();renderCloud();syncUp();
+}
+$('clOn').addEventListener('click',async()=>{
+  $('clMsg').textContent='One moment…';
+  try{const u=await who();if(u){cloud.asking=u;$('clMsg').textContent='';$('clOther').textContent='Use another account';$('clMsg').innerHTML='Save to '+esc(u.email||'your account')+'? <button id="clYes" type="button">Yes, turn it on</button>';renderCloud()}
+    else{$('clForm').hidden=false;$('clMsg').textContent='Use the same email and password as My invoices or the DB Board Designer, or create an account.';$('clMail').focus()}}
+  catch(e){$('clMsg').textContent=noNet(e)?'You need internet to turn this on.':'That did not work. Please try again.'}
+});
+$('clMsg').addEventListener('click',e=>{if(e.target.id==='clYes'&&cloud.asking)turnOn(cloud.asking)});
+$('clOther').addEventListener('click',()=>{cloud.asking=null;$('clForm').hidden=false;$('clMsg').textContent='This also changes who is signed in to My invoices and the DB Board Designer in this browser.';renderCloud()});
+$('clOff').addEventListener('click',()=>{localStorage.removeItem(CK+'on');cloud.on=null;clearTimeout(cloud.tm);$('clForm').hidden=true;$('clMsg').textContent='Online saving is off. What was saved online stays there.';renderCloud()});
+$('clForm').addEventListener('submit',async e=>{
+  e.preventDefault();const make=e.submitter?.id==='clNew',email=$('clMail').value.trim(),password=$('clPass').value,m=t=>{$('clMsg').textContent=t};
+  if(make&&password.length<8)return m('Choose a password of at least 8 characters.');
+  const bs=$('clForm').querySelectorAll('button');bs.forEach(b=>b.disabled=true);m('One moment…');
+  try{const sb=await getSb(),{data,error}=make?await sb.auth.signUp({email,password,options:{emailRedirectTo:location.href.split('#')[0]}}):await sb.auth.signInWithPassword({email,password});
+    if(error)m(/invalid/i.test(error.message)?'Wrong email or password.':/confirm/i.test(error.message)?'Click the link in the email you were sent first, then sign in.':/registered|exists/i.test(error.message)?'That email already has an account. Tap Sign in instead.':noNet(error)?'No internet connection. Try again.':error.message);
+    else if(data.session){$('clPass').value='';m('');if(cloud.on&&cloud.on!==data.session.user.id)cloud.on=null;turnOn(data.session.user)}
+    else m('Check your email and tap the link in it, then come back and sign in here.')}
+  catch(x){m(noNet(x)?'No internet connection. Try again.':'That did not work. Please try again.')}
+  bs.forEach(b=>b.disabled=false);
+});
+addEventListener('online',()=>syncUp());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(cloud.ok||0)>2e4)syncUp()});
+setInterval(()=>{if(document.visibilityState==='visible')syncUp()},120000);
+$('bkSave').addEventListener('click',backUp);
+$('nudge').addEventListener('click',()=>{showTab('log');$('bk').scrollIntoView({block:'center'})});
+$('bkLoad').addEventListener('click',()=>$('bkFile').click());
+$('bkFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{if(f.size>5e6)throw Error('That file is too big to be a DM workouts backup.');const n=restore(await f.text());
+    try{sessionStorage.setItem(PRE+'msg','Backup restored. '+(n===1?'1 workout was':n+' workouts were')+' added.')}catch(x){}location.reload()}
+  catch(x){$('bkMsg').textContent=x.message||'That file could not be read.'}
+});
+toStart(nextW());renderLog();draw();showTab('vWeek');renderCloud();if(sessions().length)protect();syncUp();
+try{const m=sessionStorage.getItem(PRE+'msg');if(m){sessionStorage.removeItem(PRE+'msg');showTab('log');$('bkMsg').textContent=m;$('bk').scrollIntoView({block:'center'})}}catch(e){}
+requestAnimationFrame(anim);
 three.load(e=>{if(e){console.warn('3D is not available here',e);return}makePics([...new Set([...WA,...WB,...GENTLE,REST].map(x=>x.f))])});
 
 /* Keep a copy of the app on the phone so it opens without internet */
