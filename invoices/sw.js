@@ -1,5 +1,5 @@
 // Keeps a copy of the invoice app on the phone so it opens without internet.
-const CACHE = 'invoices-v3';
+const CACHE = 'invoices-v4';
 const FILES = ['./', 'index.html', 'cloud.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.jpg'];
 const SHARED = ['../db-board/config.js', 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js'];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap';
