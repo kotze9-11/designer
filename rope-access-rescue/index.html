@@ -525,10 +525,46 @@ const SCN=[
    "The boat crew takes the casualty's weight, then disconnects them. Never lower a casualty into the water while they are attached to the ropes, because they could drown.",
    "The boat moves away from the chains, risers and bow, then takes the casualty to the medic."],
   equip:()=>["Releasable lowering device rigged on the working rope anchor","Back-up rope"+L()+" with tending device, long enough to reach the boat","Tag line","Life jacket for every technician, compatible with the harness","Radio contact with the boat"],
-  cont:()=>["Sea too rough, or the boat can't stay clear of the chains and risers: haul the casualty back up to the turntable deck.","Casualty ends up in the water: the boat recovers them immediately and takes their weight off the ropes."]}
+  cont:()=>["Sea too rough, or the boat can't stay clear of the chains and risers: haul the casualty back up to the turntable deck.","Casualty ends up in the water: the boat recovers them immediately and takes their weight off the ropes."]},
+ {id:"chHaul",g:"tur",get name(){return chUp()?"Anchor chains: haul casualty up through the chain opening":"Anchor chains: lower casualty to the rescue boat"},get short(){return chUp()?"Chains: haul up":"Chains: lower to boat"},get lvl(){return chUp()?2:1},get ref(){return (chUp()?"TACS 6.5.3":"TACS 6.5.2")+"; ICOP 2.11.6.8"},view:"chain",
+  get blurb(){return "For rope work on the anchor chains, with the ropes rigged from inside the turret down through the opening the chain goes through. "+(chUp()?"The team hauls the casualty back up beside the chain. Only use this if you have proved on site that a person in a harness fits.":"The casualty can't be assumed to fit back up beside the chain, so the team inside the turret lowers them to the rescue boat.")+" Use it when nothing holds the casualty to the chain."},
+  steps:()=>chUp()?[CH_FIXED,CH_ROPES,CH_FIT,
+   "Take the casualty's weight on the haul line (e.g. a 3:1 with progress capture), with a separate back-up. If anything still holds them to the chain, stop and use the setup with a rescuer.",
+   "Haul in short, controlled strokes, setting the progress capture each time. One person gives the commands. Stop at once if anything snags.",
+   "Stop just below the opening. Bring the casualty upright, arms in, clear of the chain, then guide them through slowly. Watch for the chain moving.",CH_OUT]:
+   [CH_FIXED,CH_ROPES,
+   "At the start of the job, rig the working rope through a releasable lowering device inside the turret, with the back-up rope ready to lower too. Both must be long enough to reach the boat.",
+   CH_BOAT,
+   "Check nothing holds the casualty to the chain. If something does, stop and use the setup with a rescuer.",
+   "Lower the casualty slowly while a second person lowers the back-up rope at the same speed. The team inside can't see much, so one person with a clear view gives the commands by radio.",
+   "Use a tag line to keep the casualty clear of the chains and risers.",CH_LAND],
+  equip:()=>(chUp()?["Haul rope"+L(),"Pulleys with progress capture","Stretcher for the route out of the turret"]:["Releasable lowering device rigged on the working rope anchor","Back-up rope"+L()+" with a lowering device, long enough to reach the boat"]).concat(CH_KIT()),
+  cont:()=>CH_CONT()},
+ {id:"chPick",g:"tur",get name(){return "Anchor chains: rescuer frees the casualty, then "+(chUp()?"haul up":"down to the boat")},get short(){return "Chains: rescuer + "+(chUp()?"haul up":"boat")},lvl:2,get ref(){return "TACS 6.8.2 and 6.8.4"+(chUp()?"; 6.5.3":"")+"; ICOP 2.11.6.8"},view:"chain",
+  get blurb(){return "For a casualty held to the anchor chain by a deviation or lanyard, or who can't help themselves. The chains slope outwards, so letting go too fast would swing the casualty into the chains or risers. A rescuer on separate ropes frees them under control, then "+(chUp()?"the team hauls them up beside the chain. Only use this if you have proved on site that a person in a harness fits.":"takes them down to the rescue boat.")},
+  steps:()=>[CH_FIXED,CH_ROPES].concat(chUp()?[CH_FIT]:[CH_BOAT],
+   ["Rig separate rescue ropes (working and back-up). Use the opening of the next chain if it's close enough, so they stay apart from the casualty's ropes.",
+   "The rescuer gets onto the rescue ropes the same way the team got to the work, then moves to the casualty, keeping control of their own swing."],
+   chUp()?["Connect the haul line and its back-up to the casualty. The team inside the turret takes the casualty's weight."]:[ATTACH,"Move the casualty's weight onto the rescuer's descender and remove the casualty's own device. Do not cut any rope."],
+   ["Fit a lanyard or let-out line to control the swing. Only then release the deviation and anything else holding the casualty to the chain, one at a time.",
+   "Swing back slowly until the ropes hang straight, clear of the chains and risers."],
+   chUp()?["The team hauls in short, controlled strokes, setting the progress capture each time. The rescuer guides from the side, never under the load.","Stop just below the opening. Bring the casualty upright, arms in, clear of the chain, then guide them through slowly. Watch for the chain moving.",CH_OUT]:
+    ["Add extra friction for the two-person load and descend slowly together, keeping clear of the chains and risers.",CH_LAND]),
+  equip:()=>["Rescue rope pair"+L()+(chUp()?"":", long enough to reach the boat"),"Descender with auto-lock and anti-panic function, plus back-up device","Short rescue lanyard / connector for the casualty","Extra karabiner for adding friction","Spare lanyard or let-out line for controlling the swing"].concat(chUp()?["Haul rope"+L(),"Pulleys with progress capture","Stretcher for the route out of the turret"]:[],CH_KIT()),
+  cont:()=>["Casualty can't be freed from the chain: lift them slightly to take the load off, then release. Send a second rescuer if needed."].concat(CH_CONT())}
 ];
+const chUp=()=>S.chainExit==="up";
+const CH_FIXED="Rig all anchors inside the turret on the part that stays still (turret structure or chaintable). The chains don't turn with the ship, so nothing may be rigged to the turntable or gantry.";
+const CH_ROPES="The ropes share the opening with the chain. Put a protector on each rope, keep them off the chain and its edges, and keep the working rope and back-up rope apart so one movement of the chain can't damage both. Someone inside the turret watches the ropes and the chain the whole time.";
+const CH_FIT="Before work starts, prove that a person in a harness fits up through the opening beside the chain, with room to spare when the chain moves. If there's any doubt, switch this plan to the rescue boat.";
+const CH_BOAT="The rescue boat (FRC) is the way out, so have it ready before work starts. Agree a pick-up spot with the coxswain, clear of the chains, risers and the bow as it pitches. If the boat can't launch or can't get in safely, the chain work stops.";
+const CH_LAND="The boat crew takes the casualty's weight, then disconnects them. Never lower a casualty into the water while they are attached to the ropes, because they could drown. The boat then moves clear of the chains and risers and takes them to the medic.";
+const CH_OUT="Land the casualty inside the turret, clear of the opening. Take them out by the agreed route, watching the gap between the fixed and turning parts.";
+const CH_KIT=()=>["Rope protectors for every rope at the chain opening (one per rope)","Wire slings or sling protectors for the turret steel","Tag line","Life jacket for every technician, compatible with the harness","Radios for the person watching below and the team inside the turret"];
+const CH_CONT=()=>["The chain moves onto a rope or a rope is damaged: stop, keep the casualty on the undamaged rope, and move them onto the separate rescue ropes.","Swell reaches the casualty: raise them clear of the water first, then sort out the rest of the rescue."].concat(chUp()?["Casualty won't fit or jams at the opening: lower them slightly and try once more. Never force it. Switch to lowering them to the rescue boat."]:["Boat can't get to the pick-up spot: hold the casualty clear of the water while the boat moves to another agreed spot. Have a second way out agreed before work starts."]);
+const chain=id=>id==="chHaul"||id==="chPick";
 const TUR_SAME="Keep all anchors for this rescue on the same part of the turret: all on the turning part or all on the fixed part, never across both.";
-const turUnder=id=>id==="turHaul"||id==="turBoat";
+const turUnder=id=>id==="turHaul"||id==="turBoat"||chain(id);
 const byId=id=>SCN.find(s=>s.id===id);
 const TANK_ROPES=[["lower","Pre-rigged lowering to the tank floor"],["descent","Descent rescue from separate ropes"],["own","Descent rescue on the casualty's own ropes"],["ascent","Rescue from ascent mode"],["dev","Descent rescue passing a side pull / deviation"]];
 function tankRopeSc(){return byId(TANK_ROPES.some(t=>t[0]===S.tankRope)?S.tankRope:"descent")}
@@ -539,7 +575,7 @@ function cseAncName(){return {tripod:"Tripod",davit:"Davit arm",beam:"Overhead b
 function blank(){
   return {ref:"",date:today(),client:"",site:"",task:"",height:20,env:"ground",anchors:"",hazards:"",
     team:[{name:"",level:"L3",role:"Supervisor"},{name:"",level:"L2",role:"Rescuer"},{name:"",level:"L1",role:"Technician"}],
-    loc:"edge",rigPos:40,anchorType:"ya",anchorRig:"y",tankRope:"descent",tankEvac:"stretcher",cseAnchor:"tripod",evacMethod:"stretcher",cseDepth:"",cseTrained:false,drawing:null,radio:"",signals:"",emerg:"",medic:"",hospital:"",kitLoc:"",boat:"",prepBy:"",apprBy:"",signoff:[{role:"Prepared by",name:""},{role:"Approved by (Level 3)",name:""}],notes:"",
+    loc:"edge",rigPos:40,anchorType:"ya",anchorRig:"y",tankRope:"descent",tankEvac:"stretcher",cseAnchor:"tripod",evacMethod:"stretcher",chainExit:"boat",cseDepth:"",cseTrained:false,drawing:null,radio:"",signals:"",emerg:"",medic:"",hospital:"",kitLoc:"",boat:"",prepBy:"",apprBy:"",signoff:[{role:"Prepared by",name:""},{role:"Approved by (Level 3)",name:""}],notes:"",
     cur:"lower",plans:{}};
 }
 function migrate(o){const n=Object.assign(blank(),o);if(!o.signoff){n.signoff=[{role:"Prepared by",name:o.prepBy||""},{role:"Approved by (Level 3)",name:o.apprBy||""}]}if(n.plans.ascent&&!n.plans.ascentMigrated){/* old ascent plan stays under same id */}if(!byId(n.cur))n.cur="lower";return n}
@@ -586,7 +622,7 @@ function defSteps(id){
     const un=turUnder(id);
     return ["Raise the alarm: stop all work and tell "+supName()+" and the control room by radio"+ch+(S.signals?(" (back-up signals: "+S.signals+")"):"")+". Ask the control room to hold the ship's heading if they can, and to warn you before it changes."+(un?" Call the rescue boat (FRC) or standby vessel"+(S.boat?(" ("+S.boat+")"):"")+".":""),
       "Talk to the casualty and assess them and the scene. Check for gas, hot or live pipework, moving parts, falling objects"+(S.hazards?(", "+S.hazards):"")+(un?", swell and the bow pitching":"")+". Don't make yourself a second casualty.",
-      (un?"Clear the turntable edge and keep boats out from under the work until they're called in. ":"Barrier off the turntable deck below the casualty. ")+"Nobody works below the rescue, and nobody stands across the gap between the turning and fixed parts.",
+      (chain(id)?"Clear the area round the chain opening inside the turret and keep boats out from under the work until they're called in. Make sure no chain tensioning or other work is going on in the turret. ":un?"Clear the turntable edge and keep boats out from under the work until they're called in. ":"Barrier off the turntable deck below the casualty. ")+"Nobody works below the rescue, and nobody stands across the gap between the turning and fixed parts.",
       start[3]].concat(byId(id).steps(),end);
   }
   return start.concat(byId(id).steps(),end);
@@ -684,6 +720,7 @@ function draw(id){
   else{add(`<rect x="0" y="${ground}" width="${W}" height="${H-ground-62}" fill="#e8e2d0"/>`);add(`<line x1="0" y1="${ground}" x2="${W}" y2="${ground}" stroke="${C.ink}" stroke-width="2.5"/>`);
     for(let x=6;x<W;x+=14) add(`<line x1="${x}" y1="${ground+2}" x2="${x-8}" y2="${ground+10}" stroke="#a69c86" stroke-width="1"/>`)}
   if(sc.view==="cse") return drawCse(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H);
+  if(sc.view==="chain") return drawChain(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H);
   if(sc.view==="tur") return drawTur(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H);
   if(sc.view==="ob") return drawOb(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H);
   // structure
@@ -1285,6 +1322,86 @@ function drawTur(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H){
   return {svg:out.join(""),keys};
 }
 
+/* ---------- anchor chains, rigged through the chain opening (cut-away) ---------- */
+function drawChain(id,sc,out,keys,legend,add,key,casLabel,rescLabel,W,H){
+  const fl=262,cb=288,sea=484,pick=id==="chPick",up=chUp(),h=+S.height||0,Y="#facc15",YD="#ca8a04",B="#b9825a",BD="#7c4a21",aT=S.anchorType==="tripod"?"sling":undefined;
+  const box=(x,y,w,hh,f,st)=>add(`<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${f}" stroke="${st}" stroke-width="1.2"/>`);
+  const cxAt=y=>278+72*(y-cb)/196;
+  add(`<rect x="0" y="0" width="${W}" height="${H-62}" fill="#fff"/><rect x="0" y="${sea}" width="${W}" height="${H-sea-62}" fill="#bfdbfe"/>`);
+  box(82,40,256,fl-40,"#f3f4f6",BD);
+  // chains below: far ones first, then the one being worked on, running up to its stopper
+  add(line([[104,fl-20],[104,cb],[36,sea+30]],"#6b7280",4.5,"7 3"));
+  [146,162].forEach(x=>add(`<line x1="${x}" y1="40" x2="${x}" y2="${sea+34}" stroke="#374151" stroke-width="7"/>`));
+  add(line([[274,fl-30],[276,cb],[cxAt(sea+30),sea+30]],"#374151",7,"8 3"));
+  for(let i=0;i<4;i++){let d=`M0 ${sea+6+i*13}`;for(let x=0;x<W;x+=24)d+=" q6 -5 12 0 t12 0";add(`<path d="${d}" stroke="#3b82f6" stroke-width="1.3" fill="none"/>`)}
+  // chaintable: solid except where chains go through
+  [[82,96],[112,214],[288,338]].forEach(o=>box(o[0],fl,o[1]-o[0],cb-fl,B,BD));
+  box(82,40,8,fl-40,B,BD);box(330,40,8,fl-40,B,BD);
+  [[96,16],[262,24]].forEach(c=>box(c[0],fl-34,c[1],16,"#64748b",C.ink));add(TB(292,fl-23,"Stopper",{s:9}));
+  box(90,72,240,9,B,BD);
+  box(14,70,62,44,Y,YD);box(344,70,48,44,Y,YD);add(T(45,96,"Turntable",{s:10,b:1,a:"middle"}));
+  add(T(4,fl+17,"Chaintable",{s:9,b:1}));add(line([[54,fl+14],[80,fl+14]],C.muted,.8));
+  add(T(180,58,"Inside the turret",{s:10,b:1,c:C.muted}));
+  add(TB(154,sea-6,"Risers",{s:9,a:"middle"}));add(TB(66,sea-6,"Chain",{s:9,a:"middle"}));add(TB(326,430,"Anchor chain",{s:9,b:1}));
+  box(6,10,12,10,Y,YD);add(T(23,19,"Turns with the ship",{s:10}));box(134,10,12,10,B,BD);add(T(151,19,"Held still by the chains",{s:10}));add(T(W-8,19,"Cut-away, not to scale",{s:9,a:"end",c:C.muted}));
+  add(`<line x1="${W-20}" y1="${cb}" x2="${W-20}" y2="${sea}" stroke="${C.muted}" stroke-width="1.2"/><path d="M${W-20} ${cb} l-4 8 h8 Z M${W-20} ${sea} l-4 -8 h8 Z" fill="${C.muted}"/>`);
+  add(`<text x="${W-7}" y="${(cb+sea)/2}" text-anchor="middle" font-size="12" font-weight="700" fill="${C.ink}" transform="rotate(-90 ${W-7} ${(cb+sea)/2})" ${FONT}>${h?esc(h+" m drop"):"Drop height"}</text>`);
+  // casualty's ropes
+  const ay=95;let a,b;
+  if(rig()==="y"){const sh=sharedY(212,234,ay,aT,5);add(sh.svg);a=sh.w;b=sh.b}
+  else{a=yhang(213,213,ay,C.work,aT);b=yhang(231,231,ay,C.back,aT);add(a.svg);add(b.svg)}
+  const x1=222,x2=231,dy=346,cy=pick?378:up?376:366,dx=278,end=!pick&&!up?sea-10:cy+38;
+  if(pick){
+    add(line([[a.x,a.y],[x1,a.y+14],[x1,cb],[dx,dy],[dx,end]],C.work));add(line([[b.x,b.y],[x2,b.y+14],[x2,cb],[dx+7,dy],[dx+7,end]],C.back));
+    add(line([[dx+4,dy],[cxAt(dy),dy]],"#f59e0b",3));add(krab(dx+4,dy));
+  }else{
+    add(line([[a.x,a.y],[x1,a.y+14],[x1,end]],C.work));add(line([[b.x,b.y],[x2,b.y+14],[x2,end]],C.back));
+  }
+  const casX=pick?dx+20:up?248:x1+22,HC=pick?C.sys2:C.res;
+  key("Anchors ("+ancT().name.toLowerCase()+") inside the turret, on the part that stays still",190,108);
+  // team inside the turret
+  add(person(312,fl-60,C.resc));add(line([[300,fl-36],[326,fl-36]],BD,3));
+  if(up){
+    add(line([[252,81],[252,90]],C.ink,2));add(pulley(252,95));
+    add(line([[246,95],[248,90],[268,128],[292,138],[270,144],[294,150],[302,180]],HC,2.2));add(pulley(268,132));add(pulley(293,144));
+    add(line([[257,97],[257,cb],[casX+(pick?0:9),pick?cy-4:cy+(-6)]],HC,2.4));
+    key("Team inside the turret hauls, with progress capture and a separate back-up"+(pick?" (purple line)":""),314,120);
+  }else{
+    if(!pick)add(`<rect x="${x1-19}" y="${a.y+16}" width="17" height="12" rx="3" fill="${C.work}" stroke="${C.ink}"/>`);
+    key(pick?"Team inside the turret watches the ropes and the chain":"Team inside the turret lowers; a second person lowers the back-up",314,132);
+  }
+  // rope protectors in the opening
+  [x1,x2].forEach(x=>add(`<rect x="${x-3.5}" y="${fl-6}" width="7" height="${cb-fl+12}" rx="3" fill="#f59e0b" stroke="${C.ink}" stroke-width=".9"/>`));
+  key("Chain opening: the only way through. Ropes protected, kept apart and kept off the chain",196,fl-16);
+  if(pick){
+    const r=yhang(236,244,ay+10,C.res,"ya"),rx=up?241:243;
+    add(r.svg);add(line([[r.x,r.y],[rx,r.y+10],[rx,cb],[236,cy-20]],C.res,2.4));add(line([[r.x+1,r.y+4],[rx+7,r.y+14],[rx+7,cb],[244,cy-20]],C.resb,2,"6 3"));
+    add(`<rect x="${rx-3}" y="${fl-6}" width="13" height="${cb-fl+12}" rx="3" fill="#f59e0b" stroke="${C.ink}" stroke-width=".9"/>`);
+    add(dev(236,cy-18));add(person(220,cy-12,C.resc));add(line([[236,cy-18],[222,cy-11]],C.ink,1.6));add(line([[224,cy-8],[casX-4,cy+7]],C.ink,2));
+    rescLabel(178,cy-58);key("Rescuer on separate ropes connects to the casualty",188,cy-26);
+    add(dev(dx,cy));add(person(casX,cy+6,C.cas,{slump:true}));add(line([[dx,cy],[casX-2,cy+6]],C.ink,1.6));
+    casLabel(cxAt(cy)+14,cy+22);key("Deviation holds the casualty out to the chain. Release it only once the swing is controlled",cxAt(dy)+22,dy-6);
+    add(arrow(284,cy+48,232,cy+48,C.cas));
+    if(up) key("Swing back slowly, then haul up beside the chain",206,cy+48);
+  }else{
+    add(person(casX,cy+(up?28:6),C.cas,{slump:true}));
+    if(up){add(line([[x2,cy+18],[casX-4,cy+28]],C.back,1.8));add(line([[257,cy-6],[casX+2,cy+26]],HC,2.4))}
+    else{add(dev(x1,cy));add(line([[x1,cy],[casX-2,cy+6]],C.ink,1.6))}
+    casLabel(up?202:182,cy+(up?72:-28));key(up?"Casualty free of the chain, weight on the haul line, back-up still on":"Casualty lowered on their own ropes, clear of the chains and risers",194,cy+(up?18:6));
+    if(up){add(arrow(276,cy+20,276,cb+20,HC));key("Up beside the chain. Only if proven that a person fits",314,cb+24)}
+    else add(arrow(270,cy+10,270,sea-30,C.cas));
+  }
+  if(!up){
+    add(`<path d="M194 ${sea-6} L290 ${sea-6} L278 ${sea+12} L206 ${sea+12} Z" fill="#f97316" stroke="${C.ink}" stroke-width="1.4"/><rect x="250" y="${sea-20}" width="16" height="14" fill="#e5e7eb" stroke="${C.ink}"/>`);
+    add(TB(242,sea+30,"Rescue boat (FRC)",{a:"middle",b:1,s:10}));
+    if(pick) add(arrow(218,cy+54,218,sea-10,C.cas));
+    key((pick?"Swing back slowly, then down together to the boat":"Boat picks up")+" at a spot agreed beforehand, clear of the chains and risers",pick?200:308,pick?cy+48:sea+4);
+  }
+  if(pick&&up) legend.push([C.sys2,"Haul line"]);
+  finishLegend(out,legend,sc,W,H);
+  return {svg:out.join(""),keys};
+}
+
 /* ---------- anchor close-up ---------- */
 function drawAnchor(){
   const W=440,H=290,y=100,sc=1.5,ox=-40,oy=-55,Y=(y-oy)/sc,out=[`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" ${FONT}><rect width="${W}" height="${H}" fill="#fff"/>`];
@@ -1329,7 +1446,7 @@ function checks(){
   const onlyLower=inc.length>0&&inc.every(sc=>sc.id==="lower");
   if(techs.length<3&&!onlyLower) add("wn","With rescues other than a straight lower, three technicians is the normal minimum team.","ICOP 2.11.6.3");
   if(!inc.length) add("bad","No rescue setups ticked yet.","TACS 6.2.8");
-  if(inc.length&&!inc.some(sc=>sc.g==="rig"||["turLower","turHaul","turBoat"].includes(sc.id))) add("wn","No rig-for-rescue setup ticked. IRATA says to use rig-for-rescue systems where feasible.","TACS 6.5.1.1.2");
+  if(inc.length&&!inc.some(sc=>sc.g==="rig"||["turLower","turHaul","turBoat","chHaul","chPick"].includes(sc.id))) add("wn","No rig-for-rescue setup ticked. IRATA says to use rig-for-rescue systems where feasible.","TACS 6.5.1.1.2");
   inc.forEach(sc=>{ if(maxL<sc.lvl) add("bad",sc.name+" needs a Level "+sc.lvl+" in the team.",sc.ref); });
   if(inc.some(sc=>sc.id==="dev")&&maxL<3) add("wn","Double-anchor deviations need a Level 3 for the rescue; single-anchor only with Level 2.","TACS 6.8.4");
   if(S.anchorType==="rail") add("wn","Handrail anchors: get a competent person to confirm each one takes at least 15 kN.","ICOP 2.11.2.6");
@@ -1343,9 +1460,16 @@ function checks(){
   if(inc.some(sc=>sc.g==="tur")){
     add("wn","Turret: the turntable and gantry turn with the ship while the chaintable stays still. Keep all anchors for each rope system on the same part, and agree with the control room how you'll be warned of a heading change.","Site turret procedure");
     add("wn","Turret: check gas testing, isolations and permits for work near the swivel stack, pipework and risers. If the space inside the turret is classed as a confined space, add a confined space setup too.","Site procedure / permit");
+    if(inc.some(sc=>chain(sc.id))){
+      if(chUp()) add("wn","Anchor chains: prove on site that a person in a harness fits up beside the chain, and agree the route from inside the turret to the deck.","Site turret procedure");
+      else add("wn","Anchor chains: the rescue boat is the way out. Get the coxswain to confirm it can reach the pick-up spot between the chains. If it can't launch or can't get in, the work stops.","ICOP 2.11.6.8");
+      add("wn","Anchor chains: the ropes share the opening with the chain. Protect each rope and keep the working and back-up ropes apart, so one chain movement can't damage both.","Site risk assessment");
+      add("wn","Anchor chains: agree sea state limits, and make sure chain tensioning and other turret work is stopped and isolated. Chains move with the swell and can trap ropes, hands and feet.","Site procedure / permit");
+      if(!inc.some(sc=>sc.id==="chPick")) add("wn","If the technician is held to the chain by a deviation, include the rescuer-assisted chain setup too.","TACS 6.8.4");
+    }
     if(inc.some(sc=>turUnder(sc.id))){
       if(!inc.some(sc=>sc.g==="ob")) S.boat?add("ok","Rescue boat / standby vessel named.","ICOP 2.11.6.8"):add("bad","Work below the turntable is over the sea: name the rescue boat (FRC) or standby vessel in Emergency arrangements.","ICOP 2.11.6.8");
-      if(!inc.some(sc=>sc.id==="turHaul")) add("wn","Add the haul-up setup in case the boat can't work near the chains and risers.","Good practice");
+      if(inc.some(sc=>sc.id==="turBoat")&&!inc.some(sc=>sc.id==="turHaul")) add("wn","Add the haul-up setup in case the boat can't work near the chains and risers.","Good practice");
       if(!inc.some(sc=>sc.id==="mob")) add("wn","Include the man overboard procedure for work below the turntable.","Site procedure");
     }
   }
@@ -1442,6 +1566,7 @@ function renderScn(onlyDrawing){
    ${pinsFor(id).length?`<p class="muted" style="margin:0 0 8px">Used at: <b style="color:var(--fg)">${pinsFor(id).map(o=>(o.i+1)+". "+esc(o.p.label||ptName(o.p.type))).join(", ")}</b></p>`:""}
    ${id==="cseFull"?`<div class="grid" style="margin-bottom:10px"><label>Rope rescue inside the tank<select id="tankRopeSel">${TANK_ROPES.map(t=>`<option value="${t[0]}">${esc(t[1])}</option>`).join("")}</select></label><label>Evacuation through the manhole<select id="tankEvacSel"><option value="stretcher">Stretcher</option><option value="harness">Harness (upright lift)</option></select></label></div>`:""}
    ${id==="cseEvac"?`<label style="max-width:320px;margin-bottom:10px">Evacuation method<select id="evacSel"><option value="stretcher">Stretcher</option><option value="harness">Harness (upright lift)</option></select></label>`:""}
+   ${chain(id)?`<label style="max-width:460px;margin-bottom:10px">Can a person in a harness fit up through the chain opening, beside the chain?<select id="chainSel"><option value="boat">No / not sure: go down to the rescue boat</option><option value="up">Yes, proven on site: haul up into the turret</option></select></label>`:""}
    <label class="inc"><input type="checkbox" id="incBox"> Include this setup in the plan</label>
    <div class="scn">
      <div>
@@ -1468,6 +1593,7 @@ function renderScn(onlyDrawing){
   if(trs){trs.value=tankRopeSc().id;tes.value=S.tankEvac||"stretcher";
     trs.onchange=()=>{S.tankRope=trs.value;refreshDefaults();renderScn();renderPicker();renderChecks();save()};
     tes.onchange=()=>{S.tankEvac=tes.value;refreshDefaults();renderScn();save()}}
+  const cs=$("#chainSel");if(cs){cs.value=chUp()?"up":"boat";cs.onchange=()=>{S.chainExit=cs.value;refreshDefaults();renderScn();renderPicker();renderChecks();if(S.drawing)renderPinList();save()}}
   const es=$("#evacSel");if(es){es.value=S.evacMethod||"stretcher";es.onchange=()=>{S.evacMethod=es.value;if(p.edited||p.contEdited){/* keep user's text */}refreshDefaults();renderScn();save()}}
   const inc=$("#incBox"); inc.checked=p.inc; inc.onchange=()=>{p.inc=inc.checked;renderPicker();renderChecks();if(S.drawing)renderPinList();save()};
   $("#resetBtn").onclick=()=>{p.steps=defSteps(id);p.equip=defEquip(id);p.cont=defCont(id);p.edited=false;p.contEdited=false;fillSteps(p);fillEquip(p);fillCont(p);save()};
