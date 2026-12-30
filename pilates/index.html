@@ -106,6 +106,11 @@ main{padding-bottom:96px}
 .task li summary i{font-style:normal;color:var(--sup);text-decoration:underline}
 .task li p{margin:0 0 10px;font-size:15px}
 .task li .fb{max-width:340px;margin:0 auto 6px}
+.mus{background:var(--bg);border-radius:14px;padding:0 12px;margin:0 0 10px}.mus summary{min-height:48px;padding:12px 0;cursor:pointer;font-weight:600}.mus summary i{font-style:normal;color:var(--sup);text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-bottom:12px}.chips button{background:var(--soft);padding:0 14px;font-size:15px}.chips button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#0e1626)}
+.mus .back{background:none;color:var(--sup);text-decoration:underline;padding:0;margin-bottom:6px;font-size:15px}
+.task .warn{border-left:4px solid var(--acc);padding-left:10px}.task .why{font-size:14px}.task a{color:var(--sup);display:inline-block;padding:4px 0}
+.task .swap{flex-wrap:wrap;margin:0 0 12px}
 .setrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .setrow button{min-width:48px;background:var(--soft);border-radius:50%;padding:0}
 .setrow button[aria-pressed=true]{background:var(--sup);color:light-dark(#fff,#0e1626)}
@@ -296,6 +301,13 @@ dfly:{d:2.5,z:[1.25,-21,-13.5],kit:[[[36,44.4],[73,44.4]],[[42,44.4],[42,54]],[[
 rfly:{d:2.5,z:[1.12,2,-6.5],kit:[[[48.4,38.2],[60,28.5]],[[54.6,34],[54.6,54]],[[47,54],[63,54]]],hold:'end',f:[{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[56.8,33],ha:[57,41]},{hip:[44.5,34.5],to:50,head:62,an:[28.2,50.8],ft:22,eb:[56.2,26.6],ha:[56,25]}],mus:[MID]},
 ezcurl:{d:2.5,z:STD,kit:[],hold:'big',f:[st({eb:[57.6,20.9],ha:[60.6,28.2]}),st({eb:[58.6,20.8],ha:[62.8,14]})],mus:[['ua',.15,.85,-.7,1.1]]},
 sider:{d:2.5,z:STD,kit:[],hold:'end',f:[st({eb:[58,20.8],ha:[58.8,28.4]}),st({eb:[58.4,15],ha:[59.4,14]})],mus:[['ua',0,.4,0,1.8]]},
+chinup:{d:2.5,z:[.8,12,9.5],kit:[[[50,-1],[66,-1]],[[50,-1],[50,54]]],hold:'bar',f:[{hip:[57,30.5],to:0,head:0,an:[50,48],ha:[58,0]},{hip:[56,20.5],to:0,head:-4,an:[49,38],eb:[59.5,12.4],ha:[59,0]}],mus:[['to',.4,.85,-1.5,1.8]]},
+inv:{d:2.5,z:[1,2,-3],kit:[[[32,29],[48,29]],[[40,8],[40,54]],[[34,54],[46,54]]],hold:'bar',f:[{hip:[53,44],to:-76,head:-70,an:[77,51],ft:-60,ha:[40,29]},{hip:[55,37.4],to:-60,head:-54,an:[77,51],ft:-60,eb:[45,37],ha:[40,29]}],mus:[MID]},
+bandp:{d:2.5,z:[.8,12,9.5],kit:[[[50,-1],[66,-1]],[[50,-1],[50,54]]],hold:'bar',f:[{hip:[57,30.5],to:0,head:0,an:[50,48],ha:[58,0]},{hip:[56,20.5],to:0,head:-4,an:[49,38],eb:[56.5,13.4],ha:[59,0]}],mus:[['to',.4,.85,-1.5,1.8]]},
+icurl:{d:2.5,z:[1,3,1],kit:[[[50,43.6],[40,27.5]],[[50,45.4],[61,45.4]],[[47,41],[47,54]],[[40,54],[62,54]]],hold:'end',f:[{hip:[54,40.5],to:-32,head:-18,an:[66,51],eb:[44.6,35],ha:[44.4,43]},{hip:[54,40.5],to:-32,head:-18,an:[66,51],eb:[45,35],ha:[50,29.4]}],mus:[['ua',.15,.85,-.7,1.1]]},
+sapd:{d:2.5,z:STD,cable:[66,-1],kit:[[[66,-1],[86,-1],[86,54]]],hold:'bar',f:[{hip:[56.6,28],to:12,head:8,an:[58,51],ha:[74,13.6]},{hip:[56.6,28],to:12,head:8,an:[58,51],ha:[64,28.4]}],mus:[['to',.4,.85,-1.5,1.8]]},
+ohtri:{d:2.5,z:[1,4,1],kit:[[[46.3,23],[47.3,43]],[[46,45.5],[60,45.5]],[[52,46],[52,54]]],hold:'end',f:[{hip:[52,41],to:-4,head:0,an:[64,51],eb:[53.6,15.6],ha:[46.4,18.6]},{hip:[52,41],to:-4,head:0,an:[64,51],eb:[52.6,15.4],ha:[51.6,7.6]}],mus:[TRI]},
+thrust:{d:3,z:[1.1,0,-5],kit:[[[32,42],[44,42]],[[34,42],[34,54]],[[42,42],[42,54]]],hold:'end',f:[{hip:[53,48.4],to:-58,head:-50,an:[69,51],ha:[54.4,44.6]},{hip:[57,38.6],to:-90,head:-78,an:[69,51],ha:[56.4,34.8]}],mus:[HAM,BUM]},
 kneer:{d:2.5,z:[.93,5,4],kit:[[[49.6,-3],[49.6,54]],[[43,54],[66,54]],[[50,19.9],[64.5,19.9]]],f:[{hip:[55,24],to:0,head:4,an:[55.8,47.2],ft:35,eb:[55.4,17],ha:[63.3,17]},{hip:[55,24],to:0,head:6,an:[66.3,34.2],ft:12,eb:[55.4,17],ha:[63.3,17]}],mus:[TUM]}
 };
 const N=v=>v.toFixed(2),add=(p,q,k=1)=>[p[0]+q[0]*k,p[1]+q[1]*k],lerp=(a,b,u)=>Array.isArray(a)?a.map((v,i)=>v+(b[i]-v)*u):a+(b-a)*u,RAD=Math.PI/180;
@@ -567,6 +579,13 @@ dfly:{mus:['pec'],fist:1,cam:{yaw:-38,pitch:24},kit:'bench2',bell:1,d:2.5,f:[0,1
 rfly:{mus:['mid','delt'],fist:1,cam:{yaw:-130,pitch:18},kit:'slope',bell:1,d:2.5,f:[0,1].map(i=>({hip:[0,.71,-.482],p:50,sp:50,ch:i?48:50,he:62,leg:SG.map(s=>({a:[s*.13,.128,-1.064],kp:[0,-.6,1],ft:22,fy:6})),arm:SG.map(s=>({w:i?[s*.62,1.0,-.12]:[s*.15,.525,-.05],ep:i?[s*.1,.5,-1]:[s,0,-.5],hd:i?[s,0,0]:[0,-1,0],hp:[0,0,-1]}))}))},
 ezcurl:{mus:['bi'],fist:1,cam:{yaw:-42},bar:[.52,.0135],ez:1,d:2.5,f:[0,1].map(i=>({hip:[0,.912,0],p:1,sp:1,ch:i?-1:1,he:0,leg:SG.map(s=>({a:[s*.13,.085,-.02],kp:[s*.14,0,1],ft:0,fy:10})),arm:SG.map(s=>({w:i?[s*.2,1.325,.2]:[s*.2,.905,.13],ep:i?[s*.05,-1,.1]:[s*.05,0,-1],hd:i?[0,.9,-.35]:[0,-.75,.65],hp:[-s,0,0]}))}))},
 sider:{mus:['delt'],fist:1,cam:{yaw:-22},bell:1,d:2.5,f:[0,1].map(i=>({hip:[0,.912,0],p:1,sp:1,ch:1,he:0,leg:SG.map(s=>({a:[s*.12,.085,-.02],kp:[s*.14,0,1],ft:0,fy:10})),arm:SG.map(s=>({w:i?[s*.69,1.41,.09]:[s*.235,.9,.03],ep:i?[s*.1,-.2,-1]:[s*.4,0,-1],hd:i?[s,-.05,.1]:[0,-1,0],hp:[0,0,-1]}))}))},
+chinup:{mus:['lat','bi'],fist:1,cam:{yaw:-138,pitch:6},kit:'pull',d:2.5,f:[0,1].map(i=>({hip:[0,i?1.415:.965,i?-.12:-.03],p:i?-7:0,sp:i?-9:0,ch:i?-12:-1,he:i?-14:-6,leg:SG.map(s=>({a:[s*.08,i?.82:.375,i?-.52:-.44],kp:[0,-.6,1],pf:28,fy:0})),arm:SG.map(s=>({w:[s*.2,2.015,0],ep:i?[s*.15,-1,.35]:[s*.4,0,.5],hd:[0,1,0],hp:[-s,0,0]}))}))},
+inv:{mus:['mid','lat'],fist:1,cam:{yaw:-50,pitch:14,at:[0,.5,.35],d:4.6},kit:'smbar',bar:[.78,.0135],d:2.5,f:[0,1].map(i=>({hip:i?[0,.5,.36]:[0,.294,.278],p:i?-60:-75,sp:i?-60:-75,ch:i?-59:-74,he:i?-50:-62,leg:SG.map(s=>({a:[s*.08,.1,1.1],kp:[0,1,.2],ft:-62,fy:6})),arm:SG.map(s=>({w:[s*.29,.862,.02],ep:i?[s*.6,-1,-.1]:[s,-.4,0],hd:[0,1,-.05],hp:[s,0,0]}))}))},
+bandp:{mus:['lat','mid'],fist:1,cam:{yaw:-72,pitch:6},kit:'pull',band:1,d:2.5,f:[0,1].map(i=>({hip:[0,i?1.415:.965,i?-.12:-.03],p:i?-7:0,sp:i?-9:0,ch:i?-12:-1,he:i?-14:-6,leg:SG.map(s=>({a:[s*.08,i?.93:.48,i?-.42:-.34],kp:[0,-.2,1],pf:28,fy:0})),arm:SG.map(s=>({w:[s*.33,2.015,0],ep:i?[s*.5,-1,-.3]:[s*.7,0,-.5],hd:[0,1,0],hp:[s,0,0]}))}))},
+icurl:{mus:['bi'],fist:1,cam:{yaw:-56},o:{},kit:'recl',bell:1,d:2.5,fix:f=>f.forEach((g,i)=>{Object.assign(g,seat(.5,.12,{p:-34,sp:-34,ch:-35,he:-20}));g.arm=SG.map(s=>({w:i?[s*.25,.88,-.02]:[s*.25,.43,-.2],ep:[s*.12,-.4,-1],hd:i?[0,.9,-.3]:[0,-1,.1],hp:[-s,0,0]}))})},
+sapd:{mus:['lat'],fist:1,cam:{yaw:-50},kit:'cable',bar:[.3,.013],d:2.5,f:[0,1].map(i=>({hip:[0,.905,-.12],p:12,sp:13,ch:i?12:15,he:6,leg:SG.map(s=>({a:[s*.12,.085,-.1],kp:[s*.14,0,1],ft:0,fy:10})),arm:SG.map(s=>({w:i?[s*.19,.86,.2]:[s*.19,1.5,.46],ep:i?[s*.6,0,-1]:[s*.8,-.6,0],hd:i?[0,-1,.25]:[0,.1,1],hp:[s,0,0]}))}))},
+ohtri:{mus:['tri'],fist:1,cam:{yaw:-58,pitch:12,at:[0,.86,.05],d:5.2},o:{},kit:'upright',one:[0,1,0],drop:.085,d:2.5,fix:f=>f.forEach((g,i)=>{Object.assign(g,seat(.5,-.05,{p:-4,sp:-4,ch:-5,he:4}));g.arm=SG.map(s=>({w:i?[s*.05,1.55,-.04]:[s*.05,1.2,-.3],ep:[s*.35,1,.45],hd:[-s*.3,1,-.2],hp:[0,1,0]}))})},
+thrust:{mus:['glute','ham'],fist:1,cam:{yaw:-52,pitch:16},o:{},kit:'cross',one:[1,0,0],drop:-.0,d:3,fix:f=>f.forEach((g,i)=>{Object.assign(g,i?{hip:[0,.45,.02],p:-90,sp:-90,ch:-86,he:-62}:{hip:[0,.225,-.09],p:-52,sp:-54,ch:-58,he:-40});g.leg=SG.map(s=>({a:[s*.15,.085,.46],kp:[s*.25,1,.3],ft:0,fy:12}));g.arm=SG.map(s=>({w:i?[s*.13,.6,.0]:[s*.13,.36,.02],ep:[s,0,-.3],hd:[-s*.2,-.2,1],hp:[0,-1,0]}))})},
 kneer:{mus:['tummy','hipf'],fist:1,cam:{yaw:-45},o:{hp:down,hd:fwd,hx:.27,ex:.2},kit:'tower',fix:f=>f.forEach((g,i)=>{g.hip=[0,1.12,-.1];g.arm=SG.map(s=>({w:[s*.27,1.375,.17],ep:[s*.2,-1,-.6],hd:[0,.15,1],hp:[0,-1,0]}));g.leg=SG.map(s=>i?{a:[s*.09,.74,.27],kp:[0,1,.6],ft:15,fy:0}:{a:[s*.08,.3,-.06],kp:[0,0,1],ft:35,fy:0})})},
 /* mat */
 tilt:{mus:['tummy'],o:SUP,fix:f=>{f[0].p=-84;f[0].sp=-94;f[1].p=-103;f[1].sp=-88;f[1].hip[1]=.155}},
@@ -608,6 +627,49 @@ function back(g){ /* the back, neck and head */
   const on=(b,q)=>V.a(pos[b],ap(Q[b],V.a(q,J[b],-1)));
   return{Q,pos,on,hip:SG.map(s=>on('pel',[s*J.hip[0],J.hip[1],J.hip[2]])),sho:SG.map((s,j)=>{const d=g.arm?.[j]?.sh||[0,0,0];return on('che',[s*J.sho[0]+d[0],J.sho[1]+d[1],J.sho[2]+d[2]])})};
 }
+
+/* ---- more gym moves, written straight in 3D; their flat backup drawings are worked out from these ---- */
+const two2=(n,f)=>Array.from({length:n},(_,i)=>f(i)),stL=(x=.13,z=-.02,h=0)=>SG.map(s=>({a:[s*x,.085+h,z],kp:[s*.14,0,1],ft:h?38:0,fy:h?4:10})),
+STN=o=>({hip:[0,.912,0],p:1,sp:1,ch:1,he:0,leg:stL(),...o}),arms=f=>SG.map(s=>({ep:[s*.4,0,-1],hd:[0,-1,0],hp:[0,0,-1],...f(s)})),
+LYB=o=>({hip:[0,.54,.27],p:-90,sp:-91,ch:-91,he:-88,leg:SG.map(s=>({a:[s*.22,.085,.66],kp:[s*.3,1,.3],ft:0,fy:12})),...o}),
+BNT=o=>({hip:[0,.862,-.24],p:64,sp:60,ch:57,he:38,leg:SG.map(s=>({a:[s*.13,.085,-.02],kp:[s*.14,.1,1],ft:0,fy:8})),...o}),
+REC=o=>seat(.5,.12,{p:-34,sp:-34,ch:-36,he:-22,...o}),
+KNE=(i,w)=>({...PU(i?.125:.295,i?.066:-.004,i?82:55),arm:SG.map(s=>({w:[s*w,.052,.43],ep:w<.1?[s*.7,.4,-1]:[s*.9,.3,-1],hd:w<.1?[-s*.7,0,.8]:[0,0,1],hp:[s,0,0]}))}),
+SQT=(i,h=0)=>({hip:i?[0,.5,-.24]:[0,.905+h,-.05],p:i?19:1,sp:i?18:1,ch:i?15:0,he:i?3:0,leg:SG.map(s=>({a:[s*.15,.085+h,i||!h?.06:.0],kp:[s*.45,0,1],ft:h?38:0,fy:14})),arm:SG.map(s=>({w:[s*.36,i?.985:1.45+h,-.14],ep:[s*.5,-1,-.5],hd:[0,1,.1],hp:[s,0,0]}))});
+Object.assign(X,{
+pusht:{mus:['tri','pec'],d:4,f:two2(2,i=>KNE(i,.055))},
+inclp:{mus:['pec','tri'],fist:1,cam:{yaw:-42},kit:'recl',bell:1,d:2.5,f:two2(2,i=>REC({arm:SG.map(s=>({w:i?[s*.2,1.38,.02]:[s*.36,.985,.01],ep:[s*.9,-1,i?0:-.25],hd:[0,1,.05],hp:[s,0,0]}))}))},
+inclf:{mus:['pec'],fist:1,cam:{yaw:-38},kit:'recl',bell:1,d:2.5,f:two2(2,i=>REC({arm:SG.map(s=>({w:i?[s*.66,1.0,.02]:[s*.13,1.38,.03],ep:i?[s*.3,-1,-.2]:[s,-.2,0],hd:i?[s*.8,.6,0]:[0,1,.05],hp:[0,-.5,.8]}))}))},
+pullov:{mus:['pec','lat'],fist:1,cam:{yaw:-62,pitch:16},kit:'bench2',one:1,pv:[0,.56,-.23],d:3,f:two2(2,i=>LYB({arm:SG.map(s=>({w:i?[s*.045,.7,-.71]:[s*.045,1.06,-.27],ep:i?[s*.6,1,.1]:[s,0,.4],hd:i?[-s*.2,.2,-1]:[-s*.2,1,-.05],hp:i?[0,1,.2]:[0,0,1]}))}))},
+bentr:{mus:['mid','lat'],fist:1,cam:{yaw:-52},bell:1,d:2.5,f:two2(2,i=>BNT({arm:arms(s=>({w:i?[s*.25,.87,-.02]:[s*.2,.6,.17],ep:i?[s*.3,1,-.7]:[s*.4,0,-1]}))}))},
+bentf:{mus:['mid','delt'],fist:1,cam:{yaw:-38,pitch:14},bell:1,d:2.5,f:two2(2,i=>BNT({arm:arms(s=>({w:i?[s*.66,1.06,.1]:[s*.12,.6,.17],ep:i?[s*.1,.5,-1]:[s,0,-.5],hd:i?[s,0,0]:[0,-1,0]}))}))},
+frontr:{mus:['delt'],fist:1,cam:{yaw:-52},bell:1,d:2.5,f:two2(2,i=>STN({arm:arms(s=>({w:i?[s*.2,1.42,.52]:[s*.2,.9,.1],ep:i?[s,-.4,0]:[s*.4,0,-1],hd:i?[0,0,1]:[0,-1,.1],hp:[s,0,0]}))}))},
+standp:{mus:['delt','tri'],fist:1,cam:{yaw:-38},bell:1,d:2.5,f:two2(2,i=>STN({arm:arms(s=>({w:i?[s*.21,1.93,0]:[s*.37,1.5,.04],ep:[s*.9,-1,.25],hd:[0,1,0],hp:[s,0,0]}))}))},
+shrug:{lift:1,mus:['mid','delt'],fist:1,cam:{yaw:-150},bell:1,d:2,f:two2(2,i=>STN({arm:arms(s=>({w:[s*.25,i?.975:.9,0],sh:[0,i?.075:0,0]}))}))},
+dbcurl:{mus:['bi'],fist:1,cam:{yaw:-42},bell:1,d:2.5,f:two2(2,i=>STN({arm:arms(s=>({w:i?[s*.23,1.325,.2]:[s*.24,.9,.07],ep:i?[s*.05,-1,.1]:[s*.05,0,-1],hd:i?[0,.9,-.35]:[0,-1,.2],hp:[-s,0,0]}))}))},
+hammer:{mus:['bi'],fist:1,cam:{yaw:-48},bell:1,d:2.5,f:two2(2,i=>STN({arm:arms(s=>({w:i?[s*.23,1.31,.22]:[s*.24,.9,.05],ep:i?[s*.05,-1,.1]:[s*.05,0,-1],hd:i?[0,1,-.15]:[0,-1,.1],hp:i?[0,.1,1]:[0,0,-1]}))}))},
+conc:{mus:['bi'],fist:1,cam:{yaw:28,pitch:14},kit:'bench',bell:2,d:2.5,f:two2(2,i=>({hip:[0,.53,-.36],p:38,sp:43,ch:46,he:44,leg:SG.map(s=>({a:[s*.3,.085,.06],kp:[s*.6,.6,1],ft:0,fy:24})),arm:[{w:[.27,.6,.1],ep:[1,.3,-.4],hd:[-.2,-.5,.9],hp:[1,0,0]},{w:i?[-.13,.86,.2]:[-.12,.42,.09],ep:[-.7,-1,-.1],hd:i?[.1,.95,-.2]:[0,-1,.1],hp:[1,0,0]}]}))},
+skull:{mus:['tri'],fist:1,cam:{yaw:-48,pitch:18},kit:'bench2',bar:[.42,.0135],ez:1,d:2.5,f:two2(2,i=>LYB({arm:SG.map(s=>({w:i?[s*.19,.77,-.5]:[s*.19,1.07,-.29],ep:i?[s*.15,1,.25]:[s*.15,.1,1],hd:i?[0,.15,-1]:[0,1,-.1],hp:[s,0,0]}))}))},
+kick:{mus:['tri'],fist:1,cam:{yaw:-125,pitch:12},kit:'bench1',bell:2,d:2.5,f:two2(2,i=>({hip:[0,.895,-.35],p:78,sp:80,ch:81,he:80,leg:[{a:[.12,.485,-.755],kp:[0,-1,.3],ft:180,fy:0},{a:[-.17,.085,-.42],kp:[-.1,0,1],ft:0,fy:8}],arm:[{w:[.17,.475,.17],ep:[.6,0,-1],hd:[0,0,1],hp:[1,0,0]},{w:i?[-.24,.97,-.38]:[-.24,.77,-.05],ep:i?[-.2,1,.1]:[-.2,.8,-1],hd:i?[0,0,-1]:[0,-1,.1],hp:i?[0,1,0]:[0,0,-1]}]}))},
+bdip:{mus:['tri'],cam:{yaw:-52,pitch:14},kit:'cross',d:2.5,f:two2(2,i=>({hip:i?[0,.255,-.17]:[0,.475,-.2],p:i?-3:0,sp:i?-1:0,ch:i?2:0,he:0,leg:SG.map(s=>({a:[s*.12,.085,.36],kp:[s*.1,1,.6],ft:0,fy:8})),arm:SG.map(s=>({w:[s*.23,.445,-.35],ep:[s*.25,.2,-1],hd:[0,-.25,1],hp:[s,0,0]}))}))},
+smsq:{mus:['quad','glute'],fist:1,cam:{yaw:-48},kit:'smbk',plates:1,bar:[.78,.0135],d:2.5,f:two2(2,i=>SQT(i))},
+smcalf:{mus:['calf'],fist:1,cam:{yaw:-125},kit:'smbk',plates:1,bar:[.78,.0135],d:2,f:two2(2,i=>SQT(0,i*.09))},
+smrdl:{mus:['ham','glute'],fist:1,cam:{yaw:-50},kit:'smfr',plates:1,bar:[.78,.0135],d:3,f:two2(2,i=>i?{...BNT(),hip:[0,.85,-.25],p:74,sp:68,ch:64,he:46,arm:arms(s=>({w:[s*.27,.52,.12],hp:[s,0,0]}))}:STN({arm:arms(s=>({w:[s*.27,.91,.12],hp:[s,0,0]}))}))},
+bulg:{mus:['quad','glute'],fist:1,cam:{yaw:-58},kit:'cross',bell:1,d:2.5,f:two2(2,i=>({hip:i?[0,.55,-.0]:[0,.84,.04],p:i?12:6,sp:i?11:5,ch:i?9:4,he:i?2:0,leg:[{a:[.1,.085,.28],kp:[.12,.2,1],ft:0,fy:4},{a:[-.1,.47,-.47],kp:[0,-1,.5],ft:165,fy:0}],arm:arms(s=>({w:[s*.26,i?.55:.83,i?.12:.07]}))}))},
+stepup:{mus:['quad','glute'],fist:1,cam:{yaw:-58,pitch:10},kit:'stepb',bell:1,d:1.2,f:[0,1,2,1].map(q=>({hip:[[0,.875,-.03],[0,1.13,.2],[0,1.312,.33]][q],p:[14,10,1][q],sp:[13,9,1][q],ch:[11,8,1][q],he:0,br:q?0:1,leg:[{a:[.1,.49,.34],kp:[.12,.2,1],ft:0,fy:4},{a:[[-.1,.1,-.12],[-.1,.62,-.02],[-.1,.49,.33]][q],kp:[-.1,.1,1],ft:q===1?20:q?0:8,fy:4}],arm:arms(s=>({w:[[s*.26,.85,.06],[s*.26,1.1,.25],[s*.26,1.31,.33]][q]}))}))},
+calf1:{mus:['calf'],fist:1,cam:{yaw:-120},kit:'bars',d:2,f:two2(2,i=>({hip:[0,.914+i*.095,i*.04],p:2,sp:2,ch:2,he:0,leg:[{a:[.06,.085+i*.095,-.02+i*.07],kp:[.1,0,1],ft:i*38,fy:4},{a:[-.1,.44+i*.095,-.32],kp:[0,-.5,1],ft:60,fy:0}],arm:SG.map(s=>({w:[s*.24,1.335,.463],ep:[s*.4,-1,0],hd:[0,0,1],hp:[s,0,0]}))}))},
+calfs:{mus:['calf'],fist:1,cam:{yaw:-52,pitch:12},kit:'upright',bell:1,d:2,f:two2(2,i=>seat(.5,-.05,{p:6,sp:7,ch:8,he:6,leg:SG.map(s=>({a:[s*.15,.085+i*.085,.33+i*.03],kp:[s*.1,1,.6],ft:i*36,fy:4})),arm:SG.map(s=>({w:[s*.17,.66+i*.07,.25],ep:[s*.8,0,-1],hd:[0,-.45,1],hp:[s,0,0]}))}))},
+hangk:{mus:['tummy','hipf'],fist:1,cam:{yaw:-62,pitch:6},kit:'pull',d:2.5,f:two2(2,i=>({hip:[0,.965,i?.03:-.03],p:i?-16:0,sp:i?-8:0,ch:0,he:4,leg:SG.map(s=>i?{a:[s*.08,.69,.4],kp:[0,1,.6],ft:15,fy:0}:{a:[s*.08,.17,-.1],kp:[0,0,1],ft:35,fy:0}),arm:SG.map(s=>({w:[s*.33,2.015,0],ep:[s*.7,0,-.5],hd:[0,1,0],hp:[s,0,0]}))}))}
+});
+/* flat drawing of a move: [borrow equipment, zoom and muscles from, what is held] */
+const FLAT={pusht:['push'],inclp:['icurl','end','chest'],inclf:['icurl','end','dfly'],pullov:['chest','big','dfly'],bentr:['dead','end','row'],bentf:['dead','end','rfly'],frontr:['sider','end'],standp:['sider','end'],shrug:['dead','end','row'],dbcurl:['ezcurl','end'],hammer:['ezcurl','end'],conc:['sit','end','ezcurl'],skull:['chest','big','tri'],kick:['row1','end','tri'],bdip:['thrust','','tri'],smsq:['ezcurl','big','squat'],smcalf:['ezcurl','big','calf'],smrdl:['ezcurl','big','dead'],bulg:['thrust','end','squat'],stepup:['ezcurl','end','squat'],calf1:['calf'],calfs:['press','end','calf'],hangk:['pullup','bar','kneer']};
+for(const k in FLAT){
+  const[q,hold,m]=FLAT[k],x=X[k],pt=v=>[58+v[2]/U,54.4-v[1]/U],h=j=>j?'2':'',sw=['bulg','stepup','calf1'].includes(k);
+  P[k]={...P[q],d:x.d,mus:P[m||q].mus,hold,cable:undefined,f:x.f.map(g=>{const b=back(g),o={hip:pt(g.hip),to:g.p,head:g.he,cv:0};
+    g.leg.forEach((l,j)=>{const[K,F]=ik(b.hip[j],l.a,L.th,L.sh,l.kp),e=h(sw?j:1-j);o['kn'+e]=pt(K);o['an'+e]=pt(F);o['ft'+e]=l.ft});
+    g.arm.forEach((w,j)=>{const[E,W]=ik(b.sho[j],w.w,L.ua,L.fa,w.ep),e=h(1-j);o['eb'+e]=pt(E);o['ha'+e]=pt(W)});return o})};
+}
+P.bulg.kit=P.bdip.kit=[[[40.9,42.9],[48.8,42.9]],[[42,42.9],[42,54]],[[47.6,42.9],[47.6,54]]];P.stepup.kit=[[[63.6,42.9],[71.4,42.9]],[[65,42.9],[65,54]],[[70,42.9],[70,54]]];
 const M3={};
 /* get a move ready once: every frame's arms and legs are measured from their joints */
 function ready3(k){
@@ -629,7 +691,7 @@ const same=(a,b)=>V.l(V.a(a,b,-1))<.03;
 function solve3(k,t){
   const m=ready3(k),n=m.f.length,at=lag=>{const q=(((t-lag)%m.T+m.T)%m.T)/m.d,i=Math.floor(q),e=q-i;return[m.f[i%n],m.f[(i+1)%n],m.d<1?jerk(e):jerk(clamp((e-.02)/(m.d>3?.7:.76)))]};
   const L=Math.min(1,m.d/2.5),num=(key,lag)=>{const[a,b,u]=at(lag*L);return mix(a[key],b[key],u)};
-  const br=num('br',0),g={hip:num('hip',0),p:num('p',0),sp:num('sp',.05),ch:num('ch',.1)-1.3*br,he:num('he',.17),rl:num('rl',.04),tw:num('tw',.06),pr:num('pr',.0),arm:m.f[0].arm},b=back(g);
+  const br=num('br',0),g={hip:num('hip',0),p:num('p',0),sp:num('sp',.05),ch:num('ch',.1)-1.3*br,he:num('he',.17),rl:num('rl',.04),tw:num('tw',.06),pr:num('pr',.0),arm:m.x.lift?m.f[0].arm.map((q,j)=>({...q,sh:mix(at(.03)[0].arm[j].sh,at(.03)[1].arm[j].sh,at(.03)[2])})):m.f[0].arm},b=back(g);
   const limb=(kind,j,lag,joint)=>{const[A,B,u]=at(lag*L),a=A[kind][j],c=B[kind][j],pt=kind==='leg'?'a':'w',o={...a};
     if(a.in)o.w=mix(a.w,c.w,u);else o[pt]=same(a[pt],c[pt])?mix(a[pt],c[pt],u):(()=>{const up=V.s(V.n([(a.v[0]+c.v[0])/2,.5,0]),(V.l(a.v)+V.l(c.v))/2),v=V.a(joint,kind==='arm'&&m.x.over&&a.v[2]*c.v[2]<0?(u<.5?slerp(a.v,up,u*2):slerp(up,c.v,u*2-1)):slerp(a.v,c.v,u)),w=mix(a[pt],c[pt],u);/* land exactly on the spot at each end */const e=Math.abs(u-.5)*2,q=e**6;return mix(v,w,q)})();
     for(const x of['kp','ep'])if(a[x])o[x]=mix(a[x],c[x],u);for(const x of['hd','hp'])o[x]=a[x]&&c[x]?(m.x.over&&x==='hd'?V.n(V.a(V.n(V.a(o.w,joint,-1)),mix(a[x],c[x],u),.001)):slerp(a[x],c[x],u)):null;for(const x of['ft','fy'])if(a[x]!=null)o[x]=mix(a[x],c[x],u);if(kind==='leg')o.foot=[a,c,u];return o};
@@ -658,7 +720,7 @@ function rig(g,b,x){
 /* ---- things in the gym ---- */
 const box=(c,h,r)=>p=>{const q=[0,1,2].map(i=>Math.abs(p[i]-c[i])-h[i]+r);return Math.hypot(...q.map(x=>Math.max(x,0)))+Math.min(Math.max(...q),0)-r},cyl=(c,a,r,h,b=.006)=>p=>{const q=V.a(p,c,-1),y=Math.abs(q[a])-h+b,x=Math.hypot(...q.filter((_,i)=>i!==a))-r+b;return Math.hypot(Math.max(x,0),Math.max(y,0))+Math.min(Math.max(x,y),0)-b};
 const uni=(...f)=>p=>Math.min(...f.map(g=>g(p)));
-const COL={pad:[.12,.2,.38],iron:[.5,.56,.66],mat:[.27,.45,.78],bell:[.2,.23,.29],chrome:[.72,.76,.82],dark:[.17,.2,.27],cush:[.66,.75,.88]};
+const COL={pad:[.12,.2,.38],iron:[.5,.56,.66],mat:[.27,.45,.78],bell:[.2,.23,.29],chrome:[.72,.76,.82],dark:[.17,.2,.27],cush:[.66,.75,.88],band:[.86,.16,.2]};
 const pads={},geo={ /* shapes made once, then placed */
   tube:()=>{const n=14,pos=[],nor=[],tri=[];for(let i=0;i<n;i++){const a=i/n*2*Math.PI,c=Math.cos(a),s=Math.sin(a);pos.push(c,0,s,c,1,s);nor.push(c,0,s,c,0,s);const q=i*2,r=(i+1)%n*2;tri.push(q,r,q+1,r,r+1,q+1)}for(const y of[0,1]){const b=pos.length/3;for(let i=0;i<n;i++){const a=i/n*2*Math.PI;pos.push(Math.cos(a),y,Math.sin(a));nor.push(0,y?1:-1,0)}for(let i=1;i<n-1;i++)tri.push(b,b+i,b+i+1)}return{pos,nor,tri}},
   mat:()=>net(box([0,0,0],[.33,.008,1.02],.006),[-.36,-.03,-1.05],[.36,.03,1.05],.014),
@@ -676,6 +738,10 @@ const column=z=>[tube([-.13,0,z],[-.13,2.02,z],.024),tube([.13,0,z],[.13,2.02,z]
 const KITS={
   mat:(m,c,sw)=>[['mat','mat',sw?[0,0,1,c[0],0,1,0,.004,1,0,0,c[2]+.02]:[1,0,0,c[0],0,1,0,.004,0,0,1,c[2]]]],
   bench:()=>[slab([0,.385,-.55],.145,.33,.035),...stand(-.8,-.32,.36)],bench2:()=>[slab([0,.4,-.1],.145,.54,.035),...stand(-.5,.3,.375)],
+  smbk:()=>pair(s=>[tube([s*.6,0,-.14],[s*.6,2,-.14],.022,'chrome'),tube([s*.6,.022,-.6],[s*.6,.022,.35],.028)]),smfr:()=>pair(s=>[tube([s*.6,0,.12],[s*.6,2,.12],.022,'chrome'),tube([s*.6,.022,-.35],[s*.6,.022,.6],.028)]),
+  stepb:()=>[slab([0,.37,.34],.5,.14,.035),...[-.36,.36].flatMap(x=>[tube([x,0,.34],[x,.345,.34],.022),tube([x,.022,.19],[x,.022,.49],.022)])],
+  smbar:()=>pair(s=>[tube([s*.6,0,.02],[s*.6,2,.02],.022,'chrome'),tube([s*.6,.022,-.45],[s*.6,.022,.45],.028)]),
+  cross:()=>[slab([0,.37,-.47],.5,.14,.035),...[-.36,.36].flatMap(x=>[tube([x,0,-.47],[x,.345,-.47],.022),tube([x,.022,-.62],[x,.022,-.32],.022)])],
   bench1:()=>[slab([.12,.4,-.2],.145,.56,.035),...stand(-.62,.22,.375,.12)],
   cable:()=>[...column(.92),tube([0,1.98,.27],[0,1.98,.92],.026),tube([-.13,2,.92],[.13,2,.92],.024)],
   bars:()=>wall(.52,1.335),bars2:()=>wall(.458,1.156),
@@ -683,6 +749,7 @@ const KITS={
   latm:()=>[...column(.95),tube([0,2.02,.04],[0,2.02,.95],.026),slab([0,.36,-.13],.17,.17,.032),tube([0,0,-.13],[0,.34,-.13],.03),tube([0,.022,-.4],[0,.022,.95],.024),tube([-.25,.022,-.4],[.25,.022,-.4],.022),tube([-.26,.645,.15],[.26,.645,.15],.05,'pad'),tube([0,0,.34],[0,.64,.16],.024)],
   preach:()=>[slab([.66,.77,.02],.13,.21,.72,0,'dark'),...[-.2,.24].map(z=>tube([.66,0,z],[.66,1.5,z],.03)),tube([.66,1.5,-.2],[.66,1.5,.24],.034),tube([.27,.66,.05],[.54,.66,.05],.05),tube([0,.022,.02],[.66,.022,.02],.024),slab([0,.36,-.27],.17,.17,.032),tube([0,0,-.27],[0,.34,-.27],.03),slab([0,.665,.055],.25,.155,.03,44),tube([0,0,.2],[0,.63,.07],.028),tube([0,.022,-.42],[0,.022,.4],.024),tube([-.25,.022,-.42],[.25,.022,-.42],.022),tube([-.28,.022,.4],[.28,.022,.4],.022)],
   upright:()=>[slab([0,.36,-.03],.16,.2,.032),slab([0,.76,-.235],.14,.31,.032,-94),...stand(-.2,.1,.34)],
+  recl:m=>{const g=m.f[0],b=back(g),d=V.n(V.a(b.pos.che,b.pos.pel,-1)),n=ap(Q3(g.ch),[0,0,-1]),c=V.a(V.a(b.pos.che,d,.03),n,.15);return[slab(c,.14,.37,.032,g.ch-90),slab([0,.36,.17],.15,.17,.032),tube([0,0,.12],[0,.34,.12],.026),tube([-.2,.022,.12],[.2,.022,.12],.022),tube([0,.022,-.32],[0,.022,.12],.022),tube([0,0,-.32],[0,c[1]-.05,c[2]],.024)]},
   smith:m=>{const g=m.f[0],b=back(g),d=V.n(V.a(b.pos.che,b.pos.pel,-1)),n=ap(Q3(g.ch),[0,0,-1]),c=V.a(V.a(b.pos.che,d,.03),n,.15);return[slab(c,.14,.37,.032,g.ch-90),slab([0,.36,.17],.15,.17,.032),tube([0,0,.12],[0,.34,.12],.026),tube([-.2,.022,.12],[.2,.022,.12],.022),tube([0,.022,-.32],[0,.022,.12],.022),tube([0,0,-.32],[0,c[1]-.05,c[2]],.024),...pair(s=>[tube([s*.6,0,.03],[s*.6,2,.03],.016,'chrome'),tube([s*.6,0,-.4],[s*.6,2,-.4],.028),tube([s*.6,2,-.4],[s*.6,2,.1],.026),tube([s*.6,.022,-.45],[s*.6,.022,.35],.026)]),tube([-.6,2,-.4],[.6,2,-.4],.026)]},
   dip:()=>[...pair(s=>[tube([s*.27,1.11,-.36],[s*.27,1.11,.14],.018,'dark'),tube([s*.33,0,-.36],[s*.33,2.1,-.36],.03),tube([s*.33,1.11,-.36],[s*.27,1.11,-.36],.022),tube([s*.33,.022,-.6],[s*.33,.022,.35],.03)]),tube([-.33,2.08,-.36],[.33,2.08,-.36],.024),tube([-.33,.022,-.6],[.33,.022,-.6],.028)],
   pull:()=>[tube([-.62,2.071,0],[.62,2.071,0],.018,'dark'),...pair(s=>[tube([s*.4,2.071,0],[s*.33,2.12,.5],.026),tube([s*.33,0,.5],[s*.33,2.12,.5],.03),tube([s*.33,.022,-.3],[s*.33,.022,.65],.03)]),tube([-.33,2.12,.5],[.33,2.12,.5],.026),tube([-.33,.022,.65],[.33,.022,.65],.028)],
@@ -693,10 +760,13 @@ const Q3=a=>pitch(a);
 function moving(k,x,s){
   const o=[],h=s.hands;
   if(x.bell)h.forEach((p,j)=>{if(x.bell===2&&!j)return;o.push(place('bell','bell',basis(s.axis[j],[0,0,1]),p))});
+  if(x.band)for(const q of[-.03,.03])o.push(tube([q,2.07,0],V.a(s.knees[0],[q,-.055,-.02]),.011,'band'));
+  if(x.pv){const c=mix(h[0],h[1],.5),e=V.n(V.a(c,x.pv,-1));o.push(place('bell','bell',basis(e,[1,0,0]),V.a(c,e,.03)))}
+  else if(x.one){const c=mix(h[0],h[1],.5);o.push(place('bell','bell',basis(x.one,[0,0,1]),V.a(c,[0,1,0],-x.drop)))}
   if(x.bar){const c=mix(h[0],h[1],.5),b=x.bar[0];if(x.kit!=='preach')o.push(tube([-b,c[1],c[2]],[b,c[1],c[2]],x.bar[1],'chrome'));
     if(x.kit==='cable')o.push(tube(c,[0,1.96,.27],.005,'dark'));if(x.kit==='latm')o.push(tube(c,[0,2,.04],.005,'dark'));
     if(x.ez)for(const q of[1,-1]){const B=basis([q,0,0]);o.push(place('plate','bell',B.map(v=>V.s(v,.62)),[q*.4,c[1],c[2]]))}
-    if(x.kit==='smith')for(const q of[1,-1])o.push(place('plate','bell',basis([q,0,0]),[q*.67,c[1],c[2]]));
+    if(x.kit==='smith'||x.plates)for(const q of[1,-1])o.push(place('plate','bell',basis([q,0,0]),[q*.67,c[1],c[2]]));
     if(x.kit==='preach'){const inn=[];h.forEach((p,j)=>{const ax=s.axis[j],a=V.a(p,ax,.075),e=V.a(p,ax,-.085),q=SG[j];inn.push(a);o.push(tube(a,e,.0135,'chrome'),tube(e,[q*.3,.66,.05],.017))});o.push(tube(inn[0],inn[1],.0135,'chrome'))}}
   if(x.cush){const c=mix(s.knees[0],s.knees[1],.5),w=Math.max(.05,Math.abs(s.knees[0][0]-s.knees[1][0])/2-.03);o.push(place('ball','cush',[[w,0,0],[0,.085,0],[0,0,.11]],V.a(c,[0,-.02,-.03])))}
   return o;
@@ -1001,11 +1071,53 @@ ezcurl:{n:'Curved bar curl',w:'Curved (EZ) bar',a:'arm',u:'kg of plates',h:'Stan
 sider:{n:'Side raises',w:'2 light dumbbells',a:'arm neck',u:EACH,h:'Stand tall with the dumbbells at your sides. Lift your arms out to the sides up to shoulder height, then lower slowly. Do not swing or shrug.'},
 hold:{n:'Plank',w:'Mat on the floor',f:'plank',a:'back arm',alt:['tummy'],h:'Rest on your forearms and toes with your body in a straight line. Pull your belly in and keep breathing. Hold for 45 to 60 seconds. That is one set.'},
 kneer:{n:'Knee raises on the tower',w:'Tall frame with the arm pads',a:'back arm hip',alt:['tummy'],h:'Rest your forearms on the pads with your back against the backrest. Lift your knees to hip height, then lower slowly without swinging.'},
+chinup:{n:'Chin-ups',w:'Bar on top of the tall frame',a:'back arm neck',alt:['blade'],h:'Hang from the bar with your palms facing you, hands about as wide as your shoulders. Pull your chin over the bar, then lower slowly. Do as many as you can with good form.'},
+inv:{n:'Inverted row',w:'Smith machine bar, locked at waist height',a:'back arm',alt:['blade'],h:'Hook the bar at about waist height, and set the safety stops just under it. Lie under it, hold it a bit wider than your shoulders, heels on the floor. Keep your body straight like a plank and pull your chest to the bar, then lower slowly. Too hard? Set the bar higher or bend your knees.'},
+bandp:{n:'Pull-ups with a band',w:'Tall frame and a long exercise band',a:'back arm neck',alt:['blade'],h:'Loop the band over the bar and pull it tight. Check it for cracks first. Hold the bar, put one knee in the band, and let it help you up. Lower slowly. A thicker band helps more. Hold on until your knee is out of the band, because it snaps back.'},
+icurl:{n:'Incline dumbbell curl',w:'Sloped bench and 2 light dumbbells',a:'arm neck',u:EACH,h:'Set the bench to a slope and lie back on it, arms hanging straight down and palms facing forward. Curl the dumbbells up without letting your elbows move forward, then lower all the way. Go lighter than for a standing curl.'},
+push:{n:'Push-ups',w:'Mat on the floor',a:'back arm knee',alt:['tummy'],h:'Hands a bit wider than your shoulders, body straight. Lower your chest to the mat, then push up. He shows the easier way, on the knees. When 12 is easy, do them on your toes.'},
+pusht:{n:'Triangle push-ups',w:'Mat on the floor',a:'back arm knee',alt:['tummy'],h:'Put your hands close together under your chest, thumbs and first fingers touching like a triangle. Lower your chest to your hands, then push up. Stay on your knees until 12 is easy.'},
+inclp:{n:'Incline dumbbell press',w:'Sloped bench and 2 dumbbells',a:'arm',u:EACH,h:'Lie back on the sloped bench with the dumbbells beside your upper chest. Push them up until your arms are nearly straight, then lower slowly.'},
+inclf:{n:'Incline dumbbell fly',w:'Sloped bench and 2 light dumbbells',a:'arm',u:EACH,h:'Lie back on the sloped bench with the dumbbells above you, palms facing each other. Open your arms wide with soft elbows until you feel a light stretch, then bring them together.'},
+pullov:{n:'Dumbbell pullover',w:'Flat bench and 1 dumbbell',a:'arm neck back',alt:['blade'],u:'kg',h:'Lie on the bench and hold one dumbbell above your chest with both hands. Lower it slowly behind your head with soft elbows, then bring it back. Start light, and check that the ends of the dumbbell are tight.'},
+bentr:{n:'Bent-over dumbbell row',w:'2 dumbbells',a:'back arm',alt:['row'],u:EACH,h:'Bend your knees a little and lean forward with a flat back, arms hanging. Pull the dumbbells to your ribs, squeeze your shoulder blades, then lower. If your back gets tired, use the sloped bench instead.'},
+bentf:{n:'Bent-over rear raise',w:'2 light dumbbells',a:'back arm neck',alt:['rfly'],u:EACH,h:'Lean forward with a flat back and let the dumbbells hang. Lift your arms out to the sides like wings, then lower slowly. Keep it light.'},
+frontr:{n:'Front raises',w:'2 light dumbbells',a:'arm neck',u:EACH,h:'Stand tall with the dumbbells in front of your thighs. Lift them straight in front to shoulder height, then lower slowly. Do not swing.'},
+standp:{n:'Standing shoulder press',w:'2 dumbbells',a:'back arm neck',alt:['row'],u:EACH,h:'Stand with your tummy and bum tight. Push the dumbbells from your shoulders to above your head, then lower slowly. Do not lean back.'},
+shrug:{n:'Shrugs',w:'2 dumbbells',a:'arm neck',u:EACH,h:'Stand tall with the dumbbells at your sides. Lift your shoulders straight up toward your ears, hold for a second, then lower. Do not roll them.'},
+dbcurl:{n:'Standing dumbbell curl',w:'2 dumbbells',a:'arm',u:EACH,h:'Stand tall with your palms facing forward. Keep your elbows at your sides and curl the dumbbells up, then lower slowly. Do not swing.'},
+hammer:{n:'Hammer curl',w:'2 dumbbells',a:'arm',u:EACH,h:'Hold the dumbbells with your palms facing each other, like two hammers. Curl them up without turning your hands, then lower slowly.'},
+conc:{n:'Concentration curl',w:'Bench and 1 dumbbell',a:'arm back',alt:['curlm'],u:'kg',h:'Sit with your legs apart and rest the back of your arm on the inside of your thigh. Curl the dumbbell up toward your shoulder, then lower all the way. Do both arms to finish a set.'},
+skull:{n:'Lying triceps press',w:'Flat bench and the curved (EZ) bar',a:'arm',u:'kg of plates',h:'Lie on the bench with the bar above you. Keep your elbows still, bend your arms and lower the bar slowly to just behind your head, then push it back up. Start light, because it is over your face.'},
+kick:{n:'Triceps kickback',w:'Bench and 1 light dumbbell',a:'back arm',alt:['tri'],u:'kg',h:'One hand and one knee on the bench, back flat. Keep your upper arm next to your side and straighten your arm behind you, then bend it again. Do both sides to finish a set.'},
+bdip:{n:'Bench dips',w:'Side of the bench',a:'arm knee',alt:['tri'],h:'Hold the edge of the bench behind you, feet on the floor. Bend your elbows to lower your bum toward the floor, then push up. Only go as low as your shoulders like, and make sure the bench cannot slide.'},
+smsq:{n:'Smith machine squat',w:'Smith machine',a:'back knee hip neck',alt:['sit'],u:'kg of plates',h:'Set the safety stops just below your lowest point. Rest the bar on the back of your shoulders, never on your neck, with your feet slightly forward. Turn the bar to unhook it, sit down until your thighs are level, then stand up.'},
+bulg:{n:'Bulgarian split squat',w:'Bench and 2 dumbbells',a:'knee hip',alt:['bridge'],u:EACH,h:'Stand in front of the bench and put the top of one foot on it behind you. Drop straight down on the front leg, then push up. Learn it with no weight first. Do both legs to finish a set.'},
+stepup:{n:'Step-ups',w:'Bench and 2 dumbbells',a:'knee hip',alt:['bridge'],u:EACH,h:'Put your whole foot on a firm bench. Push through that heel to stand up on it, then step down slowly. Do all of one leg, then the other. Skip this one when the sea is rough, and never use the bench with the taped leg.'},
+smrdl:{n:'Smith machine deadlift',w:'Smith machine',a:'back hip',alt:['bridge'],u:'kg of plates',h:'Stand with the bar against your thighs. Push your bum back and slide the bar down to just below your knees, back flat and knees soft. Squeeze your bum to stand up. Start light.'},
+march:{n:'Bridge march',w:'Mat on the floor',a:'back knee hip',alt:['bum'],h:'Lift your hips into a bridge and keep them up. Lift one knee, put the foot down, then lift the other. Do 8 to 12 on each side.'},
+clam:{n:'Clam',w:'Mat on the floor',a:'hip',alt:['bum'],h:'Lie on your side with your knees bent and feet together. Open your top knee like a clam shell, then close it. Do 12 to 15 on each side.'},
+side:{n:'Side leg lifts',w:'Mat on the floor',a:'back arm hip',alt:['bum'],h:'Lie on your side with your head on your arm. Lift your top leg up and down slowly. Do 12 to 15 on each side.'},
+calf1:{n:'One-leg calf raises',w:'Hold the wall bars',a:'',u:'kg',h:'Hold the wall bars and stand on one leg. Rise onto your toes, pause, then lower slowly. Do both legs to finish a set.'},
+calfs:{n:'Seated calf raises',w:'Bench and 2 dumbbells',a:'',u:EACH,h:'Sit with your feet flat and rest a dumbbell on each knee. Lift your heels as high as you can, pause, then lower slowly.'},
+smcalf:{n:'Smith machine calf raises',w:'Smith machine',a:'back neck',alt:['calf'],u:'kg of plates',h:'Rest the bar on the back of your shoulders, never on your neck, and turn it to unhook it. Rise onto your toes, pause, then lower slowly. Hook it back when you are done.'},
+cris:{n:'Bicycle crunch',w:'Mat on the floor',a:'back neck arm hip knee',alt:['tummy'],h:'Lie on your back, hands lightly behind your head. Bring one elbow toward the opposite knee while the other leg stretches out, then swap. Go slowly, 10 to 15 on each side.'},
+splk:{n:'Side plank',w:'Mat on the floor',a:'back neck arm hip knee',alt:['tummy'],h:'Lie on your side and lift your hips, resting on your forearm. Hold for 20 to 40 seconds, then swap sides. That is one set.'},
+dls:{n:'Double leg stretch',w:'Mat on the floor',a:'back neck arm hip knee',alt:['tummy'],h:'Lie on your back and hug your knees, head and shoulders up. Stretch your arms and legs away from you, then pull everything back in.'},
+scis:{n:'Scissors',w:'Mat on the floor',a:'back neck hip',alt:['tummy'],h:'Lie on your back with your head and shoulders up. Point one leg at the ceiling and keep the other low, then swap them like scissors. Do 10 to 15 on each side.'},
+roll:{n:'Roll ups',w:'Mat on the floor',a:'back neck arm hip',alt:['tummy'],h:'Lie flat with your arms overhead. Slowly curl up to sitting and reach for your toes, then roll back down one bit at a time.'},
+legp:{n:'Plank leg lifts',w:'Mat on the floor',a:'back arm hip',alt:['tummy'],h:'Hold a plank on your forearms. Lift one leg a little, lower it, then lift the other. Do 8 to 12 on each side.'},
+hangk:{n:'Hanging knee raises',w:'Bar on top of the tall frame',a:'back arm neck hip',alt:['tummy'],h:'Hang from the bar. Lift your knees to hip height without swinging, then lower slowly.'},
+sapd:{n:'Straight-arm pull-down',w:'Pull-down cable, standing up',a:'back arm',alt:['blade'],u:STACK,h:'Stand facing the cable and lean forward a little. Hold the bar with your arms almost straight. Pull it down to your thighs in a big curve, then let it rise slowly. Do not bend your elbows to help.'},
+bird:{n:'Bird dog',w:'Mat on the floor',a:'arm knee',alt:['tummy'],h:'Kneel on your hands and knees. Reach one arm forward and the opposite leg back, hold for two seconds, then swap. Keep your back flat and your hips level. Do 8 to 12 on each side.'},
+swim:{n:'Swimming',w:'Mat on the floor',a:'back neck',alt:['bird'],h:'Lie on your front with your arms stretched forward. Lift your arms and legs a little and flutter them, like swimming. Keep looking at the mat. Go for 30 seconds. That is one set.'},
+ohtri:{n:'Overhead triceps press',w:'Bench with its back up, and 1 dumbbell',a:'arm neck',alt:['tri'],u:'kg',h:'Sit with your back against the bench. Hold one dumbbell above your head with both hands under the top end. Keep your elbows pointing up, lower it slowly behind your head, then push it back up. Start light, and check that the ends of the dumbbell are tight.'},
+thrust:{n:'Hip thrust',w:'Side of the bench and 1 dumbbell',a:'back knee hip',alt:['bridge'],u:'kg',h:'Sit on the floor with your shoulder blades against the side of the bench, and make sure the bench cannot slide. Hold a dumbbell across your hips. Push through your heels until your body is flat like a table, squeeze your bum, then lower slowly. Keep your chin tucked in.'},
 /* only used as gentler swaps */
 sit:{n:'Sit and stand',w:'Bench, no weight',a:'knee hip',h:'Stand in front of the bench with your arms forward. Sit down slowly, then stand up without using your hands.'},
 tummy:{n:'Tummy tighten',w:'Mat on the floor',a:''},bum:{n:'Bottom squeezes',w:'Mat on the floor',a:''},blade:{n:'Shoulder blade squeeze',w:'Mat on the floor',a:'arm'},thigh:{n:'Thigh squeezes',w:'Mat on the floor',a:''},ankle:{n:'Ankle pumps',w:'Mat on the floor',a:''}};
 for(const g of GENTLE)if(LIFT[g.f])LIFT[g.f].h=g.h;
-const LIFTDAYS=[['Chest and legs',['chest','squat','dips','lunge','dfly','tri','calf']],['Back and arms',['pullup','row','lat','row1','rfly','curlm','ezcurl','bridge']],['Full body',['incl','dead','lat','split','press','sider','kneer','hold']]];
+const LIFTDAYS=[['Chest and legs',['chest','squat','dips','lunge','dfly','ohtri','calf']],['Back and arms',['inv','row','lat','row1','rfly','curlm','icurl','thrust']],['Full body',['incl','dead','lat','split','press','sider','kneer','hold']]];
 /* the big lifts get 4 sets, the others 3; a gentle swap gets 2 */
 const BIG=['chest','squat','row','lat','incl','dead'];
 const SPARE=['bridge','tummy','bum','sit','calf','thigh','ankle'];
@@ -1015,16 +1127,104 @@ function gymList(ids){
   return ids.map(x=>{if(!hurts(LIFT[x].a))return{x};
     const g=[...(LIFT[x].alt||[]),...SPARE].find(y=>!hurts(LIFT[y].a)&&!used.has(y));if(!g)return null;used.add(g);return{x:g,was:x}}).filter(Boolean);
 }
+/* ---- choose muscles per day. MUS = muscle: name, exercises (best evidence first) ---- */
+const MUS={chest:['Chest',['chest','incl','dfly','push','dips','inclp','inclf','pullov']],back:['Back',['pullup','lat','inv','row','row1','bird','bentr','bandp','chinup','sapd','swim']],shoulder:['Shoulders',['press','sider','rfly','frontr','bentf','standp','shrug']],biceps:['Biceps',['curlm','icurl','conc','ezcurl','dbcurl','hammer']],triceps:['Triceps',['ohtri','pusht','dips','tri','kick','skull','bdip']],thigh:['Front thighs',['squat','bulg','lunge','split','smsq','stepup']],bum:['Bum and hamstrings',['thrust','dead','stepup','bridge','smrdl','march','clam','side','lunge']],calf:['Calves',['calf','calf1','calfs','smcalf']],tummy:['Tummy',['kneer','cris','hold','splk','dls','scis','roll','legp','hangk']]};
+/* what studies say: [main muscle, 3 top pick / 2 good pick / 1 useful extra, g = measured growth / w = measured how hard the muscle works / n = no direct study found, why, link] */
+const RATE=['','Useful extra','Good pick','Top pick'],KIND={g:'Studies measured muscle growth.',w:'Studies measured how hard the muscle works, not growth.',n:'We found no study that settles it.'};
+const GR='https://pmc.ncbi.nlm.nih.gov/articles/',EV={
+chest:['chest',3,'g','In a training study, the dumbbell press and the dumbbell fly grew the chest by about the same amount.','https://www.researchgate.net/publication/414126435'],
+dfly:['chest',3,'g','In a training study, the fly grew the chest about as much as the dumbbell press.','https://www.researchgate.net/publication/414126435'],
+incl:['chest',3,'g','In an 8-week study of beginners, the sloped press grew the upper chest more than the flat press did.','https://intjexersci.com/files/ijes/vol13/iss6/12.pdf'],
+dips:['triceps',2,'w','Bar dips make the triceps work harder than dips off a bench, and they use the chest too.',GR+'PMC9603242/'],
+ohtri:['triceps',3,'g','Over 12 weeks, overhead extensions grew the triceps about 1.4 times as much as push-downs. The study used a cable, not a dumbbell.','https://www.strongerbyscience.com/research-spotlight-triceps/'],
+tri:['triceps',2,'g','Push-downs do grow the triceps, but the overhead version grew them more in a 12-week study.','https://www.strongerbyscience.com/research-spotlight-triceps/'],
+pullup:['back',3,'w','In a test on 19 men, pull-ups and chin-ups made the big back muscles work hardest.','https://minds.wisconsin.edu/handle/1793/76924'],
+lat:['back',2,'w','Pull the bar down in front of you. How wide you hold it makes little difference.','https://doi.org/10.3390/jfmk11030315'],
+row:['back',2,'w','In a test of 10 shoulder exercises, a row on a sloped bench was one of the best for the side and back of the shoulders. It works your upper back as well.','https://www.acefitness.org/resources/pros/expert-articles/9074/smart-shoulder-solutions-an-evidence-based-approach-to-training-the-deltoids/'],
+chinup:['back',3,'w','In a test on 19 men, chin-ups made the big back muscles work just as hard as pull-ups.','https://minds.wisconsin.edu/handle/1793/76924'],
+inv:['back',2,'w','In a test on 19 men, this was in the best group for the muscles between your shoulder blades. Your feet carry part of your weight.','https://minds.wisconsin.edu/handle/1793/76924'],
+bandp:['back',2,'n','The same move as a pull-up, but the band carries some of your weight.',''],
+sapd:['back',1,'n','Works the big back muscles without tiring your biceps first.',''],
+bird:['back',1,'n','A gentle one for your lower back and balance.',''],
+swim:['back',1,'n','For your lower back and bum, with no equipment.',''],
+push:['chest',3,'g','In an 8-week study, push-ups grew the chest and triceps about as much as a light bench press.','https://houseofhypertrophy.com/bench-press-vs-push-up/'],
+inclp:['chest',2,'n','The same idea as the sloped Smith press, which did well for the upper chest, but each arm does its own work.',''],
+inclf:['chest',1,'n','A fly aimed at the upper chest.',''],
+pullov:['chest',1,'w','Works the chest more than the back, according to a 2026 review.','https://doi.org/10.3390/jfmk11030315'],
+bentr:['back',3,'w','In a test on 19 men, bent-over rows were in the best group for between the shoulder blades, and the best for the long muscles beside the spine.','https://minds.wisconsin.edu/handle/1793/76924'],
+pusht:['triceps',3,'w','In a test of 8 triceps exercises, this one made the triceps work hardest.','https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/'],
+kick:['triceps',2,'w','In a test of 8 triceps exercises, this came close behind triangle push-ups.','https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/'],
+skull:['triceps',1,'w','Works the triceps well, but came in below triangle push-ups, kickbacks and dips in a test of 8 exercises.','https://www.acefitness.org/certifiednewsarticle/3008/ace-study-identifies-best-triceps-exercises/'],
+bdip:['triceps',2,'w','Works the triceps, but less than bar dips, and it stretches the shoulder further back.',GR+'PMC9603242/'],
+frontr:['shoulder',1,'w','Mainly works the front of the shoulder, which chest presses already train.',GR+'PMC7503819/'],
+bentf:['shoulder',2,'n','The same move as the rear shoulder raise, but without the bench to hold you up.',''],
+standp:['shoulder',2,'n','The same move as the seated press, but your middle works to keep you steady.',''],
+shrug:['shoulder',1,'n','For the muscles between your neck and shoulders.',''],
+conc:['biceps',3,'w','In a test of 8 biceps exercises, this one made the biceps work hardest.','https://acewebcontent.azureedge.net/certifiednews/images/article/pdfs/ACE%20BicepsStudy.pdf'],
+dbcurl:['biceps',2,'w','A simple curl that works. One small test found bar curls make the biceps work a little harder.',GR+'PMC6047503/'],
+hammer:['biceps',1,'n','Shares the work with your forearms. We found no growth study comparing it with palm-up curls.',''],
+smsq:['thigh',2,'n','A squat with a bar that runs on rails, so you can go heavier without balancing it.',''],
+bulg:['thigh',2,'n','Hard on one leg at a time without needing heavy weights.',''],
+stepup:['bum',3,'w','A 2020 review of 16 studies found step-ups made the big bum muscle work hardest.','https://pmc.ncbi.nlm.nih.gov/articles/PMC7039033'],
+smrdl:['bum',2,'n','The same move as the dumbbell deadlift, on rails, so it is easier to add weight.',''],
+march:['bum',1,'n','A bridge on one leg at a time, with no weight.',''],
+clam:['bum',1,'n','A gentle one for the side of the hip.',''],
+side:['bum',1,'n','A gentle one for the side of the hip.',''],
+calf1:['calf',2,'n','A standing calf raise with all your weight on one leg, so it is harder without extra weight.',''],
+calfs:['calf',1,'g','Grew the deeper calf muscle, but hardly the big one, in a 12-week study.',GR+'PMC10753835/'],
+smcalf:['calf',2,'n','A standing calf raise that lets you add more weight.',''],
+cris:['tummy',3,'w','In a test of 13 tummy exercises, this came first for the front and second for the sides.','https://www.acefitness.org/getfit/studies/BestWorstAbExercises.pdf'],
+splk:['tummy',1,'w','Good for holding steady, but the front of the tummy worked less than in a normal crunch.','https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5318/abs-abs-abs/'],
+dls:['tummy',1,'n','A Pilates move for the whole tummy.',''],scis:['tummy',1,'n','A Pilates move for the tummy and the front of the hips.',''],roll:['tummy',1,'n','A Pilates move that also stretches your back.',''],legp:['tummy',1,'n','A harder plank that also works the bum.',''],
+hangk:['tummy',2,'n','The same move as knee raises on the tower, but harder, because you hang by your hands.',''],
+row1:['back',1,'n','Lets you work one side at a time.',''],
+press:['shoulder',3,'w','In a test of 10 exercises, this one made the front of the shoulder work hardest.','https://www.acefitness.org/resources/pros/expert-articles/9074/smart-shoulder-solutions-an-evidence-based-approach-to-training-the-deltoids/'],
+sider:['shoulder',3,'g','Side raises grew the side of the shoulder in people who already lift. Dumbbells did as well as cables.',GR+'PMC12277279/'],
+rfly:['shoulder',3,'w','In a test of 10 exercises, the seated version of this was one of the two best for the back of the shoulder.','https://www.acefitness.org/resources/pros/expert-articles/9074/smart-shoulder-solutions-an-evidence-based-approach-to-training-the-deltoids/'],
+curlm:['biceps',3,'g','Curls with your arms resting on a pad grew the biceps as well as curls with the arm held back.',GR+'PMC11906226/'],
+icurl:['biceps',3,'g','A 2025 study compared this with curls on a pad. This one grew the upper part of the biceps more, and the pad curl grew the lower part more, so they go well together.','https://barbend.com/experts-science-best-biceps-and-triceps-exercises/'],
+ezcurl:['biceps',2,'n','The curl studies we found show little difference between types, so use the one that feels best.',GR+'PMC7460162/'],
+squat:['thigh',3,'g','Squatting until the thighs are level with the floor grew all four front thigh muscles. The study used a barbell.',GR+'PMC9737272/'],
+split:['thigh',2,'w','Trains one leg at a time. In a 2020 review it also made the bum muscles work very hard.',GR+'PMC7039033/'],
+lunge:['thigh',2,'w','Trains one leg at a time. In a 2020 review it also made the bum muscles work very hard.',GR+'PMC7039033/'],
+thrust:['bum',3,'g','A 2025 review of 12 studies says to put this first if you want to grow the bum. The studies used a barbell.',GR+'PMC12018462/'],
+dead:['bum',2,'w','Works the lower back and legs together. Few studies have measured growth from it alone.',GR+'PMC7046193/'],
+bridge:['bum',1,'n','An easier version of the hip thrust, with no weight.',''],
+calf:['calf',3,'g','Standing calf raises grew the calves far more than seated ones over 12 weeks.',GR+'PMC10753835/'],
+kneer:['tummy',3,'w','In a test of 13 tummy exercises, this came first for the sides and second for the front.','https://www.acefitness.org/getfit/studies/BestWorstAbExercises.pdf'],
+hold:['tummy',2,'w','Pulling your belly in during the plank makes the tummy muscles work harder.',GR+'PMC7600276/']};
+/* a few exercises for each chosen muscle, taken in turns, at most 8 in total; big lifts first */
+/* exercises this person never wants; each is replaced by the next best one for the same muscle */
+const HANG=['pullup','chinup','bandp','hangk']; /* someone who dislikes one of these is not offered another */
+const noHang=y=>HANG.includes(y)&&HANG.some(x=>skip.includes(x));
+const cleanSkip=l=>Array.isArray(l)?[...new Set(l)].filter(x=>typeof x==='string'&&Object.hasOwn(EV,x)):[];
+function noSkip(ids){
+  const out=ids.filter(x=>!skip.includes(x));
+  return ids.map(x=>{if(!skip.includes(x))return x;
+    const y=MUS[EV[x][0]][1].filter(y=>EV[y][0]===EV[x][0]&&!skip.includes(y)&&!out.includes(y)&&!ids.includes(y)&&!noHang(y)).sort((p,q)=>EV[q][1]-EV[p][1])[0];if(y)out.push(y);return y}).filter(Boolean);
+}
+function pickFor(ms){
+  const per=[0,5,4,3][ms.length]||2,out=[];
+  for(let j=0;j<per;j++)for(const m of ms){const x=MUS[m][1].filter(y=>!out.includes(y)&&!skip.includes(y)&&!noHang(y))[0];if(x&&out.length<Math.max(8,ms.length))out.push(x)}
+  const w=x=>BIG.includes(x)||['pullup','inv','thrust'].includes(x)?0:['calf','tummy'].includes(EV[x][0])?2:1;return out.map((x,i)=>[x,i]).sort((p,q)=>w(p[0])-w(q[0])||p[1]-q[1]).map(p=>p[0]);
+}
+/* own choice for a weekday: m = muscles, x = exercises, n = the suggested day it started from */
+function cleanDay(d){
+  if(!d||typeof d!=='object'||!Array.isArray(d.x)||!Array.isArray(d.m))return;
+  const uniq=(l,o)=>[...new Set(l)].filter(v=>typeof v==='string'&&Object.hasOwn(o,v)),x=uniq(d.x,EV).slice(0,12),m=uniq(d.m,MUS);
+  return x.length?{m,x,n:[0,1,2].includes(d.n)?d.n:0}:undefined;
+}
+const cleanDays=o=>{const r={};for(const i of'0123456'){const d=cleanDay(o&&o[i]);if(d)r[i]=d}return r};
 const CARDIO={
 tread:{n:'Treadmill',a:''},
 cross:{n:'Cross-trainer',a:'arm',t:'Go easy for 5 minutes. Then 2 minutes steady and 1 minute harder, 7 times. Finish with 4 easy minutes.',g:'25 minutes at an easy pace, standing tall. Stop if it hurts.'},
 bike:{n:'Spin bike',a:'hip',t:'Set the saddle level with your hip. Go easy for 5 minutes, then 2 minutes steady and 1 minute harder, 7 times. Finish with 4 easy minutes.',g:'Set the saddle level with your hip and sit up tall. 20 to 25 minutes at an easy pace. Stop if it hurts.'},
 rower:{n:'Rowing machine',a:'back arm knee hip',t:'Row gently for 5 minutes. Then 4 minutes steady and 1 minute rest, 4 times. Finish with 5 gentle minutes. Push with your legs first, then pull, and keep your back straight.'}};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set=(k,v)=>{later();try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let plan=get('pilates15plan',FIRST),ticks=get('pilates15ticks',{}),kg=get('pilates15kg',{}),gym=get('pilates15gym',{}),cardio=get('pilates15cardio','tread');
+let plan=get('pilates15plan',FIRST),ticks=get('pilates15ticks',{}),kg=get('pilates15kg',{}),gym=get('pilates15gym',{}),cardio=get('pilates15cardio','tread'),days=cleanDays(get('pilates15days',{})),skip=cleanSkip(get('pilates15skip',[]));
 if(!Array.isArray(plan)||plan.length!==7||plan.some(x=>!TYPES[x]))plan=[...FIRST];
 const two=n=>String(n).padStart(2,'0'),keyOf=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
-const openLift=new Set();
+const openLift=new Set(),openMus=new Set();
 const openDay=new Set([keyOf(new Date())]);let shownDay=keyOf(new Date());
 function weekDates(){const m=new Date();m.setHours(12,0,0,0);m.setDate(m.getDate()-(m.getDay()+6)%7);return DAYS.map((_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})}
 function isDone(k,t){
@@ -1040,8 +1240,12 @@ function taskHtml(t,i,k,future){
     h='Weights: '+nm.toLowerCase();
     const swaps=ls.filter(l=>l.was).length,mins=Math.round((8+ls.reduce((s,l)=>s+l.sets*(BIG.includes(l.x)?2.1:1.7),0))/5)*5;
     txt=`About ${mins} minutes. Warm up on the bike for 5 minutes. Do 8 to 12 of each exercise per set. Pick a weight where the last 2 are hard but still tidy. When 12 feels easy on every set, go up one size.`+(swaps?` ${swaps===1?'One lift is':swaps+' lifts are'} swapped for a gentle move because of your sore area. Go light on those. Do the others as normal, but stop any that hurt.`:'')+(ls.length>5?' Short on time? Do the first 5.':'')+' Breathe out as you lift, and never hold your breath. Check that your bench stands firm first; one has a taped-up leg.';
-    list='<ul>'+ls.map(({x,was,sets})=>{const l=LIFT[x],id=k+x;
-      return `<li><details data-l="${id}"${openLift.has(id)?' open':''}><summary>${l.n}<small>${l.w}${was?' · gentle swap for '+LIFT[was].n.toLowerCase():''} · <i>How to</i></small></summary><div class="fb" data-f="${l.f||x}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(l.f||x)}</svg><canvas class="p3" hidden role="img" aria-label="3D figure doing the move. Slide sideways to turn him."></canvas></div><p>${l.h}</p></details><div class="setrow">${future?`<span>${sets} sets</span>`:Array.from({length:sets},(_,j)=>`<button data-set="${j+1}" data-x="${x}" aria-pressed="${(n[x]||0)>j}" aria-label="${l.n}, set ${j+1}">${j+1}</button>`).join('')}${l.u?`<label><input type="number" inputmode="decimal" min="0" step="0.5" data-kg="${x}" value="${esc(kg[x]??'')}" aria-label="Weight for ${l.n}, ${l.u}">${l.u}</label>`:''}</div></li>`}).join('')+'</ul>';
+    const d=days[i],cl=clash(i),own=was=>`${LIFT[was].n} (${RATE[EV[was][1]].toLowerCase()})`,ids=idsOf(i),opt=(l,q)=>`<optgroup label="${q}">${l.map(y=>ids.includes(y)?`<option disabled>${LIFT[y].n} (already in)</option>`:`<option value="${y}">${own(y)}</option>`).join('')}</optgroup>`,best=l=>[...l].sort((p,q)=>EV[q][1]-EV[p][1]);
+    const group=()=>Object.keys(MUS).map(m=>opt(best(MUS[m][1].filter(y=>EV[y][0]===m)),MUS[m][0])).join('');
+    list=`<details class="mus" data-m="${k}"${openMus.has(k)?' open':''}><summary>${d?'Your own choice':'Suggested for you'} · <i>Choose muscles</i></summary><p>Pick what you want to train. The app chooses the exercises with the best evidence, and repeats them every ${DAYS[i]}.</p><div class="chips">${Object.keys(MUS).map(m=>`<button data-mus="${m}" aria-pressed="${!!d&&d.m.includes(m)}">${MUS[m][0]}</button>`).join('')}</div>${d?`<button class="back" data-reset>Go back to the suggested workout</button>`:''}${skip.length?`<p>Never picked for you. Tap one to allow it again:</p><div class="chips">${skip.map(x=>`<button data-allow="${x}">${LIFT[x].n} ×</button>`).join('')}</div>`:''}</details>`
+      +cl.map(c=>`<p class="warn">${c[0]} also trains your ${join(c[1])}. Muscles need about a day of rest, so change one of the two days if you can.</p>`).join('')
+      +'<ul>'+ls.map(({x,was,sets})=>{const l=LIFT[x],id=k+x,src=was||x,e=EV[x];
+      return `<li><details data-l="${id}"${openLift.has(id)?' open':''}><summary>${l.n}<small>${l.w}${was?' · gentle swap for '+LIFT[was].n.toLowerCase():e?' · '+RATE[e[1]]:''} · <i>How to, or swap</i></small></summary><div class="fb" data-f="${l.f||x}"><svg viewBox="0 0 120 60" aria-hidden="true">${svg(l.f||x)}</svg><canvas class="p3" hidden role="img" aria-label="3D figure doing the move. Slide sideways to turn him."></canvas></div><p>${l.h}</p>${e&&!was?`<p class="why"><b>${RATE[e[1]]} for ${MUS[e[0]][0].toLowerCase()}.</b> ${e[3]} ${KIND[e[2]]}${e[4]?` <a href="${e[4]}" target="_blank" rel="noopener">See the study</a>`:''}</p>`:''}<label class="swap">Swap for <select data-swap="${src}"><option value="">Keep ${LIFT[src].n.toLowerCase()}</option>${MUS[EV[src][0]][1].length>1?opt(best(MUS[EV[src][0]][1].filter(y=>y!==src)),MUS[EV[src][0]][0]):''}${ids.length>1?'<option value="-">Leave it out</option>':''}<option value="!">I don\'t like it: never pick it</option></select></label></details><div class="setrow">${future?`<span>${sets} sets</span>`:Array.from({length:sets},(_,j)=>`<button data-set="${j+1}" data-x="${x}" aria-pressed="${(n[x]||0)>j}" aria-label="${l.n}, set ${j+1}">${j+1}</button>`).join('')}${l.u?`<label><input type="number" inputmode="decimal" min="0" step="0.5" data-kg="${x}" value="${esc(kg[x]??'')}" aria-label="Weight for ${l.n}, ${l.u}">${l.u}</label>`:''}</div></li>`}).join('')+'</ul>'+(ids.length<12?`<label class="swap">Add an exercise <select data-add><option value="">Choose one</option>${group()}</select></label>`:'');
     if(!future)list+='<p>Tap a number after each set. The rest timer starts by itself.</p>';
   }else if(t==='run'){
     const can=Object.keys(CARDIO).filter(c=>!hurts(CARDIO[c].a)),c=can.includes(cardio)?cardio:'tread';
@@ -1053,7 +1257,18 @@ function taskHtml(t,i,k,future){
   else{h='Stretch: 5 minutes';txt=sore.length?'Five gentle, easy moves to loosen up.':'Five easy stretches to finish off.';go='<button class="start" data-go="S">Start stretch</button>'}
   return `<div class="task"><h3>${h}</h3><p>${txt}</p>${list}<div class="acts">${future?'':go+`<button data-tick="${t}" aria-pressed="${on}">${on?'Done ✓':'Mark as done'}</button>`}</div></div>`;
 }
-function gymDay(i){const n=plan.slice(0,i).filter(x=>TYPES[x][1].includes('weights')).length%3,[nm,ids]=LIFTDAYS[n];return{nm,list:gymList(ids).map(l=>({...l,sets:l.was?2:BIG.includes(l.x)?4:3}))}}
+const turnNo=i=>plan.slice(0,i).filter(x=>TYPES[x][1].includes('weights')).length%3,idsOf=i=>days[i]?days[i].x:noSkip(LIFTDAYS[turnNo(i)][1]);
+const join=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+function dayName(i){const d=days[i];if(!d||!d.m.length)return LIFTDAYS[d?d.n:turnNo(i)][0];
+  const l=d.m.map((m,j)=>j?MUS[m][0].toLowerCase():MUS[m][0]);return join(l).length<=38?join(l):l[0]+', '+l[1]+' and more'}
+/* muscles that the weights day before or after also trains */
+function clash(i){
+  const on=j=>TYPES[plan[j]][1].includes('weights')?new Set(idsOf(j).map(x=>EV[x][0])):new Set(),me=on(i);
+  return [(i+6)%7,(i+1)%7].map(j=>[DAYS[j],[...on(j)].filter(m=>me.has(m)).map(m=>MUS[m][0].toLowerCase())]).filter(x=>x[1].length);
+}
+/* change one weekday's list, keeping what it was based on */
+function editDay(i,fn){const d=days[i]||{m:[],x:idsOf(i),n:turnNo(i)},x=fn([...d.x]);if(x.length){days={...days,[i]:{...d,x}};set('pilates15days',days)}renderWeek()}
+function gymDay(i){const nm=dayName(i),ids=idsOf(i);return{nm,list:gymList(ids).map(l=>({...l,sets:l.was?2:BIG.includes(l.x)?4:3}))}}
 /* a weights session goes in the log as one entry, timed from the first set you tap */
 function logGym(k,i){
   const g=gym[k];if(!g||!g.at||g.id||k!==keyOf(new Date()))return;
@@ -1099,14 +1314,22 @@ function showTab(t){
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.t)});
 $('gentleLine').addEventListener('click',e=>{if(e.target.closest('[data-sore]'))showTab('vWork')});
-$('plan').addEventListener('toggle',e=>{const d=e.target,[st,v]=d.dataset.l?[openLift,d.dataset.l]:[openDay,d.dataset.k];if(v)d.open?st.add(v):st.delete(v)},true);
+$('plan').addEventListener('toggle',e=>{const d=e.target,[st,v]=d.dataset.l?[openLift,d.dataset.l]:d.dataset.m?[openMus,d.dataset.m]:[openDay,d.dataset.k];if(v)d.open?st.add(v):st.delete(v)},true);
 $('plan').addEventListener('change',e=>{const x=e.target;
   if(x.dataset.kg){if(x.value==='')delete kg[x.dataset.kg];else kg[x.dataset.kg]=x.value;set('pilates15kg',kg)}
+  else if(x.dataset.swap){const i=+x.closest('details[data-k]').dataset.i,k=x.closest('details[data-k]').dataset.k,o=x.dataset.swap,v=x.value;if(!v)return;
+    if(v==='!'){skip=[...skip,o];set('pilates15skip',skip);days={...days};for(const j in days){const l=noSkip(days[j].x);if(l.length)days[j]={...days[j],x:l};else delete days[j]}set('pilates15days',days);renderWeek();return}
+    if(v!=='-')openLift.add(k+v);editDay(i,l=>v==='-'?l.filter(y=>y!==o):l.map(y=>y===o?v:y))}
+  else if('add' in x.dataset){const i=+x.closest('details[data-k]').dataset.i;if(x.value)editDay(i,l=>[...l,x.value])}
   else if('cardio' in x.dataset){cardio=x.value;set('pilates15cardio',cardio);renderWeek()}
   else if(x.dataset.day){plan[+x.dataset.day]=x.value;set('pilates15plan',plan);renderWeek()}});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   const day=b.closest('details[data-k]');
-  if(b.dataset.set)tapSet(day.dataset.k,+day.dataset.i,b.dataset.x,+b.dataset.set);
+  if(b.dataset.mus){const i=+day.dataset.i,m=b.dataset.mus,had=days[i]?days[i].m:[],ms=Object.keys(MUS).filter(y=>y===m?!had.includes(m):had.includes(y));
+    days={...days};const l=pickFor(ms);if(l.length)days[i]={m:ms,x:l,n:turnNo(i)};else delete days[i];set('pilates15days',days);renderWeek();$('plan').querySelector(`details[data-i="${i}"] [data-mus="${m}"]`)?.focus({preventScroll:true})}
+  else if(b.dataset.allow){skip=skip.filter(x=>x!==b.dataset.allow);set('pilates15skip',skip);renderWeek()}
+  else if('reset' in b.dataset){days={...days};delete days[+day.dataset.i];set('pilates15days',days);renderWeek()}
+  else if(b.dataset.set)tapSet(day.dataset.k,+day.dataset.i,b.dataset.x,+b.dataset.set);
   else if(b.dataset.tick){const k=day.dataset.k,t=b.dataset.tick,on=!isDone(k,t);ticks[k]={...ticks[k],[t]:on};set('pilates15ticks',ticks);
     if(t==='weights'){stopRest();const g=gym[k];if(on)logGym(k,+day.dataset.i);else if(g&&g.id){const s=L[g.id];delete g.id;set('pilates15gym',gym);if(s)put({...s,del:true})}}
     renderWeek()}
@@ -1287,14 +1510,14 @@ function restore(text){
   const T=obj(D.pilates15ticks);for(const k in T)if(isDay(k))ticks[k]={...obj(T[k]),...ticks[k]};set('pilates15ticks',ticks);
   const Y=obj(D.pilates15gym);for(const k in Y)if(isDay(k)&&!gym[k]&&obj(Y[k]).n)gym[k]=Y[k];set('pilates15gym',gym);
   const W=obj(D.pilates15kg);for(const k in W)if(LIFT[k]&&(kg[k]==null||kg[k]==='')&&Number.isFinite(parseFloat(W[k])))kg[k]=W[k];set('pilates15kg',kg);
-  for(const k of[PRE,'pilates15plan','pilates15sore','pilates15cardio'])if(localStorage.getItem(k)===null&&D[k]!=null)set(k,D[k]);
+  for(const k of[PRE,'pilates15plan','pilates15sore','pilates15cardio','pilates15days','pilates15skip'])if(localStorage.getItem(k)===null&&D[k]!=null)set(k,D[k]);
   return n;
 }
 /* ---- online saving: the same Supabase sign-in as My invoices and the DB Board Designer ----
    Each device keeps its own full copy and works without internet. When online, three copies are compared (this device, online,
    and what both agreed on last time), so whatever changed on either side is kept. */
 const CK='pilates15c-';
-const mineNow=()=>({log:L,ticks,kg,gym,plan:localStorage.getItem('pilates15plan')===null?undefined:plan,sore:localStorage.getItem('pilates15sore')===null?undefined:sore,cardio:localStorage.getItem('pilates15cardio')===null?undefined:cardio});
+const mineNow=()=>({log:L,ticks,kg,gym,days,skip,plan:localStorage.getItem('pilates15plan')===null?undefined:plan,sore:localStorage.getItem('pilates15sore')===null?undefined:sore,cardio:localStorage.getItem('pilates15cardio')===null?undefined:cardio});
 const J=x=>JSON.stringify(x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,k)=>(o[k]=x[k],o),{}):x);
 const pickOne=(me,base,net)=>J(me)===J(base)?net:me; /* changed here since last time? then this device wins */
 function merge3(me,base,net){
@@ -1304,6 +1527,8 @@ function merge3(me,base,net){
   flat('ticks',(m,b,n,x)=>{if(!isDay(x))return;const o={};for(const t of new Set([...Object.keys(obj(m)),...Object.keys(obj(n))])){const v=pickOne(obj(m)[t],obj(b)[t],obj(n)[t]);if(v!==undefined)o[t]=!!v}return o});
   flat('kg',(m,b,n,x)=>{const v=pickOne(m,b,n);return LIFT[x]&&(v===''||Number.isFinite(parseFloat(v)))?v:undefined});
   flat('gym',(m,b,n,x)=>{const v=pickOne(m,b,n);return isDay(x)&&v&&typeof v==='object'&&obj(v.n)===v.n?v:undefined});
+  /* a device still on the older app version sends no days at all: that is not the same as clearing them */
+  if(net.days===undefined)net={...net,days:base.days,skip:base.skip};out.skip=[...new Set([...cleanSkip(me.skip),...cleanSkip(net.skip)])].filter(x=>pickOne(cleanSkip(me.skip).includes(x),cleanSkip(base.skip).includes(x),cleanSkip(net.skip).includes(x))).sort();flat('days',(m,b,n,x)=>/^[0-6]$/.test(x)?cleanDay(pickOne(m,b,n)):undefined);
   const pl=pickOne(me.plan,base.plan,net.plan),so=pickOne(me.sore,base.sore,net.sore),ca=pickOne(me.cardio,base.cardio,net.cardio);
   if(Array.isArray(pl)&&pl.length===7&&pl.every(x=>typeof x==='string'&&Object.hasOwn(TYPES,x)))out.plan=pl;
   if(Array.isArray(so))out.sore=so.filter(x=>['back','neck','arm','hip','knee'].includes(x));if(typeof ca==='string'&&Object.hasOwn(CARDIO,ca))out.cardio=ca;return out;
@@ -1322,7 +1547,7 @@ const noNet=e=>!navigator.onLine||/fetch|network|load failed|timeout|offline/i.t
 function apply(m){
   cloud.quiet=true;const auto=S.w===nextW();
   try{
-    L=m.log;ticks=m.ticks;kg=m.kg;gym=m.gym;keep();set('pilates15ticks',ticks);set('pilates15kg',kg);set('pilates15gym',gym);
+    L=m.log;ticks=m.ticks;kg=m.kg;gym=m.gym;days=m.days;skip=m.skip;set('pilates15days',days);set('pilates15skip',skip);keep();set('pilates15ticks',ticks);set('pilates15kg',kg);set('pilates15gym',gym);
     if(m.plan){plan=[...m.plan];set('pilates15plan',plan)}if(m.cardio){cardio=m.cardio;set('pilates15cardio',cardio)}
     if(m.sore&&J(m.sore)!==J(sore)){sore=m.sore;set('pilates15sore',sore)}
     if(S.phase==='idle'){toStart(auto?nextW():S.w);draw()}renderLog();if(!$('vWeek').hidden)renderWeek();
