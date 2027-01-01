@@ -51,6 +51,10 @@ label,.lab{display:grid;gap:5px;font-weight:800}
 .pts{font-family:"Lilita One",sans-serif;font-size:24px}
 .warn{background:#e0245e;color:#fff;border-radius:12px;padding:10px 14px}
 .scene{margin:0 -16px;display:block;width:calc(100% + 32px)}
+#voice{position:fixed;inset:auto 0 0;background:var(--card);border-top:2.5px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));z-index:5}
+#voice>div{max-width:612px;margin:0 auto;display:flex;gap:10px;align-items:center}#voice p{flex:1;font-size:15px;line-height:1.25}
+#voice button{min-height:46px;padding:6px 13px;flex:none}#voice button[aria-pressed=true]{background:#0b7a4b;color:#fff}#voice[hidden]{display:none}
+body.talk #app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 @keyframes rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .plank{animation:rock 4s ease-in-out infinite;transform-origin:200px 150px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -58,6 +62,7 @@ label,.lab{display:grid;gap:5px;font-weight:800}
 </head>
 <body>
 <main id="app"><h1>Fair Game</h1><p>Loading…</p></main>
+<section id="voice" aria-label="Talking" hidden><div><button id="vMic" aria-pressed="false">🎤 Talk</button><p id="vTxt" role="status"></p><button id="vEar" aria-label="Hear the others">🔊</button></div></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="../db-board/config.js"></script>
 <script src="questions.js"></script>
@@ -158,7 +163,7 @@ function connect(code){
   if(!window.supabase||!window.DBB_CONFIG)return;
   sb=sb||supabase.createClient(DBB_CONFIG.SUPABASE_URL,DBB_CONFIG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"fair-game"}});
   const c=ch=sb.channel("fair-game-"+code,{config:{broadcast:{self:false}}});
-  c.on("broadcast",{event:"m"},({payload})=>{if(c===ch&&payload)try{H?hostGet(payload):guestGet(payload)}catch(e){console.warn(e)}})
+  c.on("broadcast",{event:"m"},({payload})=>{if(c===ch&&payload)try{if(payload.t==="v")return hear(payload);H?hostGet(payload):guestGet(payload)}catch(e){console.warn(e)}})
    .subscribe(s=>{if(c!==ch)return;const was=netOk;netOk=s==="SUBSCRIBED";if(netOk&&!was)H?push():hello();if(was!==netOk)render()});
 }
 function disconnect(){if(ch&&sb)sb.removeChannel(ch);ch=null;netOk=false}
@@ -311,6 +316,94 @@ let lock;const wake=async()=>{try{if(G&&document.visibilityState==="visible"&&!l
 document.addEventListener("visibilitychange",()=>{wake();if(!document.hidden&&G)H?push():hello()});
 function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-ZA";u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
 
+/* ---------- talking ----------
+   The voice travels over the same live channel as the game, in small squeezed pieces
+   (a fifth of a second each), because normal internet calls are blocked on some networks.
+   Nothing is recorded or kept. Silence is not sent. */
+const RATE=16000,FRAME=3200;
+const STEP=[7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767];
+const IDX=[-1,-1,-1,-1,2,4,6,8];
+function adStep(st,c){const s=STEP[st.i];let d=s>>3;if(c&4)d+=s;if(c&2)d+=s>>1;if(c&1)d+=s>>2;st.p=clamp(st.p+(c&8?-d:d),-32768,32767);st.i=clamp(st.i+IDX[c&7],0,88);return st.p}
+function squeeze(f,st){
+  const o=new Uint8Array(f.length/2),h={p:st.p,i:st.i};
+  for(let n=0;n<f.length;n++){
+    const x=clamp(Math.round(f[n]*32767),-32768,32767),s=STEP[st.i];let d=x-st.p,c=0;
+    if(d<0){c=8;d=-d}
+    if(d>=s){c|=4;d-=s}if(d>=s>>1){c|=2;d-=s>>1}if(d>=s>>2)c|=1;
+    adStep(st,c);o[n>>1]|=n&1?c<<4:c;
+  }
+  let b="";for(const x of o)b+=String.fromCharCode(x);
+  return{p:h.p,i:h.i,d:btoa(b)};
+}
+function unsqueeze(m){
+  const b=atob(m.d),st={p:clamp(+m.p||0,-32768,32767),i:clamp(Math.round(+m.i)||0,0,88)},f=new Float32Array(b.length*2);
+  for(let n=0;n<b.length;n++){const x=b.charCodeAt(n);f[2*n]=adStep(st,x&15)/32768;f[2*n+1]=adStep(st,x>>4)/32768}
+  return f;
+}
+const audio=()=>{ac=ac||new (window.AudioContext||webkitAudioContext)();if(ac.state!=="running")ac.resume().catch(()=>{});return ac};
+addEventListener("pointerdown",()=>{if(G)try{audio()}catch(e){}},{passive:true});     // phones only play sound after a tap
+let mic=null,micBusy=false,micErr="",ear=load("fg-ear",true);const talk={},queue={};
+const vb=document.getElementById("voice"),vMic=document.getElementById("vMic"),vTxt=document.getElementById("vTxt"),vEar=document.getElementById("vEar");
+async function micOn(){
+  if(mic||micBusy)return;micBusy=true;micErr="";voiceBar();
+  let stream;
+  try{
+    const a=audio();
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+    if(!a.fgW){const u=URL.createObjectURL(new Blob(['registerProcessor("fg",class extends AudioWorkletProcessor{process(i){const c=i[0][0];if(c)this.port.postMessage(c.slice());return true}})'],{type:"text/javascript"}));await a.audioWorklet.addModule(u);URL.revokeObjectURL(u);a.fgW=true}
+    if(!G||!ch)throw new Error("left");
+    const src=a.createMediaStreamSource(stream),w=new AudioWorkletNode(a,"fg"),mute=a.createGain();mute.gain.value=0;
+    src.connect(w).connect(mute).connect(a.destination);
+    const ratio=a.sampleRate/RATE,st={p:0,i:0};let sum=0,cnt=0,pos=0,out=new Float32Array(FRAME),n=0,floor=.004,hang=0,prev=null;
+    w.port.onmessage=({data})=>{
+      for(const x of data){
+        sum+=x;cnt++;pos++;
+        if(pos>=ratio){pos-=ratio;out[n++]=sum/cnt;sum=cnt=0;
+          if(n===FRAME){
+            let e=0;for(const y of out)e+=y*y;e=Math.sqrt(e/FRAME);
+            floor+=(e-floor)*(e<floor?.3:.003);
+            const loud=e>Math.max(.008,floor*2.5);
+            if(loud){if(!hang&&prev)voice(prev,st);hang=4}else if(hang)hang--;
+            if(loud||hang)voice(out,st);
+            prev=out;out=new Float32Array(FRAME);n=0;
+          }}
+      }
+    };
+    stream.getAudioTracks()[0].onended=micOff;
+    mic={stream,src,w,mute};
+  }catch(e){
+    stream?.getTracks().forEach(t=>t.stop());
+    micErr=e.name==="NotAllowedError"?"The microphone is blocked. Allow it for this page in your browser's settings.":e.name==="NotFoundError"?"No microphone found.":e.message==="left"?"":"The microphone couldn't start. Try again.";
+  }
+  micBusy=false;voiceBar();
+}
+function voice(f,st){talk[DEV]=Date.now();send({t:"v",dev:DEV,...squeeze(f,st)})}
+function micOff(){if(!mic)return;mic.w.port.onmessage=null;mic.stream.getTracks().forEach(t=>t.stop());mic.src.disconnect();mic.w.disconnect();mic.mute.disconnect();mic=null;voiceBar()}
+function hear(m){
+  if(!G||m.dev===DEV||typeof m.dev!=="string"||typeof m.d!=="string"||m.d.length>12000||!G.players.some(p=>p.dev===m.dev))return;
+  talk[m.dev]=Date.now();
+  if(H)H.seen[m.dev]=Date.now();
+  if(!ear)return;
+  const a=audio();if(a.state!=="running")return;
+  const f=unsqueeze(m),b=a.createBuffer(1,f.length,RATE);b.copyToChannel(f,0);
+  let t=queue[m.dev]||0;if(t<a.currentTime+.02)t=a.currentTime+.25;      // small cushion for a bumpy connection
+  if(t>a.currentTime+1.6)return;                                          // too far behind: skip to catch up
+  const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(t);queue[m.dev]=t+b.duration;
+}
+function voiceBar(){
+  const on=!!(G&&screen==="game"&&netOk);vb.hidden=!on;document.body.classList.toggle("talk",on);
+  if(!G&&mic)return micOff();
+  if(!on)return;
+  const set=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+  set(vMic,micBusy?"🎤 …":mic?"🎤 Mic is on":"🎤 Talk");vMic.setAttribute("aria-pressed",!!mic);
+  set(vEar,ear?"🔊":"🔇");vEar.setAttribute("aria-label",ear?"Stop hearing the others":"Hear the others");
+  const now=Date.now(),who=[...new Set(G.players.map(p=>p.dev))].filter(d=>d!==DEV&&now-(talk[d]||0)<900).map(d=>G.players.filter(p=>p.dev===d).map(p=>p.name).join(" & "));
+  set(vTxt,micErr||(!ear?"You can't hear the others. Tap 🔇 to hear them.":who.length?who.join(", ")+(who.length>1||/ & /.test(who[0])?" are":" is")+" talking":ac&&ac.state!=="running"?"Tap anywhere to hear the others.":mic?(now-(talk[DEV]||0)<700?"They can hear you":"Just speak. Tap the mic to switch it off."):"Tap Talk so the others can hear you."));
+}
+vMic.onclick=()=>mic?micOff():micOn();
+vEar.onclick=()=>{ear=!ear;save("fg-ear",ear);voiceBar()};
+setInterval(voiceBar,300);
+
 /* ---------- what you see ---------- */
 const av=p=>`<span class="av" aria-hidden="true">${esc(p.av)}</span>`;
 const scene=`<svg class="scene" viewBox="0 0 400 210" role="img" aria-label="A big player and a small player balancing on a see-saw">
@@ -396,7 +489,7 @@ function render(){
     if(k!==lastKey)scrollTo(0,0);
     const im=app.querySelector(".pic");if(im)im.onerror=()=>{im.hidden=true;const c=document.getElementById("clue");if(c){c.hidden=false;c.textContent="The picture didn't load. "+c.textContent}};
   }
-  lastKey=k;if(H)fx();wake();banner();tick();
+  lastKey=k;if(H)fx();wake();banner();tick();voiceBar();
 }
 function go(s){screen=s;render()}
 function startEdit(p){edit=p?{...p}:{id:uid(),isNew:true,name:"",age:"",g:"m",adj:0,av:pick(AV.filter(a=>!me.some(m=>m.av===a)))||AV[0]};edit.from=screen;go("edit")}
