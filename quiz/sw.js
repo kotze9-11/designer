@@ -1,5 +1,5 @@
 // Keeps a copy of the game so it still opens with a poor signal. Always tries the internet first.
-const C="fair-game-2",F=["./","index.html","questions.js","../db-board/config.js","icon-192.png"];
+const C="fair-game-3",F=["./","index.html","questions.js","../db-board/config.js","icon-192.png"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.allSettled(F.map(f=>c.add(f)))))});
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("fair-game-")&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

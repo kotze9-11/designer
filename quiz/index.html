@@ -32,6 +32,9 @@ label,.lab{display:grid;gap:5px;font-weight:800}
 .chips button{min-height:44px;padding:6px 13px}
 .chips button[aria-pressed=true]{background:#1957c9;color:#fff}
 .av{width:46px;height:46px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:27px;line-height:1;flex:none;border:2.5px solid var(--line)}
+.av{overflow:hidden}.av img{width:100%;height:100%;object-fit:cover;display:block}.av.big{width:88px;height:88px;font-size:50px}
+.file{position:relative;display:inline-flex;align-items:center;min-height:48px;padding:8px 14px;border:2.5px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;overflow:hidden}.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.file:focus-within{outline:4px solid var(--blue);outline-offset:2px}
+#cv{width:min(100%,300px);aspect-ratio:1;border-radius:50%;border:3px solid var(--line);margin:0 auto;display:block;touch-action:none;cursor:grab;background:var(--soft)}input[type=range]{width:100%;height:44px;accent-color:#e0245e}
 .avs button{width:50px;height:50px;padding:0;font-size:26px}
 .ppl{display:grid;gap:9px;margin:0;padding:0;list-style:none}
 .ppl li{display:flex;gap:11px;align-items:center}.ppl .nm{flex:1;overflow-wrap:anywhere;font-weight:800}
@@ -152,9 +155,19 @@ let used=load("fg-used",[]);           // questions already asked from this phon
 let sound=load("fg-sound",true);
 const band=a=>a<=6?1:a<=9?2:a<=12?3:a<=17?4:5;
 const lvl=p=>clamp(band(p.age)+(p.adj||0),1,5);
-const pub=p=>({id:p.id,name:p.name,av:p.av,g:p.g,lvl:lvl(p)});
+const pub=p=>({id:p.id,name:p.name,av:p.av,g:p.g,lvl:lvl(p),ph:p.photo?p.ph:""});
 const AV=["🦁","🐘","🦒","🦏","🐧","🦈","🐬","🦄","🦖","🐝","🦊","🐙","🐢","🦉","🐶","🐱"];
 const WHO={m:"he",f:"she",x:"they"};
+
+/* Photos: kept small on the owner's phone, and sent once to each phone that is in the same game. */
+const FACE={},sentAt={};
+const okPhoto=x=>typeof x==="string"&&x.length<30000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x);
+const photoOf=p=>{if(!p.ph)return"";const o=me.find(x=>x.id===p.id);return o?.photo||FACE[p.id+p.ph]||""};
+function faces(m){
+  if(m.t==="want"){const p=me.find(x=>x.id===m.id);if(p?.photo&&p.ph===m.ph&&Date.now()-(sentAt[p.id]||0)>1500){sentAt[p.id]=Date.now();send({t:"face",id:p.id,ph:p.ph,img:p.photo})}return true}
+  if(m.t==="face"){if(G?.players.some(p=>p.id===m.id&&p.ph===m.ph)&&okPhoto(m.img)&&!FACE[m.id+m.ph]){FACE[m.id+m.ph]=m.img;render()}return true}
+}
+const askFaces=()=>{if(G&&netOk)for(const p of G.players)if(p.ph&&p.dev!==DEV&&!photoOf(p)&&!G.away?.includes(p.id))send({t:"want",id:p.id,ph:p.ph})};
 
 /* ---------- connection: every phone in a game shares one live channel ---------- */
 let sb=null,ch=null,netOk=false,lastMsg=0;
@@ -163,7 +176,7 @@ function connect(code){
   if(!window.supabase||!window.DBB_CONFIG)return;
   sb=sb||supabase.createClient(DBB_CONFIG.SUPABASE_URL,DBB_CONFIG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false,storageKey:"fair-game"}});
   const c=ch=sb.channel("fair-game-"+code,{config:{broadcast:{self:false}}});
-  c.on("broadcast",{event:"m"},({payload})=>{if(c===ch&&payload)try{if(payload.t==="v")return hear(payload);H?hostGet(payload):guestGet(payload)}catch(e){console.warn(e)}})
+  c.on("broadcast",{event:"m"},({payload})=>{if(c===ch&&payload)try{if(payload.t==="v")return hear(payload);if(faces(payload))return;H?hostGet(payload):guestGet(payload)}catch(e){console.warn(e)}})
    .subscribe(s=>{if(c!==ch)return;const was=netOk;netOk=s==="SUBSCRIBED";if(netOk&&!was)H?push():hello();if(was!==netOk)render()});
 }
 function disconnect(){if(ch&&sb)sb.removeChannel(ch);ch=null;netOk=false}
@@ -260,8 +273,8 @@ function hostGet(m){
   const fresh=!H.seen[m.dev]||Date.now()-H.seen[m.dev]>16000;H.seen[m.dev]=Date.now();let ch=fresh;
   for(const p of (Array.isArray(m.players)?m.players:[]).slice(0,8)){
     if(!p||typeof p.id!=="string"||H.kicked.includes(p.id))continue;
-    const c={id:p.id.slice(0,12),name:String(p.name||"Player").slice(0,16),av:AV.includes(p.av)?p.av:AV[0],g:WHO[p.g]?p.g:"x",lvl:clamp(Math.round(+p.lvl)||3,1,5)},o=P(c.id);
-    if(o){if(o.dev!==m.dev)continue;if(["name","av","g","lvl"].some(k=>o[k]!==c[k])){Object.assign(o,c);ch=true}}
+    const c={id:p.id.slice(0,12),name:String(p.name||"Player").slice(0,16),av:AV.includes(p.av)?p.av:AV[0],g:WHO[p.g]?p.g:"x",lvl:clamp(Math.round(+p.lvl)||3,1,5),ph:/^[a-z0-9]{1,10}$/.test(p.ph)?p.ph:""},o=P(c.id);
+    if(o){if(o.dev!==m.dev)continue;if(["name","av","g","lvl","ph"].some(k=>o[k]!==c[k])){Object.assign(o,c);ch=true}}
     else if(G.players.length<16){const on=G.phase!=="lobby"&&G.players.length;G.players.push({...c,dev:m.dev,score:0,n:on?Math.min(...G.players.map(x=>x.n)):0,right:0});ch=true}
   }
   if(ch)push();
@@ -288,7 +301,7 @@ function guestGet(m){
 const hello=()=>send({t:"hello",dev:DEV,players:me.map(pub)});
 let beat=0;
 setInterval(()=>{
-  beat++;
+  beat++;if(beat%4===2)askFaces();
   if(H&&G){
     if(H.until&&!G.paused&&Date.now()>H.until){
       if(G.phase==="pick"&&!G.loading)return choose("");
@@ -405,7 +418,8 @@ vEar.onclick=()=>{ear=!ear;save("fg-ear",ear);voiceBar()};
 setInterval(voiceBar,300);
 
 /* ---------- what you see ---------- */
-const av=p=>`<span class="av" aria-hidden="true">${esc(p.av)}</span>`;
+const avIn=(p,i)=>i?`<img src="${esc(i)}" alt="">`:esc(p.av);
+const av=p=>`<span class="av" aria-hidden="true">${avIn(p,photoOf(p))}</span>`;
 const scene=`<svg class="scene" viewBox="0 0 400 210" role="img" aria-label="A big player and a small player balancing on a see-saw">
 <path d="M0 190Q100 168 200 186T400 180V210H0z" fill="#1957c9"/><path d="M200 146L172 190H228z" fill="#e0245e" stroke="#241a35" stroke-width="4" stroke-linejoin="round"/>
 <g class="plank"><rect x="36" y="140" width="328" height="13" rx="6" fill="#fff" stroke="#241a35" stroke-width="4"/>
@@ -430,9 +444,11 @@ edit(){
   <div class="two"><label>Age<input type="number" id="pa" min="3" max="110" inputmode="numeric" value="${esc(e.age)}" required></label>
   <label>Boy or girl<select id="pg">${[["m","Boy / man"],["f","Girl / woman"],["x","Rather not say"]].map(o=>`<option value="${o[0]}"${e.g===o[0]?" selected":""}>${o[1]}</option>`).join("")}</select></label></div>
   <div class="lab">Questions<div class="chips">${[[-1,"Easier"],[0,"Right for age"],[1,"Harder"]].map(o=>`<button type="button" data-a="adj" data-v="${o[0]}" aria-pressed="${(e.adj||0)===o[0]}">${o[1]}</button>`).join("")}</div></div>
-  <div class="lab">Pick a face<div class="chips avs">${AV.map(x=>`<button type="button" data-a="face" data-v="${x}" aria-pressed="${e.av===x}">${x}</button>`).join("")}</div></div>
-  <button class="go">Save</button></form><p class="small">The age stays on this phone. Only the question level is shared with the other phones.</p>
+  <div class="lab">Your picture<div class="row"><span class="av big" aria-hidden="true">${avIn(e,e.photo)}</span><div class="chips grow"><label class="file">📷 Take a photo<input type="file" id="fCam" accept="image/*" capture="user"></label><label class="file">🖼️ Choose a photo<input type="file" id="fPick" accept="image/*"></label></div></div>${e.err?`<p class="warn" role="alert">${esc(e.err)}</p>`:""}</div>
+  <div class="lab">${e.photo?"Or use an animal instead":"Or pick an animal"}<div class="chips avs">${AV.map(x=>`<button type="button" data-a="face" data-v="${x}" aria-pressed="${!e.photo&&e.av===x}">${x}</button>`).join("")}</div></div>
+  <button class="go">Save</button></form><p class="small">The age stays on this phone. Only the question level is shared with the other phones. A photo is shown only to the phones in your game.</p>
   <div class="row"><button data-a="back">Cancel</button>${e.isNew?"":`<button data-a="del">Remove this player</button>`}</div>`},
+crop(){return `<h2>Fit your photo</h2><section class="card"><p>Drag to move it. Use the slider to zoom.</p><canvas id="cv" width="512" height="512" role="img" aria-label="Your photo"></canvas><label>Zoom<input type="range" id="zm" min="1" max="4" step="0.01" value="1"></label></section><button class="go" data-a="usePhoto">Use this photo</button><button data-a="noPhoto">Cancel</button>`},
 join(){return `<h2>Join a game</h2><form class="card" id="jf"><label>Game code<input type="text" id="jc" class="code" maxlength="6" autocapitalize="characters" autocomplete="off" value="${esc(joinCode)}"></label>
   ${joinErr?`<p class="warn" role="alert">${esc(joinErr)}</p>`:""}<button class="go"${joinAt?" disabled":""}>${joinAt?"Looking for the game…":"Join"}</button></form>
   <section class="card"><div class="bar"><h3>Playing on this phone</h3><button data-a="add">Add a player</button></div>${people()}</section><button data-a="back">Back</button>`},
@@ -494,6 +510,30 @@ function render(){
 function go(s){screen=s;render()}
 function startEdit(p){edit=p?{...p}:{id:uid(),isNew:true,name:"",age:"",g:"m",adj:0,av:pick(AV.filter(a=>!me.some(m=>m.av===a)))||AV[0]};edit.from=screen;go("edit")}
 const keep=()=>{const g=i=>document.getElementById(i).value;edit.name=g("pn");edit.age=g("pa");edit.g=g("pg")};
+let crop=null;
+async function openPhoto(file){
+  keep();edit.err="";const url=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=url;await im.decode();
+    const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    crop={c,x:c.width/2,y:c.height/2,z:1};go("crop");
+    const cv=document.getElementById("cv"),pts=new Map();
+    const scale=()=>512/(Math.min(c.width,c.height)/crop.z);
+    const draw=()=>{const s=512/scale();crop.x=clamp(crop.x,s/2,c.width-s/2);crop.y=clamp(crop.y,s/2,c.height-s/2);const g=cv.getContext("2d");g.clearRect(0,0,512,512);g.drawImage(c,crop.x-s/2,crop.y-s/2,s,s,0,0,512,512)};
+    const zm=document.getElementById("zm"),gap=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+    zm.oninput=()=>{crop.z=+zm.value;draw()};
+    cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY})};
+    cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;
+      if(pts.size===2){const d=gap();pts.set(e.pointerId,{x:e.clientX,y:e.clientY});crop.z=clamp(crop.z*gap()/(d||1),1,4);zm.value=crop.z}
+      else{const k=512/cv.clientWidth/scale();crop.x-=(e.clientX-o.x)*k;crop.y-=(e.clientY-o.y)*k;pts.set(e.pointerId,{x:e.clientX,y:e.clientY})}
+      draw()};
+    cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId);
+    draw();
+  }catch(e){edit.err="That photo couldn't be opened. Try another one.";go("edit")}
+  finally{URL.revokeObjectURL(url)}
+}
+app.addEventListener("change",e=>{if(e.target.type==="file"&&e.target.files[0])openPhoto(e.target.files[0])});
 function doJoin(c){
   joinCode=c.toUpperCase().replace(/[^A-Z]/g,"");joinErr="";
   if(!me.length){joinErr="Add at least one player on this phone first.";return go("join")}
@@ -506,7 +546,9 @@ const A={
   joinScreen(){joinErr="";joinAt=0;joinCode=load("fg-join",{}).at>Date.now()-6*36e5?load("fg-join",{}).code:"";go("join")},
   back(){const f=screen==="edit"?edit.from:"home";if(screen==="join"){disconnect();joinAt=0}go(f)},
   add(){startEdit()},chg(v){startEdit(me.find(p=>p.id===v))},
-  adj(v){keep();edit.adj=+v;render()},face(v){keep();edit.av=v;render()},
+  adj(v){keep();edit.adj=+v;render()},face(v){keep();edit.av=v;edit.photo=edit.ph="";render()},
+  usePhoto(){const o=document.createElement("canvas");o.width=o.height=144;const g=o.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,144,144);g.imageSmoothingQuality="high";g.drawImage(document.getElementById("cv"),0,0,144,144);edit.photo=o.toDataURL("image/jpeg",.8);edit.ph=uid();crop=null;go("edit")},
+  noPhoto(){crop=null;go("edit")},
   del(){me=me.filter(p=>p.id!==edit.id);save("fg-me",me);go(edit.from)},
   sound(){sound=!sound;save("fg-sound",sound);render()},
   per(v){OPT.per=+v;opt()},secs(v){OPT.secs=+v;opt()},
@@ -526,7 +568,7 @@ app.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.d
 app.addEventListener("submit",e=>{
   e.preventDefault();
   if(e.target.id==="jf")return doJoin(document.getElementById("jc").value);
-  keep();const {from,isNew,...p}=edit;p.name=p.name.trim();p.age=clamp(Math.round(+p.age)||10,3,110);if(!p.name)return;
+  keep();const {from,isNew,err,...p}=edit;p.name=p.name.trim();p.age=clamp(Math.round(+p.age)||10,3,110);if(!p.name)return;
   const i=me.findIndex(x=>x.id===p.id);i<0?me.push(p):me[i]=p;save("fg-me",me);
   if(from==="join"&&/already|first/.test(joinErr))joinErr="";go(from);
 });
